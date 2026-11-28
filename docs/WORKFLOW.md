@@ -9,7 +9,7 @@ flowchart TD
     PORTAL[My stay welcome and suggestions or Apartment guide] --> A[Open floating Get help over the portal]
     A --> B[Type a problem or use voice]
     B --> C{Connection available?}
-    C -->|Yes| D[Gemini uses apartment guidance]
+    C -->|Yes| D[Gemini authors a reply using runtime apartment guidance]
     C -->|No, offline pack available| E[Local model selects approved guidance]
     C -->|No pack available| F[Show saved contacts and connectivity status]
     D --> G{Urgent or needs a human?}
@@ -46,13 +46,17 @@ My stay needs no arrival confirmation. The page uses a server-supplied clock and
 flowchart LR
     A[Guest speech] --> B[Gradium transcription]
     B --> C[Shared support session]
-    C --> D[Gemini and approved tools]
-    D --> E[Validate short response]
+    C --> D[Gemini authors a contextual reply and structured action/fact references]
+    D --> V[Validate references, action eligibility and guest evidence]
+    V --> R[Separate semantic review of full prose]
+    R --> E[Approve or one bounded repair then safe fallback]
     E --> F[Visible chat reply]
     E --> G[Gradium speech]
 ```
 
-M2 uses explicit recording turns: Use microphone → Done speaking → review the editable transcript → Send. The reply appears in chat and plays aloud; Stop audio interrupts playback and Use text stops voice while retaining the draft and shared conversation. Closing/hiding the panel stops microphone/playback, while an in-flight chat turn can complete. Speech recognition and generation need connectivity for this path. Offline text is the first offline deliverable; offline speech is a separate deferred feature.
+M2 begins with Chat or Talk. In Talk mode: speech → Gradium pause detection → finalized transcript → shared chat send → spoken reply → automatic listening for the next turn. Done speaking can also finish a turn. Switch to chat stops voice, preserves the transcript draft and keeps text selected until the guest explicitly switches back. Pause voice/Stop audio pauses the loop without changing mode; Resume talking continues it. Playback failures show a notice and return to listening rather than pausing the conversation. Closing/hiding the panel stops microphone/playback, while an in-flight chat turn can complete. Speech recognition and generation need connectivity for this path. Offline text is the first offline deliverable; offline speech is a separate deferred feature.
+
+Conversational controls do not advance the issue lifecycle. A repeated instruction asks whether it was tried; a repeat request replays approved guidance without another attempt. An acknowledgment gives the guest time. Goodbye produces a short sign-off, then stops automatic listening. Talk again resumes the same unresolved issue. Earlier guidance quoted after handover does not resume exhausted equipment checks.
 
 ## SMS path (M6)
 

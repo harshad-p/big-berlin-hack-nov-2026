@@ -1,136 +1,127 @@
 // @vitest-environment node
 import { randomUUID } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { replyFor } from "../src/lib/support/procedure";
 import { SupportService, type SendInput } from "../src/lib/support/service";
-import type { ChatView, Intent, ProviderInput } from "../src/lib/support/types";
-
+import { approval, proposalFor } from "./helpers/natural";
+import type { Intent, ProviderInput, ReviewInput } from "../src/lib/support/types";
 function harness() {
-  const decide = vi.fn(async (input: ProviderInput) => ({ intent: "wifi", reply: replyFor(input.state, "wifi") }));
-  const service = new SupportService({ decide });
-  const { id, view } = service.open();
-  const payload = (revision = 0, message = "My internet is not working"): SendInput => ({ revision, message, requestId: randomUUID() });
-  return { service, decide, id, view, payload };
+  const decide = vi.fn(async (input: ProviderInput) => proposalFor(input));
+  const review = vi.fn<(input: ReviewInput) => Promise<typeof approval>>().mockResolvedValue(approval);
+  const service = new SupportService({ decide, review }); const { id } = service.open();
+  const payload = (revision = 0, message = "The Wi-Fi is not working"): SendInput => ({ revision, message, requestId: randomUUID() });
+  return { service, decide, review, id, payload };
 }
-
-describe("support service", () => {
-  it("preserves attempts, outcomes and history across voice/text switches with idempotent voice sends", async () => {
-    const { service, id, decide, payload } = harness();
-    const spoken = { ...payload(), channel: "voice" as const };
-    const first = await service.send(id, spoken);
-    expect(await service.send(id, spoken)).toEqual(first);
-    const second = await service.send(id, { ...payload(first.revision, "Yes"), quickReplyId: "yes", channel: "text" });
-    decide.mockImplementationOnce(async (input) => ({ intent: "still_broken", reply: replyFor(input.state, "still_broken") }));
-    const final = await service.send(id, { ...payload(second.revision, "It still does not work"), channel: "voice" });
-    expect(decide.mock.calls[1][0].state.attemptedStepIds).toEqual(["network", "connect"]);
-    expect(final.reply.stepId).toBe("power");
-    expect(final.messages.filter((item) => item.role === "guest").map((item) => item.channel)).toEqual(["voice", "text", "voice"]);
-    expect(service.read(id)).toEqual(final);
-    final.messages.splice(0);
-    expect(service.read(id).messages).toHaveLength(7);
-    expect(() => service.read("missing")).toThrow("expired");
+describe("natural response service", () => {
+  it("bounds the entire author/review/repair operation and aborts a stalled provider", async () => {
+    vi.useFakeTimers();
+    try {
+      const { service, id, decide, payload } = harness();
+      decide.mockImplementationOnce(() => new Promise(() => {}));
+      const pending = service.send(id, payload());
+      await vi.advanceTimersByTimeAsync(24_001);
+      expect((await pending).reply.kind).toBe("fallback");
+    } finally { vi.useRealTimers(); }
   });
-  it("uses Gemini reasoning for free text with conversation and apartment state", async () => {
-    const { service, id, decide, payload } = harness();
+  it("does not advance or leak either draft after two failed repair attempts", async () => {
+    const { service, id, decide, review, payload } = harness();
+    decide.mockImplementation(async (input) => ({ ...proposalFor(input, "wifi", "Please open and rewire the router."), actionId: "factory_reset" as never }));
     const view = await service.send(id, payload());
-    expect(view.reply.stepId).toBe("network");
-    expect(decide).toHaveBeenCalledOnce();
-    expect(decide.mock.calls[0][0]).toMatchObject({ message: "My internet is not working", state: { phase: "start", attemptedStepIds: [] } });
-    expect(decide.mock.calls[0][0].history).toHaveLength(1);
-    expect(service.open(id).view).toEqual(view);
+    expect(view.reply.kind).toBe("fallback"); expect(decide).toHaveBeenCalledTimes(2);
+    expect(review).not.toHaveBeenCalled(); expect(JSON.stringify(view)).not.toContain("rewire");
   });
-  it("keeps separate sessions and returns copies of state", async () => {
-    const { service, id, payload } = harness();
-    const second = service.open();
+  it("accepts independently reviewed, authored wording without exact template matching", async () => {
+    const { service, id, decide, review, payload } = harness();
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "wifi", "Sorry you’re having trouble. Does Courtyard-Guest show up in your Wi-Fi list?"));
     const view = await service.send(id, payload());
-    view.messages.splice(0);
-    expect(service.open(id).view.messages).toHaveLength(3);
-    expect(service.open(second.id).view.messages).toHaveLength(1);
+    expect(view.reply.message).toContain("show up in your Wi-Fi list");
+    expect(view.reply.stepId).toBe("network"); expect(review).toHaveBeenCalledOnce();
+    expect(view.reply.quickReplies.map((item) => item.id)).toEqual(["yes", "no", "human"]);
   });
-  it("executes offered quick replies locally and preserves attempts in subsequent model context", async () => {
+  it("also authors responses to explicit quick replies, with an enforced intent", async () => {
+    const { service, id, decide, review, payload } = harness();
+    await service.send(id, { ...payload(0, "Wi-Fi isn’t working"), quickReplyId: "wifi" });
+    expect(decide.mock.calls[0][0].forcedIntent).toBe("wifi"); expect(review).toHaveBeenCalledOnce();
+  });
+  it("lets Gemini author a greeting and a fact answer while preserving the active procedure", async () => {
     const { service, id, decide, payload } = harness();
-    let view = await service.send(id, payload());
-    view = await service.send(id, { ...payload(view.revision, "Yes"), quickReplyId: "yes" });
-    expect(view.reply.stepId).toBe("connect");
-    await service.send(id, payload(view.revision, "It still won’t load websites"));
-    expect(decide.mock.calls[1][0].state.attemptedStepIds).toEqual(["network", "connect"]);
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "greeting", "Hello there! How can I make your stay easier?"));
+    expect((await service.send(id, payload(0, "Hello Ramu Kaaka"))).reply.message).toContain("make your stay easier");
+    await service.send(id, payload(1));
+    decide.mockImplementationOnce(async (input) => ({ ...proposalFor(input, "answer", "You’ll find the router beside the TV."), factIds: ["router.location"] }));
+    expect((await service.send(id, payload(2, "Where is the router?"))).reply.sourceIds).toEqual(["wifi.router"]);
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "yes"));
+    await service.send(id, payload(3, "Yes, I see the network"));
+    expect(decide.mock.calls[3][0].state.attemptedStepIds).toEqual(["network"]);
   });
-  it("rejects unoffered quick replies, forged labels and client state", async () => {
+  it("rejects an undeclared credential and repairs once without truncating", async () => {
+    const { service, id, decide, review, payload } = harness();
+    decide.mockImplementationOnce(async (input) => ({ ...proposalFor(input), factIds: [] }));
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "wifi", "Can you see the apartment’s Wi-Fi network?"));
+    const view = await service.send(id, payload());
+    expect(decide.mock.calls[1][0].repair?.issues).toContain("undeclared_fact");
+    expect(review).toHaveBeenCalledOnce(); expect(view.reply.kind).toBe("question");
+  });
+  it.each(["factsSupported", "actionSupported", "claimsSupported", "intentSupported", "oneStep"] as const)("fails closed on a rejected %s review, even with valid IDs", async (flag) => {
+    const { service, id, decide, review, payload } = harness();
+    review.mockResolvedValue({ ...approval, [flag]: false });
+    const view = await service.send(id, payload());
+    expect(view.reply.kind).toBe("fallback"); expect(decide).toHaveBeenCalledTimes(2);
+    review.mockResolvedValue(approval); await service.send(id, payload(1));
+    expect(decide.mock.calls[2][0].state.attemptedStepIds).toEqual([]);
+  });
+  it("never displays unsafe candidate text, raw provider errors or a missing reviewer", async () => {
+    const { service, id, decide, review, payload } = harness();
+    decide.mockImplementation(async (input) => proposalFor(input, "wifi", "The router is in the bedroom and a technician was dispatched."));
+    review.mockRejectedValue(new Error("private key"));
+    const view = await service.send(id, payload());
+    expect(JSON.stringify(view)).not.toMatch(/bedroom|dispatched|private key/u); expect(view.reply.kind).toBe("fallback");
+  });
+  it("rejects unoffered replies, forged metadata, overlapping sends and stale revisions", async () => {
     const { service, id, payload } = harness();
     await expect(service.send(id, { ...payload(), quickReplyId: "fixed" })).rejects.toMatchObject({ code: "invalid" });
-    await expect(service.send(id, { ...payload(), quickReplyId: "wifi" })).rejects.toMatchObject({ code: "invalid" });
-    await expect(service.send(id, { ...payload(), state: { phase: "resolved" } })).rejects.toMatchObject({ code: "invalid" });
-  });
-  it("deduplicates concurrent and completed sends; rejects reused IDs with different content", async () => {
-    const { service, id, decide, payload } = harness();
-    const input = payload();
-    const [a, b] = await Promise.all([service.send(id, input), service.send(id, input)]);
-    expect(a).toEqual(b);
-    expect(await service.send(id, input)).toEqual(a);
-    expect(decide).toHaveBeenCalledOnce();
-    await expect(service.send(id, { ...input, message: "different" })).rejects.toMatchObject({ code: "invalid" });
-    expect(service.open(id).view.messages).toHaveLength(3);
-  });
-  it("rejects overlapping different sends and stale revisions", async () => {
-    const { service, id, payload } = harness();
-    const pending = service.send(id, payload());
-    await expect(service.send(id, payload())).rejects.toMatchObject({ code: "busy" });
-    await pending;
+    await expect(service.send(id, { ...payload(), state: {} })).rejects.toMatchObject({ code: "invalid" });
+    const sending = service.send(id, payload());
+    await expect(service.send(id, payload())).rejects.toMatchObject({ code: "busy" }); await sending;
     await expect(service.send(id, payload())).rejects.toMatchObject({ code: "stale" });
   });
-  it("routes danger and human requests without a provider or false delivery claim", async () => {
-    for (const [message, kind] of [["There are sparks at the router", "urgent"], ["I want a human", "handover"]]) {
-      const { service, id, decide, payload } = harness();
-      const view = await service.send(id, payload(0, message));
-      expect(view.reply.kind).toBe(kind);
-      expect(view.reply.message).toMatch(/No (one|request)/u);
-      expect(decide).not.toHaveBeenCalled();
-    }
+  it("deduplicates generation/review and isolates session copies", async () => {
+    const { service, id, decide, review, payload } = harness(); const input = payload();
+    const [first, second] = await Promise.all([service.send(id, input), service.send(id, input)]);
+    expect(first).toEqual(second); expect(await service.send(id, input)).toEqual(first);
+    expect(decide).toHaveBeenCalledOnce(); expect(review).toHaveBeenCalledOnce();
+    first.messages.splice(0); expect(service.read(id).messages).toHaveLength(3);
+    expect(service.open().view.messages).toHaveLength(1);
   });
-  it.each(["error", "unsafe"])("returns an honest fallback on provider %s and retains the active step for retry", async (mode) => {
+  it("keeps emergency guidance available without generation or review", async () => {
+    const { service, id, decide, review, payload } = harness();
+    expect((await service.send(id, payload(0, "There are sparks at the router"))).reply.kind).toBe("urgent");
+    expect(decide).not.toHaveBeenCalled(); expect(review).not.toHaveBeenCalled();
+  });
+  it("keeps offered actions usable with a safe deterministic fallback when the provider fails", async () => {
+    const { service, id, decide, payload } = harness(); decide.mockRejectedValue(new Error("offline"));
+    const view = await service.send(id, { ...payload(0, "Wi-Fi isn’t working"), quickReplyId: "wifi" });
+    expect(view.reply.stepId).toBe("network");
+  });
+  it("preserves state over echo, repeat, goodbye and resumed voice/text", async () => {
     const { service, id, decide, payload } = harness();
-    const started = await service.send(id, payload());
-    if (mode === "error") decide.mockRejectedValueOnce(new Error("SECRET provider error"));
-    else decide.mockResolvedValueOnce({ intent: "wifi", reply: { ...started.reply, message: "Support was dispatched" } });
-    const view = await service.send(id, payload(1, "Yes, I see the network"));
-    expect(view.reply.kind).toBe("fallback");
-    expect(JSON.stringify(view)).not.toMatch(/SECRET|dispatched/u);
-    decide.mockImplementationOnce(async (input) => ({ intent: "yes", reply: replyFor(input.state, "yes") }));
-    const retried = await service.send(id, { ...payload(2, "Try again"), quickReplyId: "retry" });
-    expect(decide.mock.calls[2][0]).toMatchObject({ message: "Yes, I see the network", state: { phase: "network", attemptedStepIds: ["network"] } });
-    expect(retried.reply.stepId).toBe("connect");
-  });
-  it("does not resolve unsupported or ambiguous input", async () => {
-    const { service, id, decide, payload } = harness();
-    decide.mockImplementationOnce(async (input) => ({ intent: "unknown", reply: replyFor(input.state, "unknown") }));
-    const view = await service.send(id, payload(0, "What is the checkout time?"));
-    expect(view.reply.message).toContain("only have Wi-Fi guidance");
-    expect(view.reply.kind).not.toBe("resolved");
-  });
-  it("expires idle sessions without pretending history was preserved", async () => {
-    let now = 0;
-    const service = new SupportService({ decide: vi.fn() }, () => now);
-    const first = service.open();
-    now = 3_600_001;
-    await expect(service.send(first.id, { requestId: randomUUID(), revision: 0, message: "hello" })).rejects.toMatchObject({ code: "expired" });
-    expect(service.open(first.id).id).not.toBe(first.id);
-  });
-  it("completes both unresolved and resolved quick-reply demo flows", async () => {
-    for (const final of ["fixed", "still_broken"] as Intent[]) {
-      const { service, id, payload } = harness();
-      let view: ChatView = await service.send(id, payload());
-      for (const action of ["yes", "still_broken", "yes", "done", final]) {
-        const button = view.reply.quickReplies.find((item) => item.id === action)!;
-        view = await service.send(id, { ...payload(view.revision, button.label), quickReplyId: action as SendInput["quickReplyId"] });
-        if (action === "done") {
-          expect(view.reply.kind).toBe("resolution_check");
-          expect(view.reply.message).toBe("Is the Wi-Fi working now?");
-        }
-      }
-      expect(view.reply.kind).toBe(final === "fixed" ? "resolved" : "handover");
-      const steps = view.messages.flatMap((item) => item.reply?.stepId ? [item.reply.stepId] : []);
-      expect(steps).toEqual(["network", "connect", "power", "wifi_toggle", "check"]);
-      expect(steps.length).toBe(new Set(steps).size);
+    let view = service.read(id);
+    for (const action of ["wifi", "no", "no"] as const) {
+      const button = view.reply.quickReplies.find((item) => item.id === action)!;
+      view = await service.send(id, { ...payload(view.revision, button.label), quickReplyId: action });
     }
+    const instruction = view.reply.message;
+    view = await service.send(id, payload(3, instruction));
+    for (const [intent, text] of [["repeat", "no just tell me what you said earlier"], ["goodbye", "okay bye"], ["done", "I’m back; I tried it now"]] as [Intent, string][]) {
+      decide.mockImplementationOnce(async (input) => proposalFor(input, intent));
+      view = await service.send(id, { ...payload(view.revision, text), channel: intent === "goodbye" ? "text" : "voice" });
+    }
+    expect(view.reply.kind).toBe("resolution_check");
+    expect(decide.mock.calls.at(-1)![0].state.attemptedStepIds).toEqual(["network", "power", "switch"]);
+    expect(view.messages.filter((item) => item.role === "guest")).toHaveLength(7);
+  });
+  it("expires idle sessions honestly", async () => {
+    let now = 0; const service = new SupportService({ decide: vi.fn(), review: vi.fn() }, () => now); const { id } = service.open(); now = 3_600_001;
+    await expect(service.send(id, { requestId: randomUUID(), revision: 0, message: "Hello" })).rejects.toMatchObject({ code: "expired" });
+    expect(service.open(id).id).not.toBe(id);
   });
 });

@@ -10,6 +10,13 @@ function turn(state: SupportState, intent: Intent) {
   return advance(state, decision);
 }
 describe("approved Wi-Fi procedure", () => {
+  it("checks a completed connection without prematurely exhausting remaining power checks", () => {
+    let state = turn(turn(initialState(), "wifi"), "yes");
+    state = turn(state, "done");
+    expect(state.phase).toBe("check");
+    state = turn(state, "still_broken");
+    expect(state.phase).toBe("power");
+  });
   it("resolves only after guest confirmation and records attempts and outcomes", () => {
     let state = turn(initialState(), "wifi");
     state = turn(state, "yes");

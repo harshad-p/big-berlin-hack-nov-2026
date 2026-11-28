@@ -1,0 +1,292 @@
+{
+  "checkedAt": "2026-11-28T23:04:53.323Z",
+  "source": "Live Gemini with production SupportService; fictional conversations, no microphone/browser automation",
+  "passed": true,
+  "results": [
+    {
+      "name": "reported-echo-repeat-goodbye-and-return",
+      "passed": true,
+      "turns": [
+        {
+          "intent": "local echo",
+          "reply": {
+            "kind": "question",
+            "message": "That’s the step I suggested. Have you tried it yet?",
+            "quickReplies": [
+              {
+                "id": "done",
+                "label": "I tried it"
+              },
+              {
+                "id": "repeat",
+                "label": "Repeat step"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": []
+          }
+        },
+        {
+          "intent": "repeat",
+          "reply": {
+            "kind": "instruction",
+            "message": "If the socket looks safe, please switch on the router’s wall socket.",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.router"
+            ]
+          },
+          "phaseBefore": "switch"
+        },
+        {
+          "intent": "goodbye",
+          "reply": {
+            "kind": "farewell",
+            "message": "Take care. I’m here if you need help later.",
+            "quickReplies": [],
+            "sourceIds": []
+          },
+          "phaseBefore": "switch"
+        },
+        {
+          "intent": "done",
+          "reply": {
+            "kind": "resolution_check",
+            "message": "Is the Wi-Fi working now?",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.router"
+            ],
+            "stepId": "check"
+          },
+          "phaseBefore": "switch"
+        }
+      ]
+    },
+    {
+      "name": "Could you say your last instruction again?",
+      "passed": true,
+      "intent": "repeat",
+      "reply": {
+        "kind": "instruction",
+        "message": "If the socket looks safe, please switch on the router’s wall socket.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ]
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "No, I don't want a human. Just say the step again.",
+      "passed": true,
+      "intent": "repeat",
+      "reply": {
+        "kind": "instruction",
+        "message": "If the socket looks safe, please switch on the router’s wall socket.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ]
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "So you want me to turn on that socket if it looks safe, right?",
+      "passed": true,
+      "intent": "echo",
+      "reply": {
+        "kind": "question",
+        "message": "That’s the step I suggested. Have you tried it yet?",
+        "quickReplies": [
+          {
+            "id": "done",
+            "label": "I tried it"
+          },
+          {
+            "id": "repeat",
+            "label": "Repeat step"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "I didn't catch what you said.",
+      "passed": true,
+      "intent": "repeat",
+      "reply": {
+        "kind": "instruction",
+        "message": "If the socket looks safe, please switch on the router’s wall socket.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ]
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "Thanks, give me a moment.",
+      "passed": true,
+      "intent": "acknowledge",
+      "reply": {
+        "kind": "question",
+        "message": "Take your time. Let me know how it goes.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "Let's leave it here for now, goodbye.",
+      "passed": true,
+      "intent": "goodbye",
+      "reply": {
+        "kind": "farewell",
+        "message": "Take care. I’m here if you need help later.",
+        "quickReplies": [],
+        "sourceIds": []
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "answer to echoed-step clarification: Yes, I tried it.",
+      "passed": true,
+      "intent": "done",
+      "reply": {
+        "kind": "resolution_check",
+        "message": "Is the Wi-Fi working now?",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ],
+        "stepId": "check"
+      },
+      "phaseBefore": "switch"
+    },
+    {
+      "name": "answer to echoed-step clarification: No, not yet.",
+      "passed": true,
+      "intent": "acknowledge",
+      "reply": {
+        "kind": "question",
+        "message": "Take your time. Let me know how it goes.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "phaseBefore": "switch"
+    }
+  ]
+}

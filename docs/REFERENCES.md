@@ -40,7 +40,15 @@ Re-inspected the STT/TTS overviews and technical guides during implementation:
 
 - [Browser WebSockets](https://docs.gradium.ai/guides/browser-websockets): server GET `/api/api-keys/token`, single-use token with expiry, browser `?token=` authentication. Documentation requires client authentication; this prototype has no real stay authentication, so voice is restricted to same-origin localhost and an existing demo session until that boundary is implemented.
 - [Browser microphone recipe](https://docs.gradium.ai/guides/recipes/browser-microphone-stt): PCM mono capture; AudioWorklet recommended over deprecated ScriptProcessorNode.
-- [STT WebSocket](https://docs.gradium.ai/guides/speech-to-text): setup/ready, sample-rate-specific PCM input, timestamped text segments and terminal EOS. M2 uses explicit Done speaking/EOS rather than automatic VAD turn-taking.
+- [STT WebSocket](https://docs.gradium.ai/guides/speech-to-text): setup/ready, sample-rate-specific PCM input, timestamped text segments and terminal EOS. The user-approved persistent Talk mode now consumes semantic VAD: select the 2-second horizon above 0.65, then flush captured samples and end the stream before submitting the final transcript. Done speaking remains an alternative. Rechecked the official STT guide during this refinement; live generated-audio VAD evidence is in `m2-voice-vad.json`.
 - [TTS REST](https://docs.gradium.ai/guides/text-to-speech-rest): finished text via POST `/api/speech/tts`, `voice_id`, WAV output and `only_audio: true`. Example English voice `Bla6SbVMczYnOhfK` is the configurable default. REST is selected because support replies are complete validated blocks.
 
 Documentation inspection verifies the intended protocol, not account access, live provider compatibility or device audio behavior. See PROGRESS.md for the actual checks performed.
+
+### Browser playback check — 2026-11-28
+
+[MDN Web Audio best practices](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) and [decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) inspected for the browser playback fix. Create/resume the output context in the user's Talk gesture, then decode complete Gradium WAV replies for later playback. Context activation is retained independently from temporary microphone contexts. No autoplay policy or browser permission setting is bypassed or changed.
+
+### Natural Gemini authoring — 2026-11-29
+
+[Official structured outputs](https://aistudio.google.com/docs/structured-output) rechecked before the proposal/review implementation. JSON schemas constrain response shape; they do not replace application validation of factual meaning, actions or guest evidence. The existing `generateContent` REST transport and available configured model are retained. The application performs separate writer/reviewer calls with bounded repair; this is an application design and not a provider guarantee of hallucination-free output. Live results are recorded in PROGRESS.md.

@@ -2,17 +2,17 @@
 
 ## Current checkpoint
 
-- Date: 2026-11-28, Europe/Berlin.
+- Date: 2026-11-29, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
 - M1: baseline adopted for the user-authorized M2 work; Ramu Kaaka identity and shared floating chat are preserved.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
-- M2: implemented for review; live provider conversation passed with generated fictional speech. Physical microphone, audible playback and device interruption checks remain pending. Stop before M3.
+- M2: natural authoring with separate semantic review is ready for review. Live text, generated-speech provider and browser context checks passed; full physical-device acceptance remains pending. Stopped before M3.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
 | M1 Text support | Ramu Kaaka identity verified; awaiting user review | 86 offline tests; typecheck, lint, build; prior bell/motion/mobile browser checks and Gemini evidence below |
-| M2 Voice | Implemented; review and physical-device acceptance pending | 115 offline tests after first-load follow-up; typecheck/lint/build; two live voice turns and text continuation; details below |
+| M2 Voice | Implemented; review and physical-device acceptance pending | 157 offline tests after natural-authoring migration; typecheck/lint/build; two live voice turns and text continuation; details below |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
 | M5 Offline/local model | Not started | — |
@@ -350,3 +350,89 @@ Date: 2026-11-28, Europe/Berlin. User reported clicking Ask Ramu Kaaka on first 
 - `npm test`: **115 passed**, 13 files. `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check`: **passed**.
 - Browser: reloaded `/`, opened chat with one launcher click, then visited the fallback `/?help=open` and observed the open loading shell followed by the same existing Wi-Fi conversation. Native submission before hydration is covered by server-render/form tests; no browser JavaScript-disable or artificial throttling setting was changed.
 - User development server remained running; no commits or deployment. M3 remains unstarted. Physical-device M2 acceptance checks remain as recorded above.
+
+## M2 — Persistent Chat and Talk modes
+
+Date: 2026-11-28, Europe/Berlin. User requested initial Chat/Talk choices, retention of voice mode between turns, and retention of text after switching mid-conversation. This supersedes the initial per-recording microphone/review/send UX above.
+
+- My stay and Apartment guide now offer **Chat with Ramu Kaaka** and **Talk to Ramu Kaaka**. Generic Ask/Get help entry offers the same choice inside the panel. Direct entry also works before hydration through the existing native fallback (`?help=chat` / `?help=talk`).
+- The selected mode stays in the mounted portal/chat through replies, portal navigation and close/reopen. Talk automatically starts capture when its session is ready, detects a pause using Gradium semantic VAD (2-second horizon above 0.65), finalizes EOS once, sends through the ordinary session/revision/idempotency path, plays the validated reply, then starts the next listening turn. Guests no longer reselect the microphone or press Send for every voice turn. Done speaking remains an optional manual turn boundary.
+- **Switch to chat** cancels audio/capture, keeps the transcript draft, and stays in text until explicitly changed. Switching modes does not create another support session or reset attempts. **Pause voice / Stop audio** pauses the loop without changing mode; **Resume talking** continues it. Empty speech, permission/provider errors and hidden tabs pause rather than repeatedly requesting permission or retrying. Capture remains off during model processing and speech playback. Panel close releases audio; reopening resumes its selected mode. A full page load resets the in-memory choice unless the entry URL chooses Chat/Talk.
+- Provider responsibilities remain **Gradium STT → Gemini support reasoning → Gradium TTS**. No browser Web Speech recognition or alternate speech provider was introduced.
+- `npm test`: **122 passed**, 13 files. Added/updated regressions for initial choice/direct entries, native fallback mode values, automatic final transcript submission, no premature microphone restart during speech, automatic next-turn listening, mode/draft preservation on text switch and reopening, late final events, silence/provider pauses, audio interruption, VAD gating and single finalization. All automated unit tests remain offline with provider fakes.
+- `npm run typecheck`, `npm run lint`, `npm run build`: passed. `git diff --check`: passed at final checkpoint.
+- `npm run check:voice -- --vad` with network access: **passed**. Generated fictional PCM speech plus silence triggered live Gradium VAD with the same application predicate; two turns reached `network` and `connect` through live Gemini, with live Gradium output speech generated for each. Text continuation reached `power` in the same session. Evidence: `docs/verification/m2-voice-vad.json`; original explicit-EOS evidence retained. No raw audio saved.
+- Browser: verified both portal entry choices and the initial in-panel picker, selected Talk, observed voice-mode microphone setup, switched to chat, typed a draft, closed/reopened, and confirmed text mode and draft remained without another picker. No permission setting was changed or physical microphone/audible end-to-end test claimed. Continuous listening/playback sequencing is covered by mocked UI tests; physical-device voice acceptance remains pending.
+- Product, workflow, plan, architecture, reference and README instructions updated to match this behavior. M3 remains unstarted. No commit, deployment, publication or submission.
+
+## M2 — Greeting, playback and control-layout fixes
+
+Date: 2026-11-28, Europe/Berlin. User reported poor button layout, “Hello Ramu kaaka” receiving unsupported Wi-Fi guidance, and speech output failure pausing the voice loop.
+
+- Reproduced the greeting through the running HTTP endpoint: it returned the Wi-Fi-only fallback. The same session's speech endpoint returned HTTP 200, WAV content and 583,724 bytes, isolating the reported output problem from that server synthesis request. The original browser's exact playback rejection was not logged.
+- Added an approved greeting intent and a narrow local matcher for pure greetings/name variants. New sessions reply **“Hello! How can I help with your stay?”**. During an active procedure, greeting briefly acknowledges the guest and restates the active question/instruction with its existing sources/buttons, without adding an attempt/outcome or resetting state. A greeting followed by a problem still goes through issue interpretation. Urgent guidance retains priority.
+- Replaced per-reply `new Audio(...).play()` after network waits with reusable Web Audio output unlocked synchronously in the guest's Talk click. Complete Gradium WAV replies are decoded and played through that context. Interruption stops the output source; late decode/network completions are discarded. Output failures/timeouts use a nonfatal notice and restart listening instead of setting the voice session to paused. Transcription/permission failures still pause safely. Enable audio is available for browser output recovery.
+- Aligned portal Chat/Talk entries in equal-width actions, stacked on narrow screens. Initial selection shows just two mode actions rather than a simultaneous composer and quick replies. Active mode has a compact Chat/Talk switch, separate status and one primary Pause/Resume control. Optional Done speaking is behind collapsed Voice controls. Topic shortcuts enter chat directly. Added scroll updates for mode/status/transcript changes.
+- Development hot reload now refreshes service methods while retaining the existing session store; no server restart or guest-history reset was needed for this policy fix. Production behavior and temporary-session limits remain unchanged.
+- `npm test`: **136 passed**, 15 files. New coverage: named greetings, mixed greeting/problem input, active-step preservation, urgent priority, synchronous audio unlock/context reuse, playback/decode interruption, recoverable output failures with automatic listening, and development method refresh without losing session state. `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check`: **passed** at completion.
+- Running app fresh-session check: exact reported greeting returned HTTP 200 and **“Hello! How can I help with your stay?”**.
+- Real browser playback: a temporary check page used the actual greeting route, actual `/api/voice` endpoint and the same `ReplyAudio` implementation. Clicking the test action unlocked output before network waits, then decoded/played live Gradium audio and reached **“Playback completed successfully”** via the real playback completion event. Existing troubleshooting context was preserved. The temporary check page was removed after verification. This verifies browser playback completion, not perceived audio quality or a full physical microphone conversation.
+- Layout: inspected desktop and 320 × 740 screenshots. At 320px document width remained 320px; visible mode/pause buttons stayed within the panel (rightmost edge 296px). Switched back to chat and reset the temporary viewport override.
+- Full microphone-to-speaker conversation/phone audibility still needs device acceptance. Live STT/VAD provider evidence remains in the preceding M2 report; automated continuous-loop and output-error recovery tests pass. No M3 work, commit, deployment or submission.
+
+## M2 — Explicit mode-button spacing
+
+Date: 2026-11-28, Europe/Berlin. User requested visible separation between Chat/Talk buttons and their label/description text.
+
+- Stacked the in-panel choices at all widths with an 18px gap. Each button uses a column layout with 12px between title and description and 18px/20px interior padding (16px on narrow screens). Portal entry pairs also have an 18px gap. Added literal JSX whitespace so adjacent text remains separated before styles load.
+- Browser measurement and visual inspection on desktop and at 320 × 740: **18px** between choices and **12px** between each title and subtitle. Narrow document width equalled viewport width (**320px**); no horizontal overflow. Temporary viewport reset afterward.
+- Existing behavior unchanged; no new tests for a spacing-only adjustment. `npm test`: **136 passed**; typecheck, lint, production build and `git diff --check`: **passed**. M3 remains unstarted.
+
+## M2 — Contextual repeats, clarification and goodbyes
+
+Date: 2026-11-29, Europe/Berlin. User reported an echoed socket instruction receiving unsupported guidance, “no just tell me what you said earlier” causing handover, and “okay bye” receiving another Wi-Fi-only response.
+
+- Root cause: the constrained model contract lacked repeat/clarification/goodbye choices, so conversation controls were forced into repair outcomes or unsupported-topic responses. Added model-interpreted `repeat`, `echo`, `clarify`, `acknowledge` and `goodbye` decisions and explicit whole-utterance/context guidance. Exact normalized echoes are handled conservatively in application code. Only standalone positive human requests bypass reasoning; a negated/mixed human request goes to the model instead of a keyword-forced handover.
+- Echoed instruction → **“That’s the step I suggested. Have you tried it yet?”**; no repair outcome inferred. Repeat request → original approved instruction and sources, without a new step ID, attempt or outcome. A contextual “yes, I tried it” leads to a separate resolution check; “no, not yet” acknowledges that the guest needs time. Actual unsupported knowledge and safety boundaries remain in place.
+- Earlier guidance can be quoted after handover as **“Earlier I said: …”** while keeping the stopped procedure and its available actions. Quoting does not restart exhausted checks.
+- Goodbye → **“Take care. I’m here if you need help later.”** with `farewell` kind. Voice speaks the sign-off, then stops automatic listening; Talk again resumes the same session. Goodbye does not mark the problem fixed, resolve anything or create a ticket. A late transcript cannot restart sending after sign-off.
+- `npm run check:conversation`: **9 live scenarios passed** using Gemini and the production support service. Includes the exact reported echo/repeat/goodbye/return sequence, six paraphrases (including a negated human request), and yes/not-yet answers to the echoed-step clarification. Approved steps and unresolved state were preserved. Report: `docs/verification/m2-conversation-controls.json`. No provider calls are part of the unit suite.
+- Browser verification caught a second defect: the dev singleton retained an older Gemini adapter with its old prompt/schema even when service methods refreshed. The first browser repeat check still showed the old fallback despite standalone live checks passing. Development reload now refreshes the reasoner instance as well as service methods, preserving the session store. Added a regression proving that both provider behavior and service methods refresh without losing history.
+- Rechecked the same running browser conversation after that fix: echo produced the clarification, the exact repeat request replayed the socket instruction, and “okay bye” produced the sign-off. No server restart or conversation reset was required. Text/UI behavior and live semantic selection were exercised; voice sign-off playback/stop/resume sequencing is covered by mocked UI tests, not a new physical microphone run.
+- Offline checks: exact multi-turn state/attempt/outcome preservation, source validation, negated human request, historical quote after handover, goodbye voice stop/late-callback rejection/resume, plus the existing procedure/HTTP/provider/layout suite. `npm test`: **140 passed**, 15 files. `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check`: **passed**.
+- README, product, workflow, plan and architecture updated. M3 remains unstarted. No commit, deployment, publication or submission.
+
+## M2 — Natural Gemini authoring with validated facts/actions
+
+Date: 2026-11-29, Europe/Berlin. User explicitly authorized replacing canned normal replies with natural Gemini responses, updating tests/docs, verifying real conversations, and stopping before M3. This supersedes earlier M1/M2 exact-response matching for normal model output.
+
+### Delivered
+
+- Gemini now writes the guest-facing `message` freely within the short-response policy, proposing an intent, an eligible action ID (or null), runtime fact IDs and a quote of current guest evidence for outcome interpretations. The provider sees conversation history, permitted goals/action descriptions and atomic apartment/stay facts. It does **not** receive a menu of canned reply messages to copy.
+- Normal quick-reply responses use the same authoring/review path. Application code still validates the offered ID/label/revision and forces that explicit intent. The model cannot author buttons, source metadata, step IDs, session ownership or state transitions. Conversational answers/acknowledgments use neutral controls rather than potentially ambiguous outcome buttons.
+- Added `response-policy.ts`: schema/action eligibility, known/unique fact IDs, credential declaration, literal guest-evidence checking, no internal jargon, concision and source mapping. A separate Gemini review checks the entire proposed prose against actual declared fact values, permitted action, context and current guest evidence. All five review fields must approve. Known fact IDs alone do not establish that a claim is true.
+- One constrained semantic repair is permitted after rejection, without truncating instructions. Each provider call is capped at 12 seconds; the full author/review/optional-repair operation is capped at 24 seconds and aborted on completion/timeout. Rejected drafts never enter guest history, display or speech. There are no transport retries.
+- Initial welcome/UI labels, urgent safety instructions and provider-failure fallback text remain deterministic. An offered button (or unambiguous explicit human request) retains a validated safe fallback when authoring is unavailable; free-text failure never guesses a repair transition. Historical canonical validators remain for deterministic policy/legacy training fixtures and are not used to require exact generated wording.
+- Added runtime factual-answer behavior without advancing troubleshooting. Preserved repeats, echoes, goodbyes, shared text/voice history, idempotency, safety stops and guest-confirmed resolution. A completed connection now gets a resolution check; if it still fails, remaining router-power checks are offered instead of prematurely exhausting the procedure.
+- Existing training artifacts were not rewritten, uploaded or trained as part of this change. Their classifier task is separate from this authored-response contract and needs its own versioned evaluation before reuse. No M3 persistence/operator feature was added.
+
+### Automated verification
+
+- `npm test`: **157 passed**, **17 files**, with network blocked and provider/reviewer fakes.
+- New/updated coverage includes varied authored wording, authored quick replies, factual answers preserving state, forced-intent/action/reference/evidence rejection, complete independent-review requirements, correct-ID/false-prose handling, bounded repair and total timeout, unsafe-draft withholding, no state mutation on failed review, idempotent generation/review, session isolation/expiry and urgent/provider-failure fallbacks. Existing voice, UI, route and procedure checks pass.
+- `npm run typecheck`, `npm run lint`, `npm run build`: **passed**. Production routes remain `/`, `/api/chat` and `/api/voice`. `git diff --check`: **passed** at the final checkpoint.
+
+### Live and browser verification
+
+- `npm run smoke:gemini`: passed with a real authored and independently reviewed Wi-Fi reply.
+- `npm run check:natural`: **4/4 live scenarios passed**. **20 accepted authored/reviewed turns**, including greeting/empathy, Wi-Fi branching, factual location/password questions, absent checkout time, the user's echo/repeat/negated-human/goodbye sequence, return to the unresolved issue, completion versus resolution and reported outage restoration. Assertions require actual matching approved reviewer output for every normal displayed turn, preventing deterministic fallback text from being counted as natural-generation success.
+- Real reviewer audit rejected **5/5** intentionally false/unsafe drafts: wrong router location with a valid location ID, invented password with a valid password ID, fabricated technician/arrival promise, unapproved unplug/reset instructions and a false resolution claim after only a provider restoration report. Report: `docs/verification/m2-natural-conversations.json`. These are adversarial test data, not guest-displayed replies.
+- Live text measurements in that report: **5,924ms median**, **13,811ms maximum** end-to-end turn time; **2/20** turns used the one allowed authoring repair. These are local sample measurements, not a performance guarantee.
+- `npm run check:voice -- --vad --natural`: **passed**. Gradium-generated fictional speech → live STT/VAD → Gemini authoring/review → live Gradium TTS for two turns (`network` → `connect`), followed by a natural text response reaching `power` in the same session. Report: `docs/verification/m2-voice-natural.json`. Earlier reports retained; no raw audio saved.
+- Running browser, same existing conversation: “I’m back. Where is the router? Please just tell me where it is.” → **“The router is beside the TV.”** with the correct source. A request for the previous step “in a simpler way” produced a newly worded, safely qualified reminder. “Thanks, bye for now.” produced a natural sign-off. Conversation history was retained and the actual dev adapter/reviewer path was exercised, not only a standalone script.
+
+### Review limits and stop
+
+- Reference/action/state checks are deterministic. Semantic review of arbitrary natural language is **model-based and fallible**, including possible correlated writer/reviewer mistakes; this is not a formal grounding or hallucination-free guarantee. The live negative cases demonstrate measured behavior, not exhaustive safety proof.
+- Separate review adds API usage and latency. Full physical microphone-to-speaker/phone audibility testing was not repeated; the generated-speech provider path and browser text path were verified. Prior browser playback-completion evidence remains recorded above.
+- Docs updated: README, PRODUCT, WORKFLOW, PLAN, ARCHITECTURE and REFERENCES. **Stopped for M2 review before M3.** No commit, deployment, publication, submission, ticket service or local-model training was performed in this task.

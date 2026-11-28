@@ -18,7 +18,7 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Get help is a floating non-modal chat window over the current portal page. Include a persistent launcher, close button, Escape handling, focus restoration, mobile sizing and preservation of drafts/pending replies across close/reopen.
 - Ramu Kaaka identity: reception-bell SVG with subtle eyes, Ask Ramu Kaaka launcher, one-shot tap greeting, reduced-motion support, no audio or looping mascot motion, and no greeting animation on urgent conversations. Keep existing support actions and M2 scope unchanged.
 - Add one fictional apartment and an approved Wi-Fi troubleshooting procedure.
-- Integrate Gemini server-side with structured responses and validated grounding.
+- Integrate Gemini server-side with structured responses and validated grounding. The M2 authoring refinement supersedes exact canned response matching for normal turns.
 - Track attempted steps; support guest confirmation, exhausted steps, and a human-help request. Until M3, clearly state that support requests are not sent.
 - Acceptance: a guest completes a brief grounded conversation without repeated steps; missing knowledge or provider errors produce an honest fallback; mobile layout is usable.
 - Unit tests: procedure selection/state transitions; attempted-step tracking; grounding/action rejection; response contract and length handling; timeout/error fallback; quick replies and duplicate-send prevention.
@@ -31,9 +31,17 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 
 - Add Gradium transcription and speech around the existing Gemini support service.
 - Show microphone state and transcript; allow interruption and switching to text.
+- User-approved M2 refinement: initial Chat/Talk entry choices, persistent mode across turns and close/reopen, Gradium pause detection to submit voice turns, and automatic listening after playback. Switching to chat stays in text until explicitly changed. Errors/silence pause voice without an automatic retry loop.
 - Acceptance: a guest can troubleshoot by voice, interrupt playback, and continue by text without losing context.
+- M2 conversational refinement: understand repeats, clarification, acknowledgment and goodbyes in context; preserve repair state and stop automatic listening on sign-off without resolving the issue. Verify the reported multi-turn case with live Gemini as well as offline regression tests.
 - Unit tests: transcript finalization/deduplication, stream cancellation, playback interruption, provider error transitions, preservation of session state.
 - Manual check: real Gradium → Gemini → Gradium conversation; permission denied; interrupted reply.
+
+### M2 — Natural authoring review checkpoint
+
+- Gemini writes contextual normal replies; the app validates structured action/fact references and authoritative transitions. Full prose receives independent semantic review, with at most one bounded repair. Urgent/failure fallbacks remain deterministic.
+- Verify varied wording, fact answers without state changes, unsupported knowledge/injection, no false support/repair claims, no duplicate steps and explicit guest confirmation. Test real reviewer rejection of false prose carrying valid IDs.
+- Run offline tests/checks, live natural conversation evaluation, browser context checks and the Gradium pipeline. Record semantic-review fallibility, latency and physical-device limits. Do not start M3.
 
 ## M3 — Tickets and human handover
 

@@ -51,10 +51,10 @@ if (!process.env.GEMINI_API_KEY || !process.env.GEMINI_MODEL) {
   for (const scenario of selected) {
     let rejectKey = false;
     let calls = 0;
-    const service = new SupportService({ async decide(input: ProviderInput) {
+    const service = new SupportService({ review: (input, signal) => provider.review(input, signal), async decide(input: ProviderInput, signal?: AbortSignal) {
       requests++; calls++;
       try {
-        const result = await (rejectKey ? rejectedProvider : provider).decide(input);
+        const result = await (rejectKey ? rejectedProvider : provider).decide(input, signal);
         successfulResponses++;
         return result;
       } catch (error) {

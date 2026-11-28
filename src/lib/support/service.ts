@@ -1,14 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { advance, choicesFor, humanInput, initialReply, initialState, providerFallback, replyFor, urgentInput, validateDecision } from "./procedure";
-import type { ChatView, Decision, Intent, Message, Reasoner, SupportReply, SupportState } from "./types";
+import { advance, choicesFor, humanInput, initialReply, initialState, providerFallback, repeatsAssistant, replyFor, urgentInput } from "./procedure";
+import { inspectProposal, reviewIssues } from "./response-policy";
+import type { ProviderInput, ChatView, Decision, Intent, Message, Reasoner, SupportReply, SupportState } from "./types";
 
 export const sendSchema = z.strictObject({
   requestId: z.uuid(),
   revision: z.number().int().nonnegative(),
   message: z.string().trim().min(1).max(1000),
   channel: z.enum(["text", "voice"]).optional(),
-  quickReplyId: z.enum(["wifi", "yes", "no", "done", "still_broken", "fixed", "human", "retry"]).optional(),
+  quickReplyId: z.enum(["wifi", "yes", "no", "done", "still_broken", "fixed", "human", "retry", "repeat"]).optional(),
 });
 export type SendInput = z.infer<typeof sendSchema>;
 type Session = {
@@ -46,6 +47,8 @@ export class SupportService {
     return { id: newId, view: this.view(session) };
   }
 
+  refreshReasoner(provider: Reasoner) { this.provider = provider; }
+
   read(id: string): ChatView {
     this.prune();
     const session = this.sessions.get(id);
@@ -77,16 +80,21 @@ export class SupportService {
   private async run(session: Session, input: SendInput): Promise<ChatView> {
     const message = input.quickReplyId === "retry" ? session.lastMessage : input.message;
     let decision: Decision | null = null;
-    // Safety and explicit human requests work even without a provider/key.
-    const direct: Intent | undefined = urgentInput(message) || session.state.phase === "urgent" ? "urgent"
-      : humanInput(message) ? "human" : input.quickReplyId !== "retry" ? input.quickReplyId : undefined;
-    if (direct) decision = { intent: direct, reply: replyFor(session.state, direct) };
+    const context = { lastGuidance: [...session.messages].reverse().find((item) => item.role === "assistant" && item.reply?.stepId)?.reply };
+    // Immediate safety remains available even if the provider is down.
+    if (urgentInput(message) || session.state.phase === "urgent") decision = { intent: "urgent", reply: replyFor(session.state, "urgent") };
     else {
-      try {
-        decision = validateDecision(await this.provider.decide({ message, state: structuredClone(session.state), history: session.messages.slice(-20), choices: choicesFor(session.state) }), session.state);
-      } catch {
-        // Never expose provider errors, credentials, or unvalidated model text.
-      }
+      const forcedIntent: Intent | undefined = input.quickReplyId !== "retry" && input.quickReplyId ? input.quickReplyId
+        : repeatsAssistant(message, session.reply) ? "echo" : humanInput(message) ? "human" : undefined;
+      const providerInput: ProviderInput = {
+        message, state: structuredClone(session.state), history: structuredClone(session.messages.slice(-20)),
+        choices: choicesFor(session.state, context), ...(forcedIntent ? { forcedIntent } : {}),
+      };
+      try { decision = await this.naturalReply(providerInput); } catch { /* Fail closed; no raw provider output reaches a guest. */ }
+      // An explicitly offered button can still execute its already validated
+      // transition when authoring is unavailable. Free text never guesses an action.
+      if (!decision && forcedIntent === "human") decision = { intent: "human", reply: replyFor(session.state, "human", context) };
+      if (!decision && input.quickReplyId && input.quickReplyId !== "retry") decision = { intent: input.quickReplyId, reply: replyFor(session.state, input.quickReplyId, context) };
     }
     const reply = decision?.reply ?? providerFallback;
     if (decision) session.state = advance(session.state, decision);
@@ -99,6 +107,32 @@ export class SupportService {
     session.revision += 1;
     session.touched = this.now();
     return this.view(session);
+  }
+
+  private async naturalReply(input: ProviderInput): Promise<Decision | null> {
+    const provider = this.provider;
+    const controller = new AbortController();
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        (async () => {
+          let request = input;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            if (controller.signal.aborted) return null;
+            const raw = await provider.decide(request, controller.signal);
+            if (controller.signal.aborted) return null;
+            const inspected = inspectProposal(raw, input);
+            let issues = inspected.issues;
+            if (!issues.length && inspected.review) issues = reviewIssues(await provider.review(inspected.review, controller.signal));
+            if (controller.signal.aborted) return null;
+            if (!issues.length && inspected.decision) return inspected.decision;
+            request = { ...input, repair: { rejected: raw, issues } };
+          }
+          return null;
+        })(),
+        new Promise<null>((resolve) => { timeout = setTimeout(() => { controller.abort(); resolve(null); }, 24_000); }),
+      ]);
+    } finally { if (timeout) clearTimeout(timeout); controller.abort(); }
   }
 
   private view(session: Session): ChatView {

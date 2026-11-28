@@ -20,6 +20,12 @@ describe("first-load help fallback", () => {
     expect(html).toContain('aria-label="Ramu Kaaka chat"');
     expect(html).toContain('aria-label="Ask Ramu Kaaka"');
   });
+  it.each(["chat", "talk"])("preserves the selected %s mode in native first-load navigation", async (help) => {
+    const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ help }) }));
+    expect(html).not.toMatch(/id="floating-support"[^>]*hidden=/u);
+    expect(html).toContain(help === "talk" ? "Voice conversation" : "Chat conversation");
+    expect(html).not.toContain('aria-label="Choose how to communicate"');
+  });
   it.each([undefined, "closed", ["open", "closed"]])("opens help only for the explicit fallback value: %s", async (help) => {
     const html = renderToStaticMarkup(await Home({ searchParams: Promise.resolve({ help }) }));
     expect(html).toMatch(/id="floating-support"[^>]*hidden=""/u);

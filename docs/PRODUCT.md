@@ -19,7 +19,7 @@ Help the guest resolve a stay problem with minimal reading, minimal repetition, 
 
 ## Core guest experience
 
-The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini selects a relevant next step using fictional apartment instructions. M2 adds opt-in online voice to the same support session: review the transcript before sending, hear the reply, interrupt audio, or switch to text.
+The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini understands the conversation and writes natural wording while application code validates the next action and runtime apartment facts. M2 offers Chat with Ramu Kaaka or Talk to Ramu Kaaka. The chosen mode stays active through the conversation, navigation and panel close/reopen. Talk automatically sends finalized speech when the guest pauses, plays the validated reply, then listens for the next turn. Switching to chat stops audio/capture, preserves context and keeps text mode until explicitly changed.
 
 ## Non-negotiable communication rules
 
@@ -98,3 +98,25 @@ These are evaluation goals; no performance or satisfaction claims exist yet.
 ## Out of scope for the first build
 
 Native app packaging, avatars, booking/payment flows, broad travel advice, autonomous compensation or relocation, real property-management integrations, and combining every sponsor API.
+
+## M2 usability refinements
+
+Initial mode selection has two aligned Chat/Talk actions, without showing a composer or quick replies before a choice. In an active conversation, a compact Chat/Talk switch is separate from the voice status and the single primary Pause/Resume control. Optional manual turn completion lives in collapsed Voice controls. Topic shortcuts open chat directly.
+
+Simple greetings receive a warm welcome; they are not unsupported apartment questions. Greetings during troubleshooting preserve the active step, attempts and outcomes. Speech playback failure keeps the conversation in voice mode and resumes capture; transcription/permission errors still pause safely. Audio is unlocked from the guest’s Talk gesture and reused for subsequent replies.
+
+## Conversational control without losing troubleshooting context
+
+Guests can ask for repetition, acknowledge a step, correct a misunderstanding, or say goodbye. These are conversation controls, not proof that a repair succeeded or failed. Interpret the whole utterance: “no, just repeat that” does not mean that an attempted repair failed, and a negated human request does not mean contact the host.
+
+An echoed instruction receives a short clarification about whether it was tried. Repetition reuses the approved wording and sources without recording another attempt/outcome. After handover, earlier guidance may be quoted as history; this does not restart exhausted checks. Confirmed completion of a connection/socket action leads to a separate Wi-Fi resolution question, never immediate resolution.
+
+A goodbye keeps the issue state intact, gives a brief sign-off and stops voice listening after its final reply. Talk again explicitly resumes. Unsupported apartment knowledge still gets honest limits; ordinary conversation controls are not unsupported apartment questions.
+
+## Natural response authoring (M2)
+
+Normal guest turns, including explicit quick replies, receive Gemini-authored wording. The model is not required to choose/copy a canned sentence. It reads history, current issue state, eligible actions and runtime facts. Guests can ask factual questions or have ordinary conversational exchanges without resetting troubleshooting.
+
+Application code still controls facts, action eligibility, buttons, step attempts, stopping conditions and issue transitions. Full generated prose receives a separate semantic review for grounding, correct action, guest evidence, honest claims and one-step behavior before display or speech. A cited source ID is insufficient by itself. One bounded repair is allowed; unsafe/unavailable output falls back safely. This review is model-based and fallible, which must remain explicit in evaluation claims.
+
+Urgent safety wording, initial welcome/UI labels and provider-failure responses stay deterministic. The user-authorized change removes canned wording from the normal response path; it does not permit invented apartment instructions or autonomous support actions.

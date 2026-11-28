@@ -31,7 +31,7 @@ Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env.local` using a model available 
 npm run dev
 ```
 
-Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartment guide** for approved instructions, or select **Get help** to chat. Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use quick replies for approved steps without provider calls. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
+Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartment guide** for approved instructions, or select **Get help** to chat. Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use quick replies for approved steps with authored wording and a safe fallback if the provider is unavailable. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
 
 Get help and the bottom-right launcher open a floating chat over the current portal page. Close it with the close button or Escape; reopening preserves your draft, topic and conversation. You can keep using the portal behind it. On mobile the panel nearly fills the screen. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. Restarting clears temporary chats. Do not overwrite an existing `.env.local` when setting up again.
 
@@ -47,18 +47,22 @@ Click **Wi-Fi won’t connect** to start the approved flow in one click when fir
 
 Set `GRADIUM_API_KEY` in `.env.local`; optionally set `GRADIUM_VOICE_ID` to a voice available in your Gradium account. The default is the English voice `Bla6SbVMczYnOhfK` from the official REST example, not a custom Ramu Kaaka voice. Restart the server. Keys stay on the server; the browser receives a fresh single-use token per transcription connection.
 
-Open Get help → **Use microphone**, allow microphone access, speak a short fictional Wi-Fi problem, then select **Done speaking**. The live transcript appears in the message field. Check it, then **Send**; the validated reply appears in chat and plays aloud. Each recording is limited to 60 seconds and the message limit remains 1,000 characters. Select **Use microphone** again for the next turn; there is no always-on listening or automatic transcript submission.
+Choose **Chat with Ramu Kaaka** or **Talk to Ramu Kaaka** on My stay or in the apartment guide. Ask Ramu Kaaka/Get help also offers both choices on first opening. The selected mode remains active through replies, portal navigation and closing/reopening the panel. A fresh page load offers the choice again unless opened through a direct Chat/Talk fallback URL.
 
-**Stop audio** interrupts speech preparation/playback. **Use text** stops capture/playback and preserves the transcript as a draft. Typing also switches to text. Closing the panel, hiding the browser tab or leaving the page releases the microphone and cancels playback. Conversation history, attempted checks and retry IDs remain in the same support session. A failed voice request leaves text available; unconfirmed chat sends use the existing Retry action.
+In Talk mode, allow microphone access once and speak normally. Gradium detects the pause at the end of your turn; the finalized transcript is sent automatically through the same chat session. The validated reply appears in chat and plays aloud, then listening resumes automatically. Optional **Done speaking** is inside the collapsed Voice controls menu. Each recording is limited to 60 seconds and 1,000 message characters; speech does not record while the assistant is replying.
+
+**Chat** in the mode switch stops the microphone/audio immediately and keeps the transcript as a draft. Chat stays selected until you explicitly choose **Talk** in the mode switch or a Talk entry. **Pause voice** / **Stop audio** pauses the voice conversation; **Resume talking** continues it without selecting the mode again. Silence, denied permission or a transcription failure pauses voice rather than repeatedly requesting access. Output-audio failure shows a short notice and continues listening. The Talk click unlocks a reusable Web Audio context before network requests; **Enable audio** can restore sound if the browser later suspends it. Closing the panel releases audio; reopening resumes the selected mode. Hiding the browser tab pauses voice until Resume talking. History, attempted checks and retry IDs remain shared. An unconfirmed chat send uses the existing Retry action.
 
 Voice requires connectivity, browser microphone permission and AudioWorklet support. Microphone access works on localhost or HTTPS. This unauthenticated prototype restricts `/api/voice` to same-origin localhost requests, with a valid existing chat cookie and 12 provider requests per session per minute. A session cookie is not stay authentication: add real authorization before enabling hosted voice. No raw audio is saved by this app; audio goes to Gradium for processing. Only assistant messages from the server-owned conversation can be synthesized.
 
 Run `npm run check:voice` separately to use live provider quota. It generates fictional Wi-Fi speech with Gradium, transcribes two turns, sends each through the real Gemini support service, synthesizes both validated replies and continues by text. The safe report is `docs/verification/m2-voice.json`; no raw audio is saved. This checks provider integration, not physical microphone capture, audible playback or browser interruption.
 
+Use `npm run check:voice -- --vad` to verify automatic Gradium pause detection with generated PCM speech plus silence. It writes `docs/verification/m2-voice-vad.json`, retaining the earlier explicit-EOS report.
+
 Manual acceptance (not part of `npm test`):
 
-1. Speak a fictional Wi-Fi issue → review/send → hear the grounded reply. Continue at least one troubleshooting step by voice, then **Use text** and finish using the same chat. Verify steps do not repeat.
-2. During speech preparation and playback, select **Stop audio**; confirm silence and retained reply. Start another recording to interrupt playback, then cancel with **Use text**.
+1. Choose Talk → speak a fictional Wi-Fi issue → pause → hear the grounded reply → continue speaking without selecting the microphone again. Then **Switch to chat** and finish using the same chat. Verify steps do not repeat.
+2. During speech preparation and playback, select **Stop audio**; confirm silence and retained reply. Start another recording to interrupt playback, then cancel with **Switch to chat**.
 3. Deny microphone permission; verify the short fallback and that typing still works. Close/reopen during capture and while waiting for a reply; verify recording stops and draft/history remain.
 4. Disable or misconfigure Gradium; verify an honest voice fallback without a lost chat. Test on the intended phone as well as desktop.
 
@@ -94,18 +98,30 @@ This exercises the real Gemini adapter and support service with fictional conver
 - Arbio-inspired responsive portal: My stay with fictional reservation details and password disclosure, Apartment guide from shared approved sources, and Get help with English text chat.
 - Quick replies, loading/retry states, optional apartment details, and conversation/draft preservation across portal navigation.
 - One fictional stay with approved Wi-Fi checks. No real guest data or credentials.
-- Gemini interprets free text in conversation context and selects a structured decision. Server code accepts only exact approved replies, sources, buttons, and eligible steps. Unapproved output uses a safe fallback without truncating instructions.
-- Explicit application state tracks attempted steps, outcomes, stopping conditions, guest confirmation, and human-help requests. Quick replies execute validated transitions locally. Exhausted checks stop; a returning problem offers human contact without restarting attempted steps.
-- Provider calls time out after 12 seconds, with no automatic retries. Gemini 3/4 models use low thinking for this constrained procedure-selection task. “Try again” retries interpretation without discarding the active procedure. Unconfirmed HTTP sends reuse the same request ID to avoid duplicate turns.
+- Gemini reads the conversation and writes each normal reply naturally, including quick-reply responses. It proposes a structured intent/action and declares runtime facts; a separate review checks the actual prose. Application code owns allowed actions, fact/source mapping, buttons, attempts and state transitions. There is no exact-sentence matching for normal replies.
+- Explicit application state tracks attempted steps, outcomes, stopping conditions, guest confirmation, and human-help requests. Explicit quick replies enforce their validated intent and receive authored wording; safe deterministic text remains available if the provider fails. Exhausted checks stop; a returning problem offers human contact without restarting attempted steps.
+- Individual model calls time out after 12 seconds; authoring, review and at most one semantic repair share a 24-second total budget. There are no transport retries. Gemini 3/4 models retain low thinking. “Try again” retries interpretation without discarding the active procedure. Unconfirmed HTTP sends reuse the same request ID to avoid duplicate turns.
+
+Simple greetings such as “Hello Ramu Kaaka” get a welcome, without an unsupported-topic or host-contact response. During troubleshooting, greeting does not reset the active step or add another attempt. A greeting followed by a problem still uses normal issue interpretation. Repeating an instruction asks whether you tried it rather than assuming success/failure. Requests such as “no, just tell me what you said earlier” repeat approved guidance without moving the repair forward. “Okay bye” gives a sign-off and ends automatic listening after playback; **Talk again** resumes the same unresolved conversation. Earlier instructions can also be quoted after handover without restarting exhausted checks.
+
+Run `npm run check:conversation` for the separate live Gemini semantic regression suite. It checks the reported echo/repeat/goodbye sequence, negated human requests, paraphrases and contextual yes/not-yet answers. Its credential-free report is `docs/verification/m2-conversation-controls.json`; unit tests never call providers.
 
 ## Current limits
 
-M2 implementation is ready for review with automated checks. Live Gradium two-turn verification passed with generated fictional speech; physical microphone/playback verification remains pending; see PROGRESS.md. M3 has not started.
+M2 implementation is ready for review with automated checks. Live Gradium two-turn verification passed with generated fictional speech; real browser playback completion is verified; full physical microphone/phone audibility checks remain pending; see PROGRESS.md. M3 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 
-Requests are **not sent to support**. There are no persistent tickets, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword/model route, not a comprehensive emergency detection system.
+Requests are **not sent to support**. There are no persistent tickets, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
 
 ## Gemini API reference
 
 The server adapter uses Google’s [generateContent REST endpoint](https://ai.google.dev/api/generate-content) with [structured JSON output](https://ai.google.dev/gemini-api/docs/structured-output). The key is sent in a server request header and is never returned to the browser or logged.
+
+## Natural replies and validation
+
+`npm run check:natural` verifies live Gemini authoring AND independent review against the production service. It checks rapport, Wi-Fi troubleshooting, factual questions, missing checkout information, repeats, goodbyes, return to the same issue and explicit guest confirmation. It also submits deliberately false/unsafe fictional drafts directly to the real reviewer: wrong router location/password, dispatch promises, resets and unsupported resolution claims. Evidence is saved to `docs/verification/m2-natural-conversations.json`; it never runs inside `npm test`.
+
+`npm run check:voice -- --vad --natural` checks Gradium-generated fictional speech → Gradium STT/VAD → natural Gemini reply/review → Gradium TTS, then continues by text. It preserves earlier reports and writes `m2-voice-natural.json`. This is not a physical phone/microphone/audibility test.
+
+The app validates action/reference structure in code and the meaning of the prose through a separate model review; semantic review is fallible, so this is not a mathematical guarantee of factual correctness. Unsafe/invalid drafts are withheld, repaired at most once and otherwise replaced by safe fallback text. Initial welcome/UI copy, urgent guidance and provider-failure fallbacks remain prewritten. The additional review costs a model call and adds latency. No M3 ticket/operator functionality is included.

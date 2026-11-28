@@ -14,7 +14,7 @@ const track = { stop: vi.fn() };
 const port = { onmessage: undefined as undefined | ((event: { data: ArrayBuffer | string }) => void), postMessage: vi.fn() };
 const disconnect = vi.fn();
 const context = { sampleRate: 24000, resume: vi.fn().mockResolvedValue(undefined), close: vi.fn().mockResolvedValue(undefined), audioWorklet: { addModule: vi.fn().mockResolvedValue(undefined) }, createMediaStreamSource: () => ({ connect: vi.fn(), disconnect }), destination: {} };
-function events() { return { state: vi.fn(), transcript: vi.fn(), error: vi.fn() }; }
+function events() { return { state: vi.fn(), transcript: vi.fn(), error: vi.fn(), warning: vi.fn(), final: vi.fn() }; }
 function socket() { return Socket.instances.at(-1)!; }
 beforeEach(() => {
   Socket.instances = []; vi.clearAllMocks();
@@ -26,6 +26,21 @@ beforeEach(() => {
 });
 
 describe("Gradium microphone lifecycle", () => {
+  it("uses Gradium VAD only after words arrive and finalizes a turn once", async () => {
+    const callbacks = events(); const client = new VoiceClient(callbacks);
+    await client.start(); socket().message({ type: "ready" });
+    const pause = { type: "step", vad: [{ horizon_s: 2, inactivity_prob: 0.9 }] };
+    socket().message(pause);
+    expect(port.postMessage).not.toHaveBeenCalled();
+    socket().message({ type: "text", start_s: 0, text: "Wi-Fi failed" });
+    socket().message({ type: "step", vad: [{ horizon_s: 2, inactivity_prob: 0.2 }] });
+    expect(port.postMessage).not.toHaveBeenCalled();
+    socket().message(pause); socket().message(pause);
+    expect(port.postMessage).toHaveBeenCalledOnce();
+    port.onmessage?.({ data: "flushed" });
+    socket().message({ type: "end_of_stream" }); socket().message({ type: "end_of_stream" });
+    expect(callbacks.final).toHaveBeenCalledExactlyOnceWith("Wi-Fi failed");
+  });
   it("bounds a stalled provider setup and finalization", async () => {
     vi.useFakeTimers();
     try {
@@ -102,28 +117,30 @@ describe("Gradium microphone lifecycle", () => {
 });
 
 describe("speech playback cancellation", () => {
-  it("interrupts active playback and releases its audio URL", async () => {
-    const pause = vi.fn(); const play = vi.fn().mockResolvedValue(undefined);
-    vi.stubGlobal("Audio", class { pause = pause; play = play; });
-    const revoke = vi.fn(); vi.stubGlobal("URL", class extends URL { static createObjectURL = () => "blob:voice"; static revokeObjectURL = revoke; });
+  it("plays through the already unlocked output and interrupts it", async () => {
+    const playback = { play: vi.fn().mockResolvedValue(true), stop: vi.fn() };
     vi.mocked(fetch).mockResolvedValueOnce(new Response("audio"));
-    const callbacks = events(); const client = new VoiceClient(callbacks);
-    await client.speak("reply-id"); expect(callbacks.state).toHaveBeenLastCalledWith("speaking");
-    client.stop(); expect(pause).toHaveBeenCalledOnce(); expect(revoke).toHaveBeenCalledWith("blob:voice");
+    const callbacks = events(); const client = new VoiceClient(callbacks, playback);
+    await client.speak("reply-id");
+    expect(callbacks.state).toHaveBeenLastCalledWith("speaking");
+    expect(playback.play).toHaveBeenCalledOnce();
+    client.stop(); expect(playback.stop).toHaveBeenCalledTimes(2);
   });
   it("aborts pending synthesis and never plays a late response", async () => {
     let resolve!: (response: Response) => void;
     vi.mocked(fetch).mockImplementationOnce(() => new Promise((done) => { resolve = done; }));
-    const audio = vi.fn(); vi.stubGlobal("Audio", audio);
-    const client = new VoiceClient(events()); const speaking = client.speak("reply-id");
+    const playback = { play: vi.fn(), stop: vi.fn() };
+    const client = new VoiceClient(events(), playback); const speaking = client.speak("reply-id");
     const signal = vi.mocked(fetch).mock.calls[0][1]!.signal!;
     client.stop(); resolve(new Response("late")); await speaking;
-    expect(signal.aborted).toBe(true); expect(audio).not.toHaveBeenCalled();
+    expect(signal.aborted).toBe(true); expect(playback.play).not.toHaveBeenCalled();
   });
-  it("keeps text available when synthesis fails", async () => {
-    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
-    const callbacks = events(); await new VoiceClient(callbacks).speak("reply-id");
+  it.each(["http", "playback"])("treats %s output failure as recoverable so listening can continue", async (failure) => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("audio", { status: failure === "http" ? 503 : 200 }));
+    const playback = { play: vi.fn().mockRejectedValue(new Error("blocked")), stop: vi.fn() };
+    const callbacks = events(); await new VoiceClient(callbacks, playback).speak("reply-id");
     expect(callbacks.state).toHaveBeenLastCalledWith("idle");
-    expect(callbacks.error).toHaveBeenCalledWith("Audio couldn’t play. Your reply is in the chat.");
+    expect(callbacks.warning).toHaveBeenCalledWith("Sound is unavailable. You can read the reply above.");
+    expect(callbacks.error).not.toHaveBeenCalled();
   });
 });

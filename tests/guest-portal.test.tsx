@@ -7,6 +7,10 @@ import { initialReply, initialState, replyFor } from "../src/lib/support/procedu
 import type { ChatView } from "../src/lib/support/types";
 
 const initial: ChatView = { revision: 0, reply: initialReply, messages: [{ id: "initial", role: "assistant", text: initialReply.message, reply: initialReply }] };
+async function chooseChat(user: ReturnType<typeof userEvent.setup>) {
+  const picker = screen.queryByRole("group", { name: "Choose how to communicate" });
+  if (picker) await user.click(within(picker).getByRole("button", { name: "Chat with Ramu Kaaka" }));
+}
 function navigation() { return within(screen.getByRole("navigation", { name: "Guest portal" })); }
 function transport() {
   const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(initial));
@@ -15,9 +19,21 @@ function transport() {
 }
 
 describe("guest portal", () => {
+  it("offers direct Chat and Talk entries and keeps chat mode through reopening", async () => {
+    const user = userEvent.setup(); const fetcher = transport();
+    render(<GuestPortal now="2026-11-28T12:00:00Z" />);
+    expect(screen.getByRole("button", { name: "Talk to Ramu Kaaka" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Chat with Ramu Kaaka" }));
+    expect(await screen.findByText("Chat conversation")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Use microphone" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    await user.click(screen.getByRole("button", { name: "Ask Ramu Kaaka" }));
+    expect(screen.getByText("Chat conversation")).toBeVisible();
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
   it("hydrates the first-click fallback with chat open and keeps its session across close/reopen", async () => {
     const user = userEvent.setup(); const fetcher = transport();
-    render(<GuestPortal now="2026-11-28T12:00:00Z" initialChatOpen />);
+    render(<GuestPortal now="2026-11-28T12:00:00Z" initialChatOpen initialMode="text" />);
     expect(screen.getByRole("dialog", { name: "Ramu Kaaka" })).toBeVisible();
     expect(await screen.findByText(initialReply.message)).toBeVisible();
     await user.type(screen.getByRole("textbox"), "Keep this draft");
@@ -80,6 +96,7 @@ describe("guest portal", () => {
     const fetcher = transport();
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Your message" })).toBeEnabled());
     const chat = screen.getByRole("region", { name: "Ramu Kaaka chat" });
     await user.click(within(chat).getByText("Help topics", { exact: true }));
@@ -98,6 +115,7 @@ describe("guest portal", () => {
     const fetcher = transport().mockResolvedValueOnce(Response.json({ revision: 1, reply, messages: [...initial.messages, { id: "network", role: "assistant", text: reply.message, reply }] }));
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     const input = await screen.findByRole("textbox", { name: "Your message" });
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "Keep this draft");
@@ -157,6 +175,7 @@ describe("guest portal", () => {
     const fetcher = transport();
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     const input = await screen.findByRole("textbox", { name: "Your message" });
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "The Wi-Fi is slow");
@@ -167,6 +186,7 @@ describe("guest portal", () => {
     await user.click(navigation().getByRole("button", { name: "My stay" }));
     await user.click(screen.getByRole("button", { name: /No hot water/u }));
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     expect(screen.getByRole("textbox", { name: "Your message" })).toHaveValue("The Wi-Fi is slow");
     expect(fetcher).toHaveBeenCalledOnce();
   });
@@ -177,6 +197,7 @@ describe("guest portal", () => {
     fetcher.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     await user.click(await screen.findByRole("button", { name: "Wi-Fi isn’t working" }));
     await user.click(navigation().getByRole("button", { name: "My stay" }));
     const reply = replyFor(initialState(), "wifi");
@@ -185,6 +206,7 @@ describe("guest portal", () => {
     expect(navigation().getByRole("button", { name: "My stay" })).toHaveFocus();
     expect(screen.getByRole("heading", { name: "Welcome to your stay." })).toBeVisible();
     await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await chooseChat(user);
     expect(screen.getByText(reply.message)).toBeVisible();
     expect(screen.getByRole("button", { name: /^Yes$/u })).toBeEnabled();
     expect(fetcher).toHaveBeenCalledTimes(2);

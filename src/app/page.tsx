@@ -5,5 +5,6 @@ export default async function Home({ searchParams }: {
   searchParams: Promise<{ help?: string | string[] }>;
 }) {
   const query = await searchParams;
-  return <GuestPortal now={new Date().toISOString()} initialChatOpen={query.help === "open"} />;
+  const help = typeof query.help === "string" ? query.help : "";
+  return <GuestPortal now={new Date().toISOString()} initialChatOpen={["open", "chat", "talk"].includes(help)} initialMode={help === "talk" ? "voice" : help === "chat" ? "text" : null} />;
 }

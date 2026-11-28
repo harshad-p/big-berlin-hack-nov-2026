@@ -21,27 +21,27 @@ function transport() {
 describe("guest chat interactions", () => {
   it("introduces Ramu Kaaka once and preserves the chat when its greeting is stopped", async () => {
     const fetcher = transport();
-    const { rerender } = render(<Chat />);
+    const { rerender } = render(<Chat mode="text" />);
     expect(await screen.findByText("Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?")).toBeVisible();
     expect(screen.getByRole("heading", { name: "Ramu Kaaka" })).toBeVisible();
     expect(screen.getByRole("article", { name: "Ramu Kaaka" })).toBeVisible();
-    rerender(<Chat active={false} />);
+    rerender(<Chat mode="text" active={false} />);
     expect(document.querySelector(".ramu-bell.is-greeting")).not.toBeInTheDocument();
-    rerender(<Chat active />);
+    rerender(<Chat mode="text" active />);
     expect(fetcher).toHaveBeenCalledOnce();
     expect(screen.getAllByText(initialReply.message)).toHaveLength(1);
   });
   it("keeps the bell still when reopening an urgent conversation", async () => {
     const reply = replyFor(initialState(), "urgent");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ revision: 1, reply, messages: [{ id: "urgent", role: "assistant", text: reply.message, reply }] })));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     expect(await screen.findByText(reply.message)).toBeVisible();
     expect(document.querySelector(".ramu-bell.is-greeting")).not.toBeInTheDocument();
   });
   it("starts a suggested Wi-Fi issue only once under Strict Mode", async () => {
     const fetcher = vi.fn<typeof fetch>(async (_url, options) => Response.json(options?.method === "POST" ? nextView : initial));
     vi.stubGlobal("fetch", fetcher);
-    render(<StrictMode><Chat startWifi /></StrictMode>);
+    render(<StrictMode><Chat mode="text" startWifi /></StrictMode>);
     expect(await screen.findByText(networkReply.message)).toBeVisible();
     expect(fetcher.mock.calls.filter(([, options]) => options?.method === "POST")).toHaveLength(1);
   });
@@ -50,7 +50,7 @@ describe("guest chat interactions", () => {
     const fetcher = transport();
     let resolve!: (value: Response) => void;
     fetcher.mockImplementationOnce(() => new Promise((done) => { resolve = done; }));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     const wifi = await screen.findByRole("button", { name: "Wi-Fi isn’t working" });
     await user.dblClick(wifi);
     expect(fetcher).toHaveBeenCalledTimes(2);
@@ -69,7 +69,7 @@ describe("guest chat interactions", () => {
   it("prevents empty sends and submits text with Enter", async () => {
     const user = userEvent.setup();
     const fetcher = transport().mockResolvedValueOnce(Response.json(nextView));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     const input = await screen.findByRole("textbox", { name: "Your message" });
     await waitFor(() => expect(input).toBeEnabled());
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
@@ -81,7 +81,7 @@ describe("guest chat interactions", () => {
   it("keeps the draft and retries an unconfirmed send with the identical request ID", async () => {
     const user = userEvent.setup();
     const fetcher = transport().mockRejectedValueOnce(new Error("private raw network error")).mockResolvedValueOnce(Response.json(nextView));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     const input = await screen.findByRole("textbox", { name: "Your message" });
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "Wi-Fi failed");
@@ -96,7 +96,7 @@ describe("guest chat interactions", () => {
   it("offers a refresh after a stale session and preserves typed text", async () => {
     const user = userEvent.setup();
     transport().mockResolvedValueOnce(Response.json({ code: "stale" }, { status: 409 })).mockResolvedValueOnce(Response.json(nextView));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     const input = await screen.findByRole("textbox", { name: "Your message" });
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "Wi-Fi failed{Enter}");
@@ -108,7 +108,7 @@ describe("guest chat interactions", () => {
     const user = userEvent.setup();
     const fetcher = vi.fn().mockRejectedValueOnce(new Error("secret")).mockResolvedValueOnce(Response.json(initial));
     vi.stubGlobal("fetch", fetcher);
-    render(<Chat />);
+    render(<Chat mode="text" />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Chat couldn’t open");
     await user.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByRole("button", { name: "Get help" })).toBeEnabled();
@@ -116,7 +116,7 @@ describe("guest chat interactions", () => {
   it("shows the safe provider fallback and never claims a support request was sent", async () => {
     const user = userEvent.setup();
     transport().mockResolvedValueOnce(Response.json({ ...nextView, reply: providerFallback, messages: [...initial.messages, { id: "fallback", role: "assistant", text: providerFallback.message, reply: providerFallback }] }));
-    render(<Chat />);
+    render(<Chat mode="text" />);
     await user.click(await screen.findByRole("button", { name: "Wi-Fi isn’t working" }));
     expect(await screen.findByRole("button", { name: "Try again" })).toBeEnabled();
     expect(screen.getByText(/Requests aren’t sent to support/u)).toBeVisible();

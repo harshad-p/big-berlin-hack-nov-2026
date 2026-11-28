@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-28T23:26:21.720Z",
+  "source": "Gradium-generated fictional input audio; no physical microphone or listening check",
+  "passed": true,
+  "turnDetection": "Gradium VAD, 2s horizon > 0.65",
+  "turns": [
+    {
+      "channel": "voice",
+      "transcript": "the apartment WiFi is not working",
+      "reply": "I can help with that. Can you see the apartment Wi-Fi network, Courtyard-Guest, in your device settings?",
+      "stepId": "network",
+      "audioBytes": 806444
+    },
+    {
+      "channel": "voice",
+      "transcript": "yes, I can see that network",
+      "reply": "Great. Please try connecting to Courtyard-Guest using the password WelcomeDemo2026.",
+      "stepId": "connect",
+      "audioBytes": 814124
+    },
+    {
+      "channel": "text",
+      "transcript": "Still broken",
+      "reply": "I understand. Could you check if the router beside the TV has a power light on?",
+      "stepId": "power",
+      "audioBytes": 0
+    }
+  ]
+}

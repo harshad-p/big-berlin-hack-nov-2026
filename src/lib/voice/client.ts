@@ -1,5 +1,12 @@
+import { replyAudio, type ReplyAudio } from "./playback";
 export type VoiceState = "idle" | "connecting" | "listening" | "finishing" | "preparing" | "speaking";
-type Events = { state: (state: VoiceState) => void; transcript: (text: string) => void; error: (text: string) => void };
+type Events = { state: (state: VoiceState) => void; transcript: (text: string) => void; error: (text: string) => void; final?: (text: string) => void; warning?: (text: string) => void };
+
+export function isTurnEnd(message: { type?: string; vad?: { horizon_s: number; inactivity_prob: number }[] }) {
+  if (message.type !== "step" || !Array.isArray(message.vad)) return false;
+  const horizon = message.vad.find((item) => item?.horizon_s >= 2);
+  return !!horizon && horizon.inactivity_prob > 0.65;
+}
 
 export class Transcript {
   private segments = new Map<number, string>();
@@ -21,20 +28,16 @@ export class VoiceClient {
   private context?: AudioContext;
   private source?: MediaStreamAudioSourceNode;
   private capture?: AudioWorkletNode;
-  private audio?: HTMLAudioElement;
-  private objectUrl?: string;
   private timer?: ReturnType<typeof setTimeout>;
   private finishing = false;
-  constructor(private events: Events) {}
+  constructor(private events: Events, private playback: Pick<ReplyAudio, "play" | "stop"> = replyAudio) {}
 
   stop = () => {
     this.generation++;
     this.controller?.abort();
     this.socket?.close(); this.socket = undefined;
     this.releaseMic();
-    this.audio?.pause(); this.audio = undefined;
-    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
-    this.objectUrl = undefined;
+    this.playback.stop();
     clearTimeout(this.timer);
     this.events.state("idle");
   };
@@ -101,6 +104,8 @@ export class VoiceClient {
             this.source.connect(this.capture); this.capture.connect(context.destination);
             this.events.state("listening");
             this.timer = setTimeout(this.finish, 60_000);
+          } else if (message.type === "step" && transcript.value() && !this.finishing) {
+            if (isTurnEnd(message)) this.finish();
           } else if (message.type === "text") {
             const value = transcript.text(message);
             if (value !== undefined) {
@@ -111,6 +116,7 @@ export class VoiceClient {
             const value = transcript.finish();
             if (value !== undefined) this.events.transcript(value.slice(0, 1000));
             this.stop();
+            if (value !== undefined) this.events.final?.(value.slice(0, 1000));
           } else if (message.type === "error") this.fail(generation);
         } catch { this.fail(generation); }
       };
@@ -133,20 +139,24 @@ export class VoiceClient {
     const generation = this.generation;
     this.controller = new AbortController();
     this.events.state("preparing");
-    this.timer = setTimeout(() => this.fail(generation), 25_000);
+    this.timer = setTimeout(() => {
+      if (generation !== this.generation) return;
+      this.stop(); this.events.warning?.("Sound is unavailable. You can read the reply above.");
+    }, 25_000);
     try {
       const response = await this.request({ action: "speech", messageId }, this.controller.signal);
-      const blob = await response.blob();
+      const bytes = await response.arrayBuffer();
       if (generation !== this.generation) return;
-      this.objectUrl = URL.createObjectURL(blob);
-      const audio = new Audio(this.objectUrl); this.audio = audio;
-      audio.onended = () => { if (generation === this.generation) this.stop(); };
-      audio.onerror = () => this.fail(generation);
-      await audio.play();
-      if (generation !== this.generation) return;
+      const started = await this.playback.play(bytes, () => { if (generation === this.generation) this.stop(); });
+      if (generation !== this.generation || !started) return;
       clearTimeout(this.timer);
       this.events.state("speaking");
+      this.events.state("speaking");
       this.timer = setTimeout(this.stop, 90_000);
-    } catch { this.fail(generation, "Audio couldn’t play. Your reply is in the chat."); }
+    } catch {
+      if (generation !== this.generation) return;
+      this.stop();
+      this.events.warning?.("Sound is unavailable. You can read the reply above.");
+    }
   };
 }

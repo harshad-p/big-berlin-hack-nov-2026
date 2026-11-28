@@ -5,8 +5,9 @@ import { apartment, type SourceId } from "../lib/support/apartment";
 import type { ChatView, Message } from "../lib/support/types";
 import type { SendInput } from "../lib/support/service";
 import type { Issue } from "../lib/stay-experience";
+import { replyAudio } from "../lib/voice/playback";
 import { IssueChoices } from "./issue-choices";
-import { useVoice } from "./use-voice";
+import { useVoice, type CommunicationMode } from "./use-voice";
 import { RamuBell } from "./ramu-bell";
 
 async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
@@ -32,15 +33,13 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue, onClose }: {
+export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue, onClose, mode: selectedMode, onModeChange }: {
+  mode?: CommunicationMode | null; onModeChange?: (mode: CommunicationMode) => void;
   active?: boolean; startWifi?: boolean; issues?: Issue[];
   selectedIssue?: Issue | null; onSelectIssue?: (issue: Issue) => void; onClose?: () => void;
 }) {
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
-  const voice = useVoice(active, setDraft);
-  const recording = ["connecting", "listening", "finishing"].includes(voice.state);
-  const speak = voice.speak;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [needsRefresh, setNeedsRefresh] = useState(false);
@@ -50,6 +49,19 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
   const input = useRef<HTMLInputElement>(null);
   const initialWifiRequest = useRef(startWifi);
   const topicPicker = useRef<HTMLDetailsElement>(null);
+  const [localMode, setLocalMode] = useState<CommunicationMode | null>(null);
+  const mode = selectedMode === undefined ? localMode : selectedMode;
+  const finalHandler = useRef<(text: string) => void>(() => {});
+  const voice = useVoice({ active, ready: !!view, busy: loading || !!pending || needsRefresh,
+    mode, farewellId: view?.reply.kind === "farewell" ? view.messages.at(-1)?.id : undefined, draft, setDraft, onFinal: (text) => finalHandler.current(text) });
+  const recording = ["connecting", "listening", "finishing"].includes(voice.state);
+  const speak = voice.speak;
+  function chooseMode(next: CommunicationMode) {
+    if (next === "voice") void replyAudio.unlock();
+    voice.reset();
+    if (onModeChange) onModeChange(next); else setLocalMode(next);
+  }
+
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -63,7 +75,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
 
   useEffect(() => {
     if (active) bottom.current?.scrollIntoView?.({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
-  }, [view, loading, error, active, selectedIssue]);
+  }, [view, loading, error, active, selectedIssue, mode, voice.state, voice.error, draft]);
 
   const send = useCallback(async (payload: SendInput) => {
     if (lock.current) return;
@@ -84,7 +96,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
       const next: ChatView = await response.json();
       setView(next); setDraft(""); setPending(null);
       const latest = next.messages.at(-1);
-      if (latest?.role === "assistant" && !input.current?.closest("[hidden]")) speak(latest.id);
+      if (latest?.role === "assistant") speak(latest.id);
       const shell = input.current?.closest(".chat-shell");
       if (!input.current?.closest("[hidden]") && (shell?.contains(document.activeElement) || document.activeElement === document.body)) input.current?.focus();
     } catch (failure) {
@@ -114,9 +126,16 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
 
   function submit(message: string, quickReplyId?: SendInput["quickReplyId"]) {
     if (!view || !message.trim() || lock.current || pending || needsRefresh || recording) return;
-    voice.stop();
-    void send({ requestId: crypto.randomUUID(), revision: view.revision, message: message.trim(), channel: voice.enabled ? "voice" : "text", ...(quickReplyId ? { quickReplyId } : {}) });
+    voice.wait();
+    void send({ requestId: crypto.randomUUID(), revision: view.revision, message: message.trim(), channel: mode === "voice" ? "voice" : "text", ...(quickReplyId ? { quickReplyId } : {}) });
   }
+
+  useEffect(() => {
+    finalHandler.current = (text) => {
+      if (!active || mode !== "voice" || !view || lock.current || pending || needsRefresh) return;
+      void send({ requestId: crypto.randomUUID(), revision: view.revision, message: text.trim(), channel: "voice" });
+    };
+  }, [active, mode, view, pending, needsRefresh, send]);
 
   function chooseIssue(issue: Issue) {
     onSelectIssue?.(issue);
@@ -128,7 +147,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
 
   return <section className="chat-shell" aria-label="Ramu Kaaka chat">
       <header className="chat-heading"><span className="support-icon"><RamuBell animate={active && !!view && view.reply.kind !== "urgent"} /></span><div><h2>Ramu Kaaka</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
-      {issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh || recording} /></details>}
+      {mode && issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh || recording} /></details>}
       <section className="conversation" aria-label="Support conversation">
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
@@ -140,24 +159,37 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
         {error && <div role="alert" className="error"><p>{error}</p>
           <button type="button" disabled={loading} onClick={() => needsRefresh || !view ? void load() : pending ? void send(pending) : void load()}>{needsRefresh ? "Refresh chat" : "Retry"}</button>
         </div>}
-        {view && !pending && !needsRefresh && (!selectedIssue || selectedIssue.supported) && <div className="quick-replies" aria-label="Suggested replies">
+        {mode && view && !pending && !needsRefresh && (!selectedIssue || selectedIssue.supported) && <div className="quick-replies" aria-label="Suggested replies">
           {view.reply.quickReplies.map((button) => <button type="button" key={button.id} disabled={loading || recording} className={button.id === "human" ? "help-button" : ""} onClick={() => submit(button.label, button.id as SendInput["quickReplyId"])}>{button.label}</button>)}
         </div>}
         <div ref={bottom} className="chat-end" />
       </section>
       <footer className="composer-area">
-        <div className="voice-controls" aria-label="Voice controls">
-          <button type="button" disabled={!view || loading || !!pending || needsRefresh || recording || draft.length >= 1000} onClick={() => voice.start(draft)}>Use microphone</button>
-          {voice.state === "listening" && <button type="button" onClick={voice.finish}>Done speaking</button>}
-          {["preparing", "speaking"].includes(voice.state) && <button type="button" onClick={voice.stop}>Stop audio</button>}
-          {(voice.enabled || voice.state !== "idle") && <button type="button" onClick={voice.text}>Use text</button>}
-        </div>
-        {voice.state !== "idle" && <p role="status" className="voice-status">{{ connecting: "Opening microphone…", listening: "Listening… Your transcript appears below.", finishing: "Finishing transcript…", preparing: "Preparing audio…", speaking: "Ramu Kaaka is speaking." }[voice.state]}</p>}
-        {voice.enabled && voice.state === "idle" && <p className="voice-status">Check your transcript, then send. Replies will play aloud.</p>}
-        {voice.error && <p role="alert" className="voice-status">{voice.error}</p>}
-        <form className="composer" onSubmit={(event) => { event.preventDefault(); submit(draft); }}>
+        {!mode ? <div className="mode-choice" role="group" aria-label="Choose how to communicate">
+          <button type="button" aria-label="Chat with Ramu Kaaka" onClick={() => chooseMode("text")}><strong>Chat with Ramu Kaaka</strong>{" "}<span>Type your messages</span></button>
+          <button type="button" aria-label="Talk to Ramu Kaaka" onClick={() => chooseMode("voice")}><strong>Talk to Ramu Kaaka</strong>{" "}<span>Speak and hear replies</span></button>
+        </div> : <>
+          <div className="communication-bar">
+            <span className="mode-label">{mode === "voice" ? "Voice conversation" : "Chat conversation"}</span>
+            <div className="mode-switch" role="group" aria-label="Communication mode">
+              <button type="button" aria-pressed={mode === "text"} aria-label={mode === "text" ? "Chat mode" : "Switch to chat"} onClick={() => chooseMode("text")}>Chat</button>
+              <button type="button" aria-pressed={mode === "voice"} aria-label={mode === "voice" ? "Voice mode" : "Switch to voice"} onClick={() => chooseMode("voice")}>Talk</button>
+            </div>
+          </div>
+          {mode === "voice" && <div className="voice-session">
+            <div className="voice-indicator" data-state={voice.paused ? "paused" : voice.state}>
+              <span className="voice-dot" aria-hidden="true" />
+              <p role="status">{{ idle: voice.paused ? voice.ended ? "Talk finished" : "Paused" : loading ? "Thinking…" : "Getting ready…", connecting: "Connecting microphone…", listening: "Listening", finishing: "Got it…", preparing: "Preparing reply…", speaking: "Ramu Kaaka is speaking" }[voice.state]}</p>
+            </div>
+            <button type="button" className="voice-pause" onClick={voice.paused ? voice.reset : voice.pause}>{voice.paused ? voice.ended ? "Talk again" : "Resume talking" : ["preparing", "speaking"].includes(voice.state) ? "Stop audio" : "Pause voice"}</button>
+          </div>}
+          {mode === "voice" && voice.state === "listening" && <details className="voice-options"><summary>Voice controls</summary><button type="button" onClick={voice.finish}>Done speaking</button></details>}
+        </>}
+        {voice.error && mode === "voice" && <div role="alert" className="voice-notice"><p>{voice.error}</p>{!voice.paused && <button type="button" onClick={voice.enableAudio}>Enable audio</button>}</div>}
+        {mode === "voice" && draft && <p className="voice-transcript" aria-label="Your transcript">{draft}</p>}
+        <form className="composer" hidden={mode !== "text"} onSubmit={(event) => { event.preventDefault(); submit(draft); }}>
           <label className="sr-only" htmlFor="message">Your message</label>
-          <input ref={input} id="message" name="message" value={draft} onChange={(event) => { voice.text(); setDraft(event.target.value); }} placeholder="Tell us what’s happening…" maxLength={1000} autoComplete="off" disabled={!view || loading || !!pending || needsRefresh || recording} />
+          <input ref={input} id="message" name="message" value={draft} onChange={(event) => { if (!mode) chooseMode("text"); setDraft(event.target.value); }} placeholder="Tell us what’s happening…" maxLength={1000} autoComplete="off" disabled={!view || loading || !!pending || needsRefresh || recording} />
           <button type="submit" disabled={!view || loading || !!pending || needsRefresh || recording || !draft.trim()}>Send</button>
         </form>
         <p className="demo-note">Fictional apartment · Requests aren’t sent to support.<br />Chat is temporary and resets when the server restarts.</p>
