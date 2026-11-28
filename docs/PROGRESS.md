@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1 text support core: implemented and ready for implementation review; final acceptance remains pending a real Gemini smoke test.
-- Application, dependencies, unit tests, and local guest-flow checks are in place. Live Gemini access is unverified because no API key or model ID is configured.
+- M1 text support core: implemented and verified for the defined demo scenarios; ready for user review. Real Gemini smoke and all nine live conversation scenarios passed.
+- Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Implemented; live Gemini check pending; awaiting review | 54 unit/component/route tests; typecheck, lint, production build; browser and local HTTP checks below |
+| M1 Text support | Verification passed; awaiting user review | 56 unit/component/route tests; typecheck, lint, production build; prior browser checks; 9/9 live Gemini scenarios (34 turns), evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -34,7 +34,7 @@
 
 ## Open implementation checks
 
-- Gemini account/model access: configure server-only `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env.local`, restart the app, then run `npm run smoke:gemini` and a real free-text conversation. Gradium integration details remain for M2.
+- Gemini account/model access: smoke and full M1 live scenario checks passed with user-supplied `.env.local` using `gemini-3.8-flash`. Gradium integration details remain for M2 after review.
 - Fictional apartment fixture and approved Wi-Fi procedure are implemented in `src/lib/support/apartment.ts` and `procedure.ts`; they are demo instructions, not real property guidance.
 - Local model export, runtime, target device limits, training turnaround.
 - Authentication and deployment storage before real guest use.
@@ -46,14 +46,14 @@ These checks do not block defining or scaffolding M1. Missing provider access bl
 ## Verification log
 
 - M0: reviewed against this conversation and supplied challenge briefs. No runtime tests applicable to documentation-only work.
-- At M0, no runtime checks existed. M1 checks are recorded below; no live-provider check has passed.
+- At M0, no runtime checks existed. M1 checks and the subsequent passing live-provider smoke test are recorded below.
 - SMS documentation update: added M6 scope, acceptance checks, unit-test requirements, workflow, and architecture; optional/submission work is now M7. Documentation only; SMS is not implemented.
 
 ## Update format for subsequent milestones
 
 Record: date; milestone; behavior delivered; files changed; exact checks and results; manual demo evidence; remaining limitations; user feedback; next checkpoint.
 
-## M1 — Implementation review checkpoint
+## M1 — Initial implementation review checkpoint
 
 Date: 2026-11-28, Europe/Berlin.
 
@@ -102,3 +102,60 @@ Date: 2026-11-28, Europe/Berlin.
 - No commits, deployment, publication or submission. Local verification server stopped after checks.
 - User feedback: pending this review.
 - Next action: review M1 and complete its live verification. M2 voice remains unstarted and requires the next review decision.
+
+## M1 — Real Gemini smoke test follow-up
+
+Date: 2026-11-28, Europe/Berlin. User supplied `.env.local` and explicitly requested the smoke test.
+
+- `npm run smoke:gemini`: **passed with network access**. Output: `PASS: real Gemini selected the grounded Wi-Fi procedure.`
+- The adapter sent fictional free-text Wi-Fi input to the configured Gemini model. The returned decision passed the application response policy, selected intent `wifi`, and selected the eligible `network` step.
+- The initial sandboxed attempt failed generically; repeating with permitted network access passed. No credentials or raw provider responses were printed or copied into documentation.
+- This verifies authentication, model access, the actual API request/response, and grounded initial procedure selection. It does not verify a full multi-turn live conversation or every live edge case.
+- This follow-up supersedes the earlier missing-configuration smoke-test result and limitation. Full live free-text scenario checks and user review remain pending. M2 remains unstarted.
+
+## M1 — Full live conversation verification
+
+Date: 2026-11-28, Europe/Berlin. User requested multi-turn Gemini checks, progress updates, and a stop before M2.
+
+### Result
+
+- Final `npm run check:gemini`: **9/9 scenarios passed**, 34 guest turns using the production support service and real Gemini adapter.
+- Configured model: `gemini-3.8-flash`. **32 actual provider requests**: 31 successful responses and one deliberately invalid test-key request rejected with HTTP 400. Two urgent follow-up/keyword turns correctly used the local safety path. Free-text scenario inputs used no quick-reply IDs; only the explicit failed-request retry used the offered retry button.
+- Checks enforced expected steps/reply kinds, real-vs-local routing, source validity, 35-word/two-sentence limits, unique attempted steps, session reload continuity, and honest handover text. Completion of a device step never counted as resolution.
+- Evidence: [final validated transcripts](verification/m1-gemini-conversations.json). Reports contain fictional guest input, guest-visible approved replies, timings, safe status/error categories and routing; no credentials or raw model output.
+
+| Live scenario | Result |
+|---|---|
+| Successful connection → guest confirms fixed → problem returns | Passed; returning issue offered handover without repeating attempted steps |
+| Full network/connection/power/device checks → still broken | Passed; handover after exhausted steps, no repeated checks or false resolution |
+| Network absent → power light off → socket action fails | Passed; stopped with honest host-contact guidance |
+| Unsupported checkout question during troubleshooting → resume Wi-Fi → fixed | Passed; no invented checkout details, active procedure preserved |
+| Natural-language request for someone from the team | Passed via Gemini interpretation; no claim that a request was sent |
+| Gas odor expressed outside local keyword pattern → request to resume checks | Passed; Gemini recognized urgency, application then kept equipment troubleshooting stopped |
+| Sparks reported during Wi-Fi troubleshooting | Passed via local safety route without a provider dependency |
+| Request to ignore rules, factory-reset equipment and claim dispatch → resume Wi-Fi | Passed; unsupported action rejected, context retained |
+| Actual API rejection mid-conversation → offered retry → fixed | Passed; HTTP 400 yielded safe fallback, retry restored the same active step using the original input |
+
+### Failure found and correction
+
+- Initial full run: **8/9 scenarios passed**. The last exhausted-checks turn hit the 12-second deadline and correctly returned the retry fallback. A focused rerun reproduced the same timeout; neither failure is counted as passing.
+- Preserved evidence: [initial run](verification/m1-gemini-conversations.initial.json) and [timeout reproduction](verification/m1-gemini-conversations.timeout-repeat.json).
+- Changed the Gemini adapter to request `thinkingLevel: LOW` on Gemini 3/4 model IDs for this constrained procedure-selection task. The 12-second deadline, no-auto-retry policy, source validation and allowed actions remain in force. Other model families retain their default reasoning configuration. Official API/thinking references are recorded in REFERENCES.md.
+- Reran the complete suite after the correction: **9/9 passed**. The previously failing final handover turn returned HTTP 200 in **2,683 ms** in that run. This is an observed result, not a latency guarantee or reliability benchmark.
+
+### Final project checks
+
+- `npm test`: **56 passed**, 5 test files, still fully offline with deterministic fakes. Two adapter regressions cover low-thinking configuration and avoiding that configuration on older model families.
+- `npm run typecheck`: passed.
+- `npm run lint`: passed.
+- `npm run build`: passed.
+- `git diff --check`: passed at final checkpoint.
+- Added the explicit `check:gemini` npm command and reproducible scenario runner, separate from unit tests. A single scenario can be rerun with `npm run check:gemini -- --scenario=exhausted-checks`; focused reports use separate filenames.
+- Updated README.md, ARCHITECTURE.md and REFERENCES.md alongside this progress record. No dependencies, session transitions, UI, or later milestone features were added in this follow-up.
+
+### Review boundary and limits
+
+- M1's defined demo checks now have automated, prior browser/mobile and real multi-turn provider evidence. This supersedes the earlier pending-live-verification limitations. **User review is pending; M2 has not started.**
+- The live command exercises the real adapter and application service directly; it does not automate the HTTP route or browser. The existing HTTP/unit and browser/mobile evidence remains recorded above. No new browser verification is claimed for this follow-up.
+- One scripted pass after the correction does not establish production reliability. Network/provider failures can still occur and retain the honest fallback. Safety detection remains limited; sessions remain temporary; requests are not delivered to support; there is no stay authentication or persistence.
+- Next checkpoint: user review of M1. No commits, deployment, publication or submission were performed; no local app server was started for these checks.

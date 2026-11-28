@@ -50,17 +50,27 @@ npm run smoke:gemini
 
 The smoke check sends fictional Wi-Fi text to Gemini and verifies an eligible grounded response. A successful mocked test run does **not** verify the live integration. See [progress evidence](docs/PROGRESS.md) for actual results and the outstanding review checkpoint.
 
+Run the separate live multi-turn scenarios explicitly (uses API quota):
+
+```sh
+npm run check:gemini
+# Focused recheck, saved to a separate report:
+npm run check:gemini -- --scenario=exhausted-checks
+```
+
+This exercises the real Gemini adapter and support service with fictional conversations, including one deliberately invalid test key to check API rejection and recovery. It does not change your configured key. Reports in `docs/verification/` record guest-visible replies, routes, timings and safe HTTP status/error categories; they contain no credentials or raw model output. These checks are separate from `npm test` and do not automate the browser.
+
 ## Milestone 1 behavior
 
 - Mobile-first English text chat, quick replies, loading and retry states, optional apartment details.
 - One fictional stay with approved Wi-Fi checks. No real guest data or credentials.
 - Gemini interprets free text in conversation context and selects a structured decision. Server code accepts only exact approved replies, sources, buttons, and eligible steps. Unapproved output uses a safe fallback without truncating instructions.
 - Explicit application state tracks attempted steps, outcomes, stopping conditions, guest confirmation, and human-help requests. Quick replies execute validated transitions locally. Exhausted checks stop; a returning problem offers human contact without restarting attempted steps.
-- Provider calls time out after 12 seconds, with no automatic retries. “Try again” retries interpretation without discarding the active procedure. Unconfirmed HTTP sends reuse the same request ID to avoid duplicate turns.
+- Provider calls time out after 12 seconds, with no automatic retries. Gemini 3/4 models use low thinking for this constrained procedure-selection task. “Try again” retries interpretation without discarding the active procedure. Unconfirmed HTTP sends reuse the same request ID to avoid duplicate turns.
 
 ## Current limits
 
-M1 implementation is ready for review; real Gemini verification requires credentials. M2 has not started.
+M1 is ready for review. The real Gemini smoke test and all nine live conversation scenarios passed with local credentials; see PROGRESS.md for the reproduced timeout, correction, and preserved evidence. M2 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 

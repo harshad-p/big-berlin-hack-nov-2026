@@ -33,6 +33,12 @@ describe("Gemini adapter (mock transport only)", () => {
     const adapter = new GeminiReasoner({ apiKey: "fake", model: "fake", fetcher: vi.fn().mockResolvedValue(response()) });
     await expect(adapter.decide(input)).rejects.toThrow();
   });
+  it.each(["gemini-3.8-flash", "gemini-2.5-flash"])("bounds reasoning on supported model families: %s", async (model) => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(envelope(JSON.stringify(input.choices[0])));
+    await new GeminiReasoner({ apiKey: "fake", model, fetcher }).decide(input);
+    const config = JSON.parse(fetcher.mock.calls[0][1]?.body as string).generationConfig;
+    expect(config.thinkingConfig).toEqual(model === "gemini-3.8-flash" ? { thinkingLevel: "LOW" } : undefined);
+  });
   it("times out and aborts without an automatic retry", async () => {
     const fetcher = vi.fn<typeof fetch>(() => new Promise(() => {}));
     const adapter = new GeminiReasoner({ apiKey: "fake", model: "fake", timeoutMs: 5, fetcher });

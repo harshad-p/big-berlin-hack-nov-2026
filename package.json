@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "smoke:gemini": "node --env-file-if-exists=.env.local --import tsx scripts/smoke-gemini.ts"
+    "smoke:gemini": "node --env-file-if-exists=.env.local --import tsx scripts/smoke-gemini.ts",
+    "check:gemini": "node --env-file-if-exists=.env.local --import tsx scripts/check-gemini-conversations.ts"
   },
   "dependencies": {
     "next": "^16.0.0",

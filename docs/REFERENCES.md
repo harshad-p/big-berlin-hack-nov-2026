@@ -1,5 +1,14 @@
 # Integration references
 
+## Gemini
+
+Official documentation inspected on 2026-11-28 during live M1 conversation verification.
+
+| Resource | Use | Verification |
+|---|---|---|
+| [Thinking levels](https://aistudio.google.com/docs/thinking#thinking-levels) | Low thinking for constrained procedure selection; Gemini 3.8 Flash supports low, medium and high. | Documentation inspected; live checks recorded in PROGRESS.md. |
+| [generateContent configuration](https://aistudio.google.com/api-reference/generate-content) | REST `generationConfig.thinkingConfig.thinkingLevel`; Gemini 3+ supports this configuration. | API reference inspected before changing the adapter. Older model families retain their default configuration. |
+
 ## Gradium
 
 Links supplied by the user; technical pages and repository overview inspected on 2026-11-28. Recheck current documentation when implementing. Never store coupon codes, API keys, or account credentials here.

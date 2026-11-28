@@ -44,6 +44,9 @@ export class GeminiReasoner implements Reasoner {
               ].join("\n") }] },
               contents: [{ role: "user", parts: [{ text: JSON.stringify(input) }] }],
               generationConfig: {
+                // Procedure selection needs little reasoning depth. Bound latency
+                // on the supported Gemini 3/4 families without changing the deadline.
+                ...(/^gemini-[34](?:[.-])/u.test(model) ? { thinkingConfig: { thinkingLevel: "LOW" } } : {}),
                 responseMimeType: "application/json",
                 responseJsonSchema: z.toJSONSchema(decisionSchema),
                 maxOutputTokens: 2048,
