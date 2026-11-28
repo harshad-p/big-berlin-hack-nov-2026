@@ -28,7 +28,7 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat() {
+export function Chat({ active = true }: { active?: boolean }) {
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,7 +58,9 @@ export function Chat() {
     });
     return () => controller.abort();
   }, []);
-  useEffect(() => { bottom.current?.scrollIntoView?.({ behavior: "smooth", block: "end" }); }, [view, loading, error]);
+  useEffect(() => {
+    if (active) bottom.current?.scrollIntoView?.({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
+  }, [view, loading, error, active]);
 
   async function send(payload: SendInput) {
     if (lock.current) return;
@@ -77,7 +79,7 @@ export function Chat() {
         throw new Error("unavailable");
       }
       setView(await response.json()); setDraft(""); setPending(null);
-      input.current?.focus();
+      if (!input.current?.closest("[hidden]")) input.current?.focus();
     } catch (failure) {
       setError(failure instanceof Error && failure.message === "refresh"
         ? "Your chat changed or expired. Please refresh it to continue."
@@ -90,19 +92,9 @@ export function Chat() {
     void send({ requestId: crypto.randomUUID(), revision: view.revision, message: message.trim(), ...(quickReplyId ? { quickReplyId } : {}) });
   }
 
-  return <main className="app">
-    <header className="stay-header">
-      <div className="brand"><span className="brand-mark" aria-hidden="true">⌂</span><span>stay support</span></div>
-      <span className="demo-tag">Demo stay</span>
-    </header>
-    <div className="chat-shell">
-      <section className="apartment-header" aria-label="Your apartment">
-        <span className="eyebrow">HERE FOR YOUR STAY</span>
-        <h1>{apartment.name}</h1>
-        <p>{apartment.location}</p>
-      </section>
+  return <section className="chat-shell" aria-label="Stay support chat">
+      <header className="chat-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>Stay support</h2><p>{apartment.name} · English</p></div></header>
       <section className="conversation" aria-label="Support conversation">
-        <div className="conversation-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>A little help, one step at a time.</h2><p>Let’s get your stay back on track.</p></div></div>
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
         </div>
@@ -125,6 +117,5 @@ export function Chat() {
         </form>
         <p className="demo-note">Fictional apartment · Requests aren’t sent to support.<br />Chat is temporary and resets when the server restarts.</p>
       </footer>
-    </div>
-  </main>;
+  </section>;
 }

@@ -1,5 +1,11 @@
 # Integration references
 
+## Arbio visual reference
+
+- [Public guest login](https://guest.arbio.com/auth/login), inspected visually and via computed styles on 2026-11-28. Observed white `#ffffff`, light gray `#f3f3f3`, near-black `#121212`, dark navy `#00091d`, and muted text `#5f5c70`. Rounded controls and a lime accent in the public artwork inform the prototype. `#dceb85` is our visually chosen lime accent, not a verified official brand token.
+- [Public corporate site](https://arbio.com/en), visually inspected during design discussion. It links guests to the reservation login; it is not evidence of the logged-in guest interface.
+- This is an independent Arbio-inspired demonstration, not an exact clone, approved design system or integration into Arbio's app. No authenticated guest pages were accessed. The apartment illustration is original inline SVG; typography uses system fallbacks, not Arbio's licensed font.
+
 ## Gemini
 
 Official documentation inspected on 2026-11-28 during live M1 conversation verification.

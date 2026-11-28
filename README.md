@@ -1,6 +1,6 @@
 # Guest support copilot
 
-A mobile-first guest support app for the Arbio challenge: short, useful help by text, then voice, with human handover, a later offline fallback, and SMS support in milestone 6.
+A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and text support under Get help. Independent prototype with fictional stay data; no integration into Arbio's actual app. Voice, tickets, offline support and SMS arrive in later milestones.
 
 **Core rule: one question or one action at a time.**
 
@@ -31,7 +31,9 @@ Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env.local` using a model available 
 npm run dev
 ```
 
-Open [the local app](http://127.0.0.1:3000). Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use the quick replies to exercise approved steps without provider calls. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
+Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartment guide** for approved instructions, or select **Get help** to chat. Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use quick replies for approved steps without provider calls. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
+
+You can leave Get help and return without losing your draft or conversation. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. Restarting clears temporary chats. Do not overwrite an existing `.env.local` when setting up again.
 
 ## Checks
 
@@ -62,7 +64,8 @@ This exercises the real Gemini adapter and support service with fictional conver
 
 ## Milestone 1 behavior
 
-- Mobile-first English text chat, quick replies, loading and retry states, optional apartment details.
+- Arbio-inspired responsive portal: My stay with fictional reservation details and password disclosure, Apartment guide from shared approved sources, and Get help with English text chat.
+- Quick replies, loading/retry states, optional apartment details, and conversation/draft preservation across portal navigation.
 - One fictional stay with approved Wi-Fi checks. No real guest data or credentials.
 - Gemini interprets free text in conversation context and selects a structured decision. Server code accepts only exact approved replies, sources, buttons, and eligible steps. Unapproved output uses a safe fallback without truncating instructions.
 - Explicit application state tracks attempted steps, outcomes, stopping conditions, guest confirmation, and human-help requests. Quick replies execute validated transitions locally. Exhausted checks stop; a returning problem offers human contact without restarting attempted steps.
@@ -70,7 +73,7 @@ This exercises the real Gemini adapter and support service with fictional conver
 
 ## Current limits
 
-M1 is ready for review. The latest combined Wi-Fi toggle revision passed 59 offline tests and a focused six-turn live Gemini check. The earlier smoke test and full nine-scenario run are preserved in PROGRESS.md alongside the timeout correction. M2 has not started.
+M1's portal redesign is ready for review; see PROGRESS.md for current tests and browser evidence. Earlier combined-toggle, live smoke and full conversation results are preserved there. M2 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 

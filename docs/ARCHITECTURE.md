@@ -13,7 +13,7 @@
 
 | Module | Owns |
 |---|---|
-| Guest interface | Conversation, short buttons, details disclosure, pending/error states, later microphone controls. |
+| Guest interface | Guest portal sections, shared apartment guide, conversation, short buttons, details disclosure, pending/error states, later microphone controls. |
 | Support service | Session state, approved steps, attempted actions, stop conditions, escalation and resolution. |
 | Apartment knowledge | Versioned instructions with stable source IDs and known limitations. |
 | Gemini adapter | Provider requests, structured response parsing, timeouts and bounded retries. |
@@ -24,6 +24,8 @@
 | Vonage SMS adapter, M6 | Inbound webhooks, outbound replies, delivery status, message deduplication, and authorized stay/session association. |
 
 ## Model response contract
+
+`GuestPortal` owns section navigation and Wi-Fi password disclosure. It lazily mounts `Chat` when Get help first opens and retains that instance while other sections are visible. `Chat` owns draft/pending/error state and skips scrolling or focusing hidden content. The backend session, Gemini adapter and approved transitions are shared and unchanged by portal navigation. The fixture supplies fictional stay metadata plus shared network/password fields; its versioned instruction sources feed both guide and support details.
 
 Implemented in `src/lib/support/types.ts`; M1 adds `resolved` and `fallback` kinds:
 

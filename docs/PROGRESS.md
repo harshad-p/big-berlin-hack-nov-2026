@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1 text support core: ready for review after the combined Wi-Fi toggle revision. Prior full live suite passed; latest revision passed 59 offline tests and the focused six-turn live Gemini check.
+- M1: Arbio-inspired guest portal redesign ready for review. My stay, Apartment guide and Get help are implemented; 63 offline tests and desktop/mobile browser checks pass. Existing Gemini support remains within M1.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Toggle revision verified; awaiting user review | 59 offline tests; typecheck, lint, build; focused 6-turn live check; prior browser and full-suite evidence below |
+| M1 Text support | Portal redesign verified; awaiting user review | 63 offline tests; typecheck, lint, build; desktop/mobile portal and live browser support checks; earlier focused/full live evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -24,6 +24,7 @@
 - Prioritize customer happiness and minimal reading over sponsor count.
 - Main track: Arbio. Core providers: Gemini reasoning, then Gradium voice.
 - Build a standalone mobile-first web app; no fictional booking-app shell.
+- Superseding the original standalone-chat layout, the user approved an Arbio-inspired guest portal in M1: My stay, shared Apartment guide and Get help. It is an independent fictional prototype, with no actual booking/account integration or payment flow.
 - Start with English text support for one fictional apartment’s Wi-Fi issue.
 - One question or action per reply; default 2 sentences / 35 words, with essential safety exceptions.
 - User-approved M1 refinement: switching device Wi-Fi off and back on is one familiar toggle step, followed by one `Done` and a separate resolution question.
@@ -175,3 +176,34 @@ Date: 2026-11-28, Europe/Berlin. User requested combining the off/on instruction
 - `git diff --check`: passed. No new browser check is claimed; the real quick-reply service flow is covered by the regression tests, and free text by the live check.
 - For manual review, restart the development server and begin a fresh chat so temporary sessions use the revised procedure. Session migration is not part of this in-memory demo.
 - Ready for user review. M2 remains unstarted; no commit, deployment, or submission was performed.
+
+## M1 — Arbio-inspired guest portal review revision
+
+Date: 2026-11-28, Europe/Berlin. User approved replacing the standalone chat surface with My stay, Apartment guide and Get help, using Arbio-inspired colors, tests and documentation, and stopping before M2.
+
+### Delivered
+
+- My stay is the default screen: one fictional apartment/reservation, arrival/departure dates, guest count, reference, original apartment illustration, and Wi-Fi network with show/hide password disclosure.
+- Apartment guide reads the same approved instruction sources as chat details. Topics disclose on demand; unsupported arrival/checkout information directs guests to their booking confirmation.
+- Get help lazily opens the existing support chat. Desktop shows apartment context beside chat; mobile prioritizes the chat with portal navigation above. The mounted chat retains drafts, pending sends and conversation when guests visit other sections. Hidden replies do not steal focus or scroll other sections.
+- Replaced the green theme with observed public guest-app neutrals and dark navy controls, plus a visually chosen lime accent. Public reference and exact-vs-inspired colors are documented in REFERENCES.md. System typography and an original inline SVG avoid importing proprietary fonts or property photography.
+- Clearly labeled as an independent prototype with fictional stay data and no Arbio booking connection. No fake authentication, booking actions or message-delivery claims were introduced.
+- Added `src/components/guest-portal.tsx` and its interaction tests; updated chat presentation/active-state behavior, page/metadata, global styles, and shared fictional fixture fields. Support transitions and provider integration logic remain unchanged.
+- Updated PRODUCT.md, WORKFLOW.md, PLAN.md, ARCHITECTURE.md, REFERENCES.md and README.md to reflect the user-approved surface change and review instructions.
+
+### Verification
+
+- `npm test`: **63 passed**, 6 files. Four new portal tests cover default-screen/lazy support loading, password/guide disclosure, draft/session preservation across navigation, and background reply completion without navigation or focus loss. Existing quick-reply, retry, safety, grounding, procedure and provider regressions still pass. Unit tests remain offline.
+- `npm run typecheck`: passed.
+- `npm run lint`: passed.
+- `npm run build`: passed after the final styling changes.
+- `git diff --check`: passed at final checkpoint.
+- Browser: inspected My stay and expanded guide content; verified navigation back to an existing conversation. Checked desktop at 1280 × 900 and narrow layouts at 320 × 740 / 375 × 812. Measured document width equal to viewport width at both narrow sizes. Adjusted mobile chat height after observing cramped conversation space.
+- Browser: real Gemini interpreted fictional free text and produced a grounded network question. In a fresh production preview, quick replies reached the current combined Wi-Fi toggle; real Gemini interpreted “I've turned my phone's Wi-Fi off and back on.” as completion and asked whether Wi-Fi worked. `Fixed` then confirmed resolution. No full live nine-scenario rerun is claimed for this UI revision; prior run artifacts remain unchanged.
+- The user's existing development server was available on port 3000. A separate dev-server attempt on 3001 refused the shared Next.js dev lock; the existing server was not stopped. A fresh production preview on 3001 verified the current support procedure and was stopped after checks.
+
+### Review boundary and limits
+
+- Existing development hot reload can retain an older in-memory support service: observed the pre-toggle split step on the user's running server, while a fresh production process served the correct current combined step. **Restart the development server before reviewing support behavior**, then open My stay → Get help. Restarting clears temporary chats. The portal on the existing server is left open for visual review.
+- Public Arbio styling is a reference, not an approved brand system or evidence of its authenticated app. No integration into Arbio's actual app, booking system or account backend exists.
+- Review pending. **M2 remains unstarted.** No commits, publication, deployment or submission performed. The user's existing development server was left running.

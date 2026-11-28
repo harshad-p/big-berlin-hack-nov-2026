@@ -6,7 +6,8 @@ This diagram shows the target flow. Offline handling, voice, persistence, and in
 
 ```mermaid
 flowchart TD
-    A[Open support for this stay] --> B[Type a problem or use voice]
+    P[My stay or Apartment guide] --> A[Open Get help for this stay]
+    A --> B[Type a problem or use voice]
     B --> C{Connection available?}
     C -->|Yes| D[Gemini uses apartment guidance]
     C -->|No, offline pack available| E[Local model selects approved guidance]
@@ -32,6 +33,8 @@ flowchart TD
 ```
 
 Urgent offline cases also show available emergency/contact guidance immediately. A pending request is never presented as received support. “Resolved” is local until the server acknowledges it when disconnected.
+
+M1 portal navigation shares one support session. Opening `Get help` starts loading the chat; switching to `My stay` or `Apartment guide` keeps it mounted but hidden. Drafts and pending replies remain intact, and background replies do not move focus into the hidden chat. The guide and support details read the same fictional apartment fixture.
 
 ## Online voice path
 
