@@ -1,6 +1,6 @@
 # Guest support copilot
 
-A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and text support under Get help. Independent prototype with fictional stay data; no integration into Arbio's actual app. Voice, tickets, offline support and SMS arrive in later milestones.
+A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. Voice, tickets, offline support and SMS arrive in later milestones.
 
 **Core rule: one question or one action at a time.**
 
@@ -34,6 +34,8 @@ npm run dev
 Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartment guide** for approved instructions, or select **Get help** to chat. Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use quick replies for approved steps without provider calls. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
 
 Get help and the bottom-right launcher open a floating chat over the current portal page. Close it with the close button or Escape; reopening preserves your draft, topic and conversation. You can keep using the portal behind it. On mobile the panel nearly fills the screen. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. Restarting clears temporary chats. Do not overwrite an existing `.env.local` when setting up again.
+
+The assistant is **Ramu Kaaka**. Tap **Ask Ramu Kaaka** on the reception-bell launcher to open it. The same small bell with subtle eyes appears in the header and gives one brief press/wobble greeting. There is no sound or repeated bouncing; reduced-motion preferences disable motion and urgent sessions stay still. The portal retains its Arbio-inspired identity.
 
 My stay now opens with an automatic welcome and a clearly simulated key-collection acknowledgement, without asking you to confirm arrival. Suggested topics change with the Berlin stay date: arrival-day help, issues during the stay, departure questions, and after-stay help. Only Wi-Fi offers troubleshooting; other topics show honest contact guidance and send no requests. Damage remains available in every phase. Opening/reloading the page refreshes the date context; there is no location tracking, phone notification or real key-collection integration.
 

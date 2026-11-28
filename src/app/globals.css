@@ -86,14 +86,23 @@ dd { margin: 0; }
 .floating-support .chat-shell { height: 100%; min-height: 0; }
 .chat-close { margin-left: auto; flex-shrink: 0; width: 44px; height: 44px; padding: 0; font-size: 1.7rem; line-height: 1; border: 0; }
 .chat-launcher { position: fixed; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 9; background: var(--navy); color: white; border: 0; box-shadow: 0 4px 20px #0002; display: flex; align-items: center; gap: 10px; padding: 12px 20px; }
-.chat-launcher span { display: grid; place-items: center; width: 28px; height: 28px; background: var(--lime); color: var(--ink); border-radius: 50%; font-size: 1.3rem; }
+.ramu-bell { display: block; width: 40px; height: 40px; flex-shrink: 0; color: var(--navy); overflow: visible; }
+.chat-launcher .ramu-bell { width: 36px; height: 36px; color: var(--lime); }
+.chat-launcher .ramu-bell .bell-body { color: var(--navy); }
+.chat-launcher:active .bell-plunger { transform: translateY(3px); }
+.chat-launcher:active .bell-body { transform: translateY(1px); }
+.bell-body { transform-origin: 32px 48px; }
+.ramu-bell.is-greeting .bell-body { animation: ramu-welcome 560ms ease-out 1; }
+.ramu-bell.is-greeting .bell-plunger { animation: ramu-press 220ms ease-out 1; }
+@keyframes ramu-press { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } }
+@keyframes ramu-welcome { 0%, 30%, 100% { transform: rotate(0); } 44% { transform: rotate(-5deg); } 62% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
 .chat-launcher:hover:not(:disabled) { background: #242a38; }
 .chat-topics { border-bottom: 1px solid var(--line); flex-shrink: 0; max-height: 230px; overflow-y: auto; }
 .chat-topics summary { cursor: pointer; padding: 12px 24px; min-height: 44px; font-size: .9375rem; }
 .chat-topics .issue-options { padding: 0 16px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chat-topics .issue-options button { padding: 10px 12px; font-size: .875rem; }
 .chat-topics .issue-options small { font-size: .75rem; }
-.support-icon { background: var(--lime); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; }
+.support-icon { width: 44px; height: 44px; display: grid; place-items: center; flex-shrink: 0; }
 .conversation { padding: 24px; flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
 .message { max-width: 90%; margin-bottom: 24px; overflow-wrap: anywhere; }
 .speaker { display: block; font-size: .75rem; color: var(--muted); margin: 0 0 6px 2px; }
@@ -149,4 +158,7 @@ dd { margin: 0; }
   .message { max-width: 96%; }
   .portal-footer { padding: 24px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .ramu-bell *, .chat-launcher:active .bell-body, .chat-launcher:active .bell-plunger { animation: none !important; transition: none !important; transform: none !important; }
+}

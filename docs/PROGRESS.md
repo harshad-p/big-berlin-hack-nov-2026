@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1: floating support window ready for review. Get help, the launcher and portal shortcuts open the same chat over My stay or Apartment guide. Closing preserves the current portal page, conversation, topics and draft.
+- M1: Ramu Kaaka identity ready for review. Ask Ramu Kaaka opens the existing floating chat using an original reception bell with subtle eyes and a brief tap greeting. Closing preserves the portal page, conversation, topics and draft.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Floating chat verified; awaiting user review | 84 offline tests; typecheck, lint, build; desktop/mobile floating-panel, close/reopen and draft browser checks; earlier Gemini evidence below |
+| M1 Text support | Ramu Kaaka identity verified; awaiting user review | 86 offline tests; typecheck, lint, build; prior bell/motion/mobile browser checks and Gemini evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -269,3 +269,42 @@ Date: 2026-11-28, Europe/Berlin. User requested opening the agent as a floating 
 - Browser: at 1280 × 900 verified a floating window over the unchanged My stay page. Typed a draft, closed with Escape, moved to Apartment guide, reopened through the launcher, and confirmed the draft remained. At 320 × 740 the panel bounds were left/top 8px, right 312px, bottom 732px, within the viewport with no horizontal page overflow. Close returned to the same guide page and restored launcher focus.
 - Updated product/workflow/plan/architecture/README docs. No new Gemini calls were necessary for this presentation change; prior provider checks remain historical evidence.
 - Separate preview stopped and existing user development server left untouched. Ready for review in M1. **M2 is unstarted.** No commit, deployment, publication or submission performed.
+
+## M1 — Stayci reception-bell identity
+
+Historical checkpoint: superseded by the Ramu rename below; the bell design and animation are retained.
+
+Date: 2026-11-28, Europe/Berlin. User selected Stayci and approved the reception bell with subtle eyes, Ask Stayci launcher, tap animation, tests/docs and a stop before M2.
+
+- Added original reusable `StayciBell` inline SVG: reception-bell dome, tabletop base, small plunger and two subtle eyes, with no mouth or separate avatar. Uses the existing lime/navy palette; no raster generation, remote asset, proprietary font, runtime dependency or audio was added.
+- Launcher text and accessible name are **Ask Stayci**. The same bell appears in the floating chat header beside **Stayci**, on support cards and in the guide. Assistant message labels and dialog/region names also identify Stayci. Generic portal navigation remains Get help, keeping Arbio-inspired portal identity separate from the assistant.
+- New conversations introduce Stayci once: “Hi, I’m Stayci, your stay assistant. What can I help you with?” Existing conversations and drafts are preserved on close/reopen; support eligibility and transitions are unchanged.
+- Pointer activation depresses the plunger, and the header runs one brief press/wobble greeting after loading a non-urgent conversation. The 560ms greeting runs once per opening, without delaying the window or looping during replies. Hidden and urgent conversations disable it. Reduced-motion CSS disables animations, transitions and press transforms. No sound plays.
+- `npm test`: **86 passed**, 7 files. Updated launcher/dialog/region identity selectors and added regressions for one introduction across hide/reopen and a still bell on urgent sessions. Existing close/Escape/focus, draft, topic, duplicate-send and procedure tests remain passing.
+- `npm run typecheck`, `npm run lint`, `npm run build`: **passed**. `git diff --check`: passed at final checkpoint.
+- Browser: verified Ask Stayci opens the labelled floating chat and displays the bell and new introduction. Computed greeting animation was `stayci-welcome`, duration `0.56s`, iteration count `1`. An urgent fictional sparks input followed by close/reopen produced computed animation `none`. No Gemini call was needed for that local safety route.
+- At 320 × 740 the launcher remained within the viewport (right 304px, bottom 724px) and the page had no horizontal overflow. Reduced-motion stylesheet overrides were inspected; the user's system preference was not changed (browser reported reduced motion off). No claim of a full reduced-motion device playback test is made.
+- Updated product/workflow/plan/architecture/README docs. No new provider integration or full live-Gemini suite rerun for this identity change. Restart an older development process to receive the new initial greeting in its temporary support service.
+- Separate preview stopped; existing user development server left untouched. Ready for review in M1. **M2 remains unstarted.** No commits, deployment, publication or submission performed.
+
+## M1 — Rename the assistant to Ramu
+
+Date: 2026-11-28, Europe/Berlin. User selected Ramu and requested Ask Ramu, preservation of the reception bell/animation, tests/docs updates, and a stop before M2.
+
+- Renamed the launcher and accessible name to **Ask Ramu**, the chat/header/dialog/message labels to **Ramu**, support entry buttons to **Chat with Ramu**, and the new-session introduction to “Hi, I’m Ramu, your stay assistant. What can I help you with?”
+- Renamed the reusable component/file to `RamuBell` / `ramu-bell.tsx` and updated imports, CSS selectors/keyframe identifiers, tests and active product/workflow/plan/architecture/README documentation. Previous progress entries remain historical evidence rather than being retroactively renamed.
+- Bell SVG geometry, subtle eyes, palette, 560ms one-shot wobble, 220ms plunger press, reduced-motion rules, urgent stillness, floating-window behavior, saved drafts and support transitions are unchanged.
+- `npm test`: **86 passed**, 7 files. `npm run typecheck`, `npm run lint`, `npm run build`: passed. `git diff --check`: passed at final checkpoint.
+- No old-name references remain in application source, tests, README or active product/workflow/plan/architecture documentation. No new Gemini calls or full live-provider rerun were needed for this rename.
+- An older running development process may retain its previous in-memory greeting; restart it for a fresh Ramu conversation. No historical guest messages were rewritten.
+- Ready for user review within M1. **M2 remains unstarted.** No commits, deployment, publication or submission performed.
+
+## M1 — Use the full name Ramu Kaaka
+
+Date: 2026-11-28, Europe/Berlin. User chose **Ramu Kaaka**, explaining that Kaaka carries respect.
+
+- Updated the launcher to **Ask Ramu Kaaka**, chat/dialog/message labels and support entry buttons to the full name, and the new-session greeting to “Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?”
+- Updated identity assertions in existing tests and active documentation. Kept `RamuBell`, SVG geometry, CSS animation identifiers, timing, accessibility/motion safeguards and all support behavior unchanged.
+- `npm test`: **86 passed**, 7 files. `npm run typecheck`, `npm run lint`, `npm run build`: passed. `git diff --check`: passed at final checkpoint. No new browser or live-provider check was needed for this text-only refinement.
+- Restart an older development process for the revised in-memory greeting. Existing historical progress entries and guest messages are not rewritten.
+- Ready for review in M1; **M2 remains unstarted**. No commit, deployment, publication or submission performed.

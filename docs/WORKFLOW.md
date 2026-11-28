@@ -36,6 +36,8 @@ Urgent offline cases also show available emergency/contact guidance immediately.
 
 M1 portal navigation shares one support session. Opening `Get help` starts loading a floating chat over the current page. Switching between My stay and Apartment guide does not close or reset it. Close or Escape hides the mounted chat and returns focus to its opener; reopening through the launcher restores it. Drafts and pending replies remain intact, and replies do not move focus from the portal into a hidden window. The guide and support details read the same fictional apartment fixture.
 
+The persistent launcher is labelled `Ask Ramu Kaaka`. The bell depresses on activation and gives one brief greeting in the header after the conversation loads. Opening is immediate and does not wait for the animation. Reduced-motion preferences disable the press/wobble, urgent sessions suppress the greeting, and loading remains visible text/dots without mascot looping or sound.
+
 My stay needs no arrival confirmation. The page uses a server-supplied clock and apartment-timezone stay dates to select suggestions; opening/reloading the page refreshes the phase. Only a completed, nonfuture fictional collection event enables the key-collection message. Every portal issue opens Get help. The agent's `Help topics` picker also offers the complete topic list with stay-relevant issues first. Selecting Wi-Fi can start the offered Wi-Fi quick reply only for a new session (revision zero); loaded conversations and drafts are preserved. Unsupported topics show contact guidance inside the agent, without sending to Gemini or the host. Opening the agent still loads its session through the normal GET endpoint.
 
 ## Online voice path

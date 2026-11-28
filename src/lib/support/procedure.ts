@@ -7,7 +7,7 @@ const buttons = (...items: string[]) => [...items.map((item) => {
   return { id, label };
 }), help];
 const replies: Record<Phase, SupportReply> = {
-  start: { kind: "question", message: "What can I help you with?", quickReplies: buttons("wifi:Wi-Fi isn’t working"), sourceIds: [] },
+  start: { kind: "question", message: "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?", quickReplies: buttons("wifi:Wi-Fi isn’t working"), sourceIds: [] },
   network: { kind: "question", message: "Can you see Courtyard-Guest in your device’s Wi-Fi settings?", quickReplies: buttons("yes:Yes", "no:No"), sourceIds: ["wifi.network"], stepId: "network" },
   connect: { kind: "instruction", message: "Please connect to Courtyard-Guest using the password in More details.", quickReplies: buttons("fixed:Fixed", "still_broken:Still broken"), sourceIds: ["wifi.network"], stepId: "connect" },
   power: { kind: "question", message: "Does the router beside the TV have a power light on?", quickReplies: buttons("yes:Light on", "no:Light off"), sourceIds: ["wifi.router"], stepId: "power" },

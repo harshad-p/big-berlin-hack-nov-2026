@@ -6,6 +6,7 @@ import type { ChatView, Message } from "../lib/support/types";
 import type { SendInput } from "../lib/support/service";
 import type { Issue } from "../lib/stay-experience";
 import { IssueChoices } from "./issue-choices";
+import { RamuBell } from "./ramu-bell";
 
 async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
   const response = await fetch("/api/chat", { cache: "no-store", signal });
@@ -15,8 +16,8 @@ async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
 
 function ChatMessage({ message }: { message: Message }) {
   const sources = message.reply?.sourceIds ?? [];
-  return <article className={`message ${message.role}`} aria-label={message.role === "guest" ? "You" : "Stay support"}>
-    <span className="speaker">{message.role === "guest" ? "You" : "Stay support"}</span>
+  return <article className={`message ${message.role}`} aria-label={message.role === "guest" ? "You" : "Ramu Kaaka"}>
+    <span className="speaker">{message.role === "guest" ? "You" : "Ramu Kaaka"}</span>
     <div className="bubble">
       <p>{message.text}</p>
       {sources.length > 0 && <details>
@@ -117,8 +118,8 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
     if (issue.supported && view?.revision === 0 && !draft.trim() && wifi) submit(wifi.label, "wifi");
   }
 
-  return <section className="chat-shell" aria-label="Stay support chat">
-      <header className="chat-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>Stay support</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
+  return <section className="chat-shell" aria-label="Ramu Kaaka chat">
+      <header className="chat-heading"><span className="support-icon"><RamuBell animate={active && !!view && view.reply.kind !== "urgent"} /></span><div><h2>Ramu Kaaka</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
       {issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh} /></details>}
       <section className="conversation" aria-label="Support conversation">
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">

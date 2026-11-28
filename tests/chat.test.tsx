@@ -19,6 +19,25 @@ function transport() {
 }
 
 describe("guest chat interactions", () => {
+  it("introduces Ramu Kaaka once and preserves the chat when its greeting is stopped", async () => {
+    const fetcher = transport();
+    const { rerender } = render(<Chat />);
+    expect(await screen.findByText("Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Ramu Kaaka" })).toBeVisible();
+    expect(screen.getByRole("article", { name: "Ramu Kaaka" })).toBeVisible();
+    rerender(<Chat active={false} />);
+    expect(document.querySelector(".ramu-bell.is-greeting")).not.toBeInTheDocument();
+    rerender(<Chat active />);
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(screen.getAllByText(initialReply.message)).toHaveLength(1);
+  });
+  it("keeps the bell still when reopening an urgent conversation", async () => {
+    const reply = replyFor(initialState(), "urgent");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ revision: 1, reply, messages: [{ id: "urgent", role: "assistant", text: reply.message, reply }] })));
+    render(<Chat />);
+    expect(await screen.findByText(reply.message)).toBeVisible();
+    expect(document.querySelector(".ramu-bell.is-greeting")).not.toBeInTheDocument();
+  });
   it("starts a suggested Wi-Fi issue only once under Strict Mode", async () => {
     const fetcher = vi.fn<typeof fetch>(async (_url, options) => Response.json(options?.method === "POST" ? nextView : initial));
     vi.stubGlobal("fetch", fetcher);

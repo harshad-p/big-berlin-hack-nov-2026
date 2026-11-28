@@ -21,13 +21,13 @@ describe("guest portal", () => {
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     const trigger = navigation().getByRole("button", { name: "Get help" });
     await user.click(trigger);
-    expect(screen.getByRole("dialog", { name: "Stay support" })).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "Ramu Kaaka" })).toHaveFocus();
     expect(screen.getByRole("region", { name: "Your stay" })).toBeVisible();
     expect(navigation().getByRole("button", { name: "My stay" })).toHaveAttribute("aria-current", "page");
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
-    await user.click(screen.getByRole("button", { name: "Open stay support" }));
+    await user.click(screen.getByRole("button", { name: "Ask Ramu Kaaka" }));
     await user.click(screen.getByRole("button", { name: "Close chat" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(fetcher).toHaveBeenCalledOnce();
@@ -70,7 +70,7 @@ describe("guest portal", () => {
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
     await user.click(navigation().getByRole("button", { name: "Get help" }));
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Your message" })).toBeEnabled());
-    const chat = screen.getByRole("region", { name: "Stay support chat" });
+    const chat = screen.getByRole("region", { name: "Ramu Kaaka chat" });
     await user.click(within(chat).getByText("Help topics", { exact: true }));
     expect(within(chat).getByRole("button", { name: /Checkout instructions/u })).toBeVisible();
     expect(within(chat).getByRole("button", { name: /No hot water/u })).toBeVisible();
@@ -91,16 +91,16 @@ describe("guest portal", () => {
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "Keep this draft");
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Ramu Kaaka" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(input).toHaveValue("Keep this draft");
     expect(fetcher).toHaveBeenCalledOnce();
     await user.clear(input);
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Ramu Kaaka" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(await screen.findByText(reply.message)).toBeVisible();
     expect(fetcher).toHaveBeenCalledTimes(2);
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Ramu Kaaka" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it("resumes a previously saved chat instead of starting another Wi-Fi procedure", async () => {
@@ -121,7 +121,7 @@ describe("guest portal", () => {
     expect(screen.getByRole("region", { name: "Your stay" })).toHaveTextContent(apartment.stay.reference);
     expect(screen.queryByRole("textbox", { name: "Your message" })).not.toBeInTheDocument();
     expect(fetcher).not.toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "Chat with stay support" }));
+    await user.click(screen.getByRole("button", { name: "Chat with Ramu Kaaka" }));
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Your message" })).toBeEnabled());
     expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-expanded", "true");
     expect(fetcher).toHaveBeenCalledOnce();
