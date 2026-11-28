@@ -19,7 +19,7 @@ Help the guest resolve a stay problem with minimal reading, minimal repetition, 
 
 ## Core guest experience
 
-The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini selects a relevant next step using fictional apartment instructions. Voice is added to the same support session later.
+The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini selects a relevant next step using fictional apartment instructions. M2 adds opt-in online voice to the same support session: review the transcript before sending, hear the reply, interrupt audio, or switch to text.
 
 ## Non-negotiable communication rules
 
@@ -68,7 +68,7 @@ Buttons: `Fixed` / `Still broken` / `Get help`
 
 ## Later features, in order
 
-- Gradium voice input/output with Gemini reasoning.
+- M2: Gradium voice input/output with Gemini reasoning (implementation present; see PROGRESS.md for live acceptance).
 - Persistent tickets, human handover, and guest-confirmed resolution.
 - Shared outage association and restoration follow-up.
 - Downloaded guidance, a narrowly trained local model, and reconnection sync.

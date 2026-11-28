@@ -13,19 +13,19 @@
 
 | Module | Owns |
 |---|---|
-| Guest interface | Guest portal sections, shared apartment guide, conversation, short buttons, details disclosure, pending/error states, later microphone controls. |
+| Guest interface | Guest portal sections, shared apartment guide, conversation, short buttons, details disclosure, pending/error states, microphone/transcript and playback controls. |
 | Support service | Session state, approved steps, attempted actions, stop conditions, escalation and resolution. |
 | Apartment knowledge | Versioned instructions with stable source IDs and known limitations. |
 | Gemini adapter | Provider requests, structured response parsing, timeouts and bounded retries. |
 | Response policy | Concision, allowed action validation, evidence/source validation, safe fallback. |
 | Ticket service, later | Authorized transitions, ownership, guest confirmation, durable storage, deduplication. |
-| Gradium adapter, later | Streaming transcription/speech, interruption and cancellation. |
+| Gradium adapter | Server token exchange and speech synthesis; browser transcription, interruption and cancellation. |
 | Offline engine, later | Downloaded knowledge, local inference, pending actions, synchronization. |
 | Vonage SMS adapter, M6 | Inbound webhooks, outbound replies, delivery status, message deduplication, and authorized stay/session association. |
 
 ## Model response contract
 
-`GuestPortal` owns My stay/Apartment guide navigation separately from the floating window's open/closed state. It lazily mounts `Chat` on first opening and retains that instance after closing. The fixed panel is a labelled non-modal dialog; desktop portal interaction remains available behind it. Escape/close restores opener focus, falling back to the launcher if that opener no longer exists. Mobile CSS expands the same panel to nearly fill the viewport. `Chat` owns draft/pending/error state, skips scrolling/focusing hidden content, and does not pull focus from another portal control when a reply arrives. The backend session, Gemini adapter and approved transitions are unchanged. The shared fixture supplies fictional stay metadata and apartment instructions.
+`GuestPortal` supports native GET form submission (`/?help=open`) for support entry buttons before hydration; the server seeds the panel open, and normal chat loading resumes the cookie-bound session. After hydration, the same form is intercepted to open the retained panel without navigation. `GuestPortal` owns My stay/Apartment guide navigation separately from the floating window's open/closed state. It lazily mounts `Chat` on first opening and retains that instance after closing. The fixed panel is a labelled non-modal dialog; desktop portal interaction remains available behind it. Escape/close restores opener focus, falling back to the launcher if that opener no longer exists. Mobile CSS expands the same panel to nearly fill the viewport. `Chat` owns draft/pending/error state, skips scrolling/focusing hidden content, and does not pull focus from another portal control when a reply arrives. The backend session, Gemini adapter and approved transitions are unchanged. The shared fixture supplies fictional stay metadata and apartment instructions.
 
 `RamuBell` is a reusable original inline SVG, not a generated raster or separate avatar. Its decorative SVG is hidden from assistive technology; the launcher, header and assistant message labels identify Ramu Kaaka in text. CSS handles one-shot plunger/body motion; the header enables it only for an active, loaded, non-urgent conversation. Reduced-motion CSS disables animations and press transforms. No timer delays opening, no audio is played, and no provider request is needed for the identity animation.
 
@@ -79,3 +79,11 @@ SMS is a planned M6 channel: `guest SMS → Vonage webhook → shared support se
 - Tavily: optional public-information research with sources; apartment troubleshooting still uses approved knowledge.
 - Shared incidents: associate tickets and fan out updates; restoration does not automatically close guest cases.
 - Security scanning: Aikido after the working core, with documented findings and fixes.
+
+## M2 voice boundary
+
+`VoiceClient` owns one microphone WebSocket or one speech playback operation. An operation generation invalidates late permission, network, stream and playback callbacks. Cancellation aborts HTTP, closes the socket, disconnects the AudioWorklet, stops microphone tracks, closes the audio context, pauses audio and revokes the object URL. Setup waits for `ready`; capture sends 80ms signed little-endian PCM at the actual context sample rate. Done speaking flushes residual worklet samples before EOS; Gradium's terminal EOS finalizes the transcript. Timestamp-keyed segments prevent duplicate transcript fragments without discarding intentional repeated words. There is no automatic reconnect, VAD submission or always-on capture. Capture stops after 60 seconds; setup/finalization and synthesis have bounded timeouts.
+
+`useVoice` integrates this operation into the mounted `Chat`. The editable transcript appends to an existing draft and uses the ordinary `/api/chat` send, revision, lock and retry path. Optional `channel` metadata records guest voice/text provenance; it does not change model permissions or procedure transitions. All assistant text remains validated by the support service before synthesis. Interruption cancels audio only; it never rolls back a confirmed turn. Close/hidden-tab cleanup preserves history, draft and pending chat requests. Text edits explicitly leave voice mode.
+
+`/api/voice` requires the existing session cookie, same origin and a localhost host; it never creates a session. `SupportService.read` returns a copy and rejects expired sessions. The local-demo endpoint caps spending at 12 requests/session/minute, issues a fresh single-use token for each STT WebSocket, or synthesizes a selected server-owned assistant message. Clients cannot submit arbitrary TTS text. Gradium credentials remain in the server adapter. REST TTS fits our complete short replies; the browser plays the resulting WAV with an explicit interruption control. Raw audio and tokens are not stored or logged by application code. This is local-only until real stay authentication exists; cookie presence is not authentication. No M3 persistence or handover behavior is added.

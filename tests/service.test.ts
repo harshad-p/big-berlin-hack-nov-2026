@@ -14,6 +14,22 @@ function harness() {
 }
 
 describe("support service", () => {
+  it("preserves attempts, outcomes and history across voice/text switches with idempotent voice sends", async () => {
+    const { service, id, decide, payload } = harness();
+    const spoken = { ...payload(), channel: "voice" as const };
+    const first = await service.send(id, spoken);
+    expect(await service.send(id, spoken)).toEqual(first);
+    const second = await service.send(id, { ...payload(first.revision, "Yes"), quickReplyId: "yes", channel: "text" });
+    decide.mockImplementationOnce(async (input) => ({ intent: "still_broken", reply: replyFor(input.state, "still_broken") }));
+    const final = await service.send(id, { ...payload(second.revision, "It still does not work"), channel: "voice" });
+    expect(decide.mock.calls[1][0].state.attemptedStepIds).toEqual(["network", "connect"]);
+    expect(final.reply.stepId).toBe("power");
+    expect(final.messages.filter((item) => item.role === "guest").map((item) => item.channel)).toEqual(["voice", "text", "voice"]);
+    expect(service.read(id)).toEqual(final);
+    final.messages.splice(0);
+    expect(service.read(id).messages).toHaveLength(7);
+    expect(() => service.read("missing")).toThrow("expired");
+  });
   it("uses Gemini reasoning for free text with conversation and apartment state", async () => {
     const { service, id, decide, payload } = harness();
     const view = await service.send(id, payload());

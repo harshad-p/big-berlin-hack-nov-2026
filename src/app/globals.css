@@ -162,3 +162,7 @@ dd { margin: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; }
   .ramu-bell *, .chat-launcher:active .bell-body, .chat-launcher:active .bell-plunger { animation: none !important; transition: none !important; transform: none !important; }
 }
+
+.voice-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.voice-controls button { padding: 7px 12px; font-size: .8125rem; }
+.voice-status { margin: 6px 0 10px; font-size: .8125rem; color: var(--muted); }

@@ -27,10 +27,10 @@ function ApartmentIllustration() {
   </svg>;
 }
 
-export function GuestPortal({ now }: { now: string }) {
+export function GuestPortal({ now, initialChatOpen = false }: { now: string; initialChatOpen?: boolean }) {
   const [page, setPage] = useState<Page>("stay");
-  const [openedHelp, setOpenedHelp] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
+  const [openedHelp, setOpenedHelp] = useState(initialChatOpen);
+  const [chatOpen, setChatOpen] = useState(initialChatOpen);
   const panel = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const launcher = useRef<HTMLButtonElement>(null);
@@ -69,13 +69,15 @@ export function GuestPortal({ now }: { now: string }) {
     } else setPage(next);
   }
   return <div className="portal">
+    {/* Native GET submission also works before React has hydrated the buttons. */}
+    <form id="open-help" action="/" method="get" onSubmit={(event) => { event.preventDefault(); navigate("help"); }} />
     <a className="skip-link" href="#portal-content">Skip to content</a>
     <header className="portal-header">
       <div className="portal-header-inner">
         <button className="wordmark" onClick={() => navigate("stay")} aria-label="Arbio-inspired portal home">Arbio<span>guest portal</span></button>
         <nav aria-label="Guest portal">
           {([ ["stay", "My stay"], ["guide", "Apartment guide"] ] as const).map(([id, label]) => <button key={id} aria-current={page === id ? "page" : undefined} onClick={() => navigate(id)}>{label}</button>)}
-          <button aria-expanded={chatOpen} aria-controls="floating-support" onClick={() => navigate("help")}>Get help</button>
+          <button type="submit" form="open-help" name="help" value="open" aria-expanded={chatOpen} aria-controls="floating-support">Get help</button>
         </nav>
         <span className="demo-tag">Demo stay</span>
       </div>
@@ -96,7 +98,7 @@ export function GuestPortal({ now }: { now: string }) {
         </section>
         <div className="stay-grid">
           <section className="portal-card wifi-card"><span className="card-symbol" aria-hidden="true">⌁</span><h2>Settle in. Get connected.</h2><dl><div><dt>Wi-Fi network</dt><dd>{apartment.wifi.network}</dd></div><div><dt>Password</dt><dd>{showPassword ? apartment.wifi.password : "••••••••••••"}</dd></div></dl><button className="text-button" aria-expanded={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide password" : "Show password"}</button></section>
-          <section className="portal-card help-card"><span className="card-symbol"><RamuBell /></span><h2>A little help goes a long way.</h2><p>Meet Ramu Kaaka, your stay assistant. Get step-by-step help for your apartment’s Wi-Fi.</p><button className="button-dark" onClick={() => navigate("help")}>Chat with Ramu Kaaka</button></section>
+          <section className="portal-card help-card"><span className="card-symbol"><RamuBell /></span><h2>A little help goes a long way.</h2><p>Meet Ramu Kaaka, your stay assistant. Get step-by-step help for your apartment’s Wi-Fi.</p><button type="submit" form="open-help" name="help" value="open" className="button-dark">Chat with Ramu Kaaka</button></section>
         </div>
         <p className="booking-note">For arrival instructions and checkout times, use your booking confirmation.</p>
       </>}
@@ -104,7 +106,7 @@ export function GuestPortal({ now }: { now: string }) {
         <div className="page-heading"><span className="eyebrow">GOOD TO KNOW</span><h1>Your apartment guide.</h1><p>Guidance for {apartment.name}.</p></div>
         <div className="guide-layout"><section className="guide-topics" aria-label="Apartment instructions">
           {Object.entries(apartment.sources).map(([id, source]) => <details key={id} className="guide-topic"><summary>{source.title}</summary><p>{source.text}</p></details>)}
-        </section><aside className="guide-aside"><span className="card-symbol"><RamuBell /></span><h2>Need a hand?</h2><p>Get one clear step at a time, with your apartment details already in the chat.</p><button className="button-dark" onClick={() => navigate("help")}>Chat with Ramu Kaaka</button><p className="small-note">For details not listed here, check your booking confirmation.</p></aside></div>
+        </section><aside className="guide-aside"><span className="card-symbol"><RamuBell /></span><h2>Need a hand?</h2><p>Get one clear step at a time, with your apartment details already in the chat.</p><button type="submit" form="open-help" name="help" value="open" className="button-dark">Chat with Ramu Kaaka</button><p className="small-note">For details not listed here, check your booking confirmation.</p></aside></div>
       </>}
     </main>
     <section id="floating-support" className="floating-support" role="dialog" aria-label="Ramu Kaaka" aria-modal="false" tabIndex={-1} ref={panel} hidden={!chatOpen}>
@@ -112,7 +114,7 @@ export function GuestPortal({ now }: { now: string }) {
             issues={[...experience.suggestions, ...allIssues.filter((issue) => !experience.suggestions.some((suggestion) => suggestion.id === issue.id))]}
             selectedIssue={selectedIssue} onSelectIssue={selectIssue} />}
     </section>
-    <button ref={launcher} className="chat-launcher" hidden={chatOpen} aria-label="Ask Ramu Kaaka" aria-controls="floating-support" aria-expanded={chatOpen} onClick={() => navigate("help")}><RamuBell /> Ask Ramu Kaaka</button>
+    <button type="submit" form="open-help" name="help" value="open" ref={launcher} className="chat-launcher" hidden={chatOpen} aria-label="Ask Ramu Kaaka" aria-controls="floating-support" aria-expanded={chatOpen}><RamuBell /> Ask Ramu Kaaka</button>
     <footer className="portal-footer"><span>Arbio-inspired independent prototype</span><span>Fictional stay · No connection to Arbio’s booking system</span></footer>
   </div>;
 }

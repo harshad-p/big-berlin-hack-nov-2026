@@ -4,15 +4,15 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1: Ramu Kaaka identity ready for review. Ask Ramu Kaaka opens the existing floating chat using an original reception bell with subtle eyes and a brief tap greeting. Closing preserves the portal page, conversation, topics and draft.
+- M1: baseline adopted for the user-authorized M2 work; Ramu Kaaka identity and shared floating chat are preserved.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
-- Stop here for user review. M2 has not started.
+- M2: implemented for review; live provider conversation passed with generated fictional speech. Physical microphone, audible playback and device interruption checks remain pending. Stop before M3.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
 | M1 Text support | Ramu Kaaka identity verified; awaiting user review | 86 offline tests; typecheck, lint, build; prior bell/motion/mobile browser checks and Gemini evidence below |
-| M2 Voice | Not started | — |
+| M2 Voice | Implemented; review and physical-device acceptance pending | 115 offline tests after first-load follow-up; typecheck/lint/build; two live voice turns and text continuation; details below |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
 | M5 Offline/local model | Not started | — |
@@ -38,7 +38,7 @@
 
 ## Open implementation checks
 
-- Gemini account/model access: smoke and full M1 live scenario checks passed with user-supplied `.env.local` using `gemini-3.8-flash`. Gradium integration details remain for M2 after review.
+- Gemini account/model access: smoke and full M1 live scenario checks passed with user-supplied `.env.local` using `gemini-3.8-flash`. Gradium live provider verification passed in M2; physical-device checks remain below.
 - Fictional apartment fixture and approved Wi-Fi procedure are implemented in `src/lib/support/apartment.ts` and `procedure.ts`; they are demo instructions, not real property guidance.
 - Local model export, runtime, target device limits, training turnaround.
 - Authentication and deployment storage before real guest use.
@@ -308,3 +308,45 @@ Date: 2026-11-28, Europe/Berlin. User chose **Ramu Kaaka**, explaining that Kaak
 - `npm test`: **86 passed**, 7 files. `npm run typecheck`, `npm run lint`, `npm run build`: passed. `git diff --check`: passed at final checkpoint. No new browser or live-provider check was needed for this text-only refinement.
 - Restart an older development process for the revised in-memory greeting. Existing historical progress entries and guest messages are not rewritten.
 - Ready for review in M1; **M2 remains unstarted**. No commit, deployment, publication or submission performed.
+
+## M2 — Gradium voice on the same session
+
+Date: 2026-11-28, Europe/Berlin. User authorized M2, supplied local Gradium configuration during implementation, and requested a review stop before M3.
+
+### Delivered
+
+- Added opt-in streaming Gradium STT through a browser AudioWorklet/WebSocket. The microphone state and evolving transcript are visible. Done speaking flushes the final audio samples before EOS; guests review/send the transcript through the ordinary chat endpoint. There is no automatic submission, continuous listening or automatic reconnect.
+- Gradium REST TTS speaks the validated assistant reply. Stop audio interrupts pending synthesis/playback; a new microphone turn also interrupts playback. Use text, text edits, closing/hiding the panel, hiding the tab and unmounting release relevant audio resources. Voice errors retain the draft and conversation and show short text guidance.
+- Text and voice share the existing cookie, Gemini service, procedure state, attempts, outcomes, revisions and idempotent retry IDs. Guest messages record optional channel metadata. Voice cancellation does not cancel or undo a confirmed chat turn.
+- Added the server Gradium adapter and `/api/voice`. Keys stay server-side; fresh single-use browser tokens are returned without caching. Speech is restricted to server-owned assistant messages. Existing nonexpired session required; no alternate voice session is created. Same-origin localhost restriction and 12 requests/session/minute bound this unauthenticated local demo; hosted voice remains disabled until real authentication is available.
+- Capture is limited to 60 seconds and 1,000 message characters. Setup/finalization, provider requests and playback have bounded timeouts. No raw audio or tokens are stored/logged by application code.
+- Updated `.env.example`, setup/manual-check instructions, architecture, workflow, product and integration references. Added a separate `npm run check:voice` live check and credential-free report. No dependencies added.
+
+### Automated evidence
+
+- `npm test`: **109 passed**, 12 files. Coverage includes timestamp deduplication/finalization, residual PCM flush, no late callbacks after cancellation, late microphone permission cleanup, setup/finalization timeouts, permission-denied/provider errors, synthesis failure, playback interruption, pending synthesis abort, channel/session continuity and attempts, reviewed-transcript duplicate-send prevention, draft preservation, token/TTS adapter contracts and HTTP session/origin/local-host/body/rate-limit boundaries. External providers are mocked; no live calls are part of the unit suite.
+- `npm run typecheck`, `npm run lint`, `npm run build`: **passed**. Production includes `/api/chat` and `/api/voice`. Repeated typecheck/lint/build after adding the live-check script: passed.
+- `git diff --check`: **passed** at the final checkpoint. Separate production preview stopped; existing user development server left untouched.
+
+### Live and browser evidence
+
+- `npm run check:voice` with network access: **passed** using the user-supplied local Gradium and Gemini configuration. Two Gradium-generated fictional speech inputs were transcribed by live Gradium, interpreted by live Gemini through `SupportService`, and the grounded replies synthesized by live Gradium. Expected steps: `network` → `connect`. Continuing by text reached `power` in the same session without restarting. Report: `docs/verification/m2-voice.json`, including transcripts, replies, step IDs and output byte counts. No raw audio saved. Initial sandboxed run failed without completing; only the network-enabled run is passing evidence.
+- Production browser: opened the existing floating chat, started the approved Wi-Fi flow, entered a draft, initiated microphone setup, cancelled with Use text, closed/reopened, and verified both the conversation and draft remained. Desktop voice controls fit above the composer. A separate production preview was used because another user development server was already running; it was left untouched.
+- **Not verified on a physical device:** microphone capture/permission-denied UI, audible speech quality/autoplay, interrupted audible reply and phone layout with recording states. These require the manual acceptance steps in README. Automated permission/error/interruption coverage and the generated-speech provider check do not establish physical-device acceptance.
+
+### Review checkpoint
+
+- M2 implementation and provider integration are ready for review; final acceptance still needs the physical-device checks above. The default/configured provider voice is not a custom Ramu Kaaka voice. Online voice requires network, permission and AudioWorklet support; browser autoplay rejection falls back to the visible reply.
+- Existing M1 limits remain: temporary single-process sessions, fictional stay, no real stay authentication or support delivery. Restart the existing development server to load configuration and updated in-memory service code; this clears temporary chats.
+- **M3 has not started.** No ticket persistence, operator view, commit, deployment, publication or submission was added.
+
+## M2 — First-load launcher follow-up
+
+Date: 2026-11-28, Europe/Berlin. User reported clicking Ask Ramu Kaaka on first website load had no effect.
+
+- The running development page opened normally in this browser, so the exact reported failure was not reproduced. Inspection found that the visible support buttons depended exclusively on hydrated React click handlers; before JavaScript attaches those handlers, they had no native action.
+- Added a native GET form fallback for the launcher, Get help navigation and Chat with Ramu Kaaka buttons. Before hydration, a click requests `/?help=open`; the server renders the floating chat shell open, then the normal cookie-bound chat GET resumes the session. After hydration, form submission is intercepted and opens the existing panel without navigation. Normal visits remain closed until help is requested. No voice/provider/session transition changed.
+- Added static server-render tests that validate native form association/submitted value and the open chat response, plus an interaction regression for fallback hydration, draft preservation and a single session load across close/reopen.
+- `npm test`: **115 passed**, 13 files. `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check`: **passed**.
+- Browser: reloaded `/`, opened chat with one launcher click, then visited the fallback `/?help=open` and observed the open loading shell followed by the same existing Wi-Fi conversation. Native submission before hydration is covered by server-render/form tests; no browser JavaScript-disable or artificial throttling setting was changed.
+- User development server remained running; no commits or deployment. M3 remains unstarted. Physical-device M2 acceptance checks remain as recorded above.

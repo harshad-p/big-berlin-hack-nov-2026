@@ -7,6 +7,7 @@ export const sendSchema = z.strictObject({
   requestId: z.uuid(),
   revision: z.number().int().nonnegative(),
   message: z.string().trim().min(1).max(1000),
+  channel: z.enum(["text", "voice"]).optional(),
   quickReplyId: z.enum(["wifi", "yes", "no", "done", "still_broken", "fixed", "human", "retry"]).optional(),
 });
 export type SendInput = z.infer<typeof sendSchema>;
@@ -43,6 +44,13 @@ export class SupportService {
     };
     this.sessions.set(newId, session);
     return { id: newId, view: this.view(session) };
+  }
+
+  read(id: string): ChatView {
+    this.prune();
+    const session = this.sessions.get(id);
+    if (!session) throw new ChatError("expired");
+    return this.view(session);
   }
 
   send(id: string, raw: unknown): Promise<ChatView> {
@@ -83,7 +91,7 @@ export class SupportService {
     const reply = decision?.reply ?? providerFallback;
     if (decision) session.state = advance(session.state, decision);
     session.messages.push(
-      { id: randomUUID(), role: "guest", text: input.message },
+      { id: randomUUID(), role: "guest", text: input.message, channel: input.channel ?? "text" },
       { id: randomUUID(), role: "assistant", text: reply.message, reply },
     );
     session.reply = reply;

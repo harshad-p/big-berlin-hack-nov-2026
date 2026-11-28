@@ -1,6 +1,6 @@
 # Guest support copilot
 
-A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. Voice, tickets, offline support and SMS arrive in later milestones.
+A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. M2 adds online Gradium voice to the same chat; tickets, offline support and SMS arrive later.
 
 **Core rule: one question or one action at a time.**
 
@@ -43,6 +43,25 @@ Issue shortcuts stay on My stay and open the agent under **Get help**. Inside th
 
 Click **Wi-Fi won’t connect** to start the approved flow in one click when first opening a new chat. Existing conversations resume rather than restart. To demo other phases, adjust `arrivalDate`, `departureDate` and the fictional `keyCollection.collectedAt` in `src/lib/support/apartment.ts`, keep the display dates consistent, and restart the server. The unit tests cover every phase without changing your system clock.
 
+## M2 voice
+
+Set `GRADIUM_API_KEY` in `.env.local`; optionally set `GRADIUM_VOICE_ID` to a voice available in your Gradium account. The default is the English voice `Bla6SbVMczYnOhfK` from the official REST example, not a custom Ramu Kaaka voice. Restart the server. Keys stay on the server; the browser receives a fresh single-use token per transcription connection.
+
+Open Get help → **Use microphone**, allow microphone access, speak a short fictional Wi-Fi problem, then select **Done speaking**. The live transcript appears in the message field. Check it, then **Send**; the validated reply appears in chat and plays aloud. Each recording is limited to 60 seconds and the message limit remains 1,000 characters. Select **Use microphone** again for the next turn; there is no always-on listening or automatic transcript submission.
+
+**Stop audio** interrupts speech preparation/playback. **Use text** stops capture/playback and preserves the transcript as a draft. Typing also switches to text. Closing the panel, hiding the browser tab or leaving the page releases the microphone and cancels playback. Conversation history, attempted checks and retry IDs remain in the same support session. A failed voice request leaves text available; unconfirmed chat sends use the existing Retry action.
+
+Voice requires connectivity, browser microphone permission and AudioWorklet support. Microphone access works on localhost or HTTPS. This unauthenticated prototype restricts `/api/voice` to same-origin localhost requests, with a valid existing chat cookie and 12 provider requests per session per minute. A session cookie is not stay authentication: add real authorization before enabling hosted voice. No raw audio is saved by this app; audio goes to Gradium for processing. Only assistant messages from the server-owned conversation can be synthesized.
+
+Run `npm run check:voice` separately to use live provider quota. It generates fictional Wi-Fi speech with Gradium, transcribes two turns, sends each through the real Gemini support service, synthesizes both validated replies and continues by text. The safe report is `docs/verification/m2-voice.json`; no raw audio is saved. This checks provider integration, not physical microphone capture, audible playback or browser interruption.
+
+Manual acceptance (not part of `npm test`):
+
+1. Speak a fictional Wi-Fi issue → review/send → hear the grounded reply. Continue at least one troubleshooting step by voice, then **Use text** and finish using the same chat. Verify steps do not repeat.
+2. During speech preparation and playback, select **Stop audio**; confirm silence and retained reply. Start another recording to interrupt playback, then cancel with **Use text**.
+3. Deny microphone permission; verify the short fallback and that typing still works. Close/reopen during capture and while waiting for a reply; verify recording stops and draft/history remain.
+4. Disable or misconfigure Gradium; verify an honest voice fallback without a lost chat. Test on the intended phone as well as desktop.
+
 ## Checks
 
 ```sh
@@ -81,11 +100,11 @@ This exercises the real Gemini adapter and support service with fictional conver
 
 ## Current limits
 
-M1 is ready for review with portal shortcuts and the complete issue picker inside the agent. See PROGRESS.md for current test/check results and earlier browser and live Gemini evidence. M2 has not started.
+M2 implementation is ready for review with automated checks. Live Gradium two-turn verification passed with generated fictional speech; physical microphone/playback verification remains pending; see PROGRESS.md. M3 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 
-Requests are **not sent to support**. There are no persistent tickets, voice, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword/model route, not a comprehensive emergency detection system.
+Requests are **not sent to support**. There are no persistent tickets, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword/model route, not a comprehensive emergency detection system.
 
 ## Gemini API reference
 

@@ -15,6 +15,17 @@ function transport() {
 }
 
 describe("guest portal", () => {
+  it("hydrates the first-click fallback with chat open and keeps its session across close/reopen", async () => {
+    const user = userEvent.setup(); const fetcher = transport();
+    render(<GuestPortal now="2026-11-28T12:00:00Z" initialChatOpen />);
+    expect(screen.getByRole("dialog", { name: "Ramu Kaaka" })).toBeVisible();
+    expect(await screen.findByText(initialReply.message)).toBeVisible();
+    await user.type(screen.getByRole("textbox"), "Keep this draft");
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    await user.click(screen.getByRole("button", { name: "Ask Ramu Kaaka" }));
+    expect(screen.getByRole("textbox")).toHaveValue("Keep this draft");
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
   it("opens over the current page and closes with Escape or the close button", async () => {
     const user = userEvent.setup();
     const fetcher = transport();

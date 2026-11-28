@@ -1,0 +1,67 @@
+import { randomUUID } from "node:crypto";
+import { writeFile } from "node:fs/promises";
+import { Gradium } from "../src/lib/providers/gradium";
+import { GeminiReasoner } from "../src/lib/providers/gemini";
+import { SupportService } from "../src/lib/support/service";
+import { Transcript } from "../src/lib/voice/client";
+
+const gradium = new Gradium({ apiKey: process.env.GRADIUM_API_KEY, voiceId: process.env.GRADIUM_VOICE_ID });
+const support = new SupportService(new GeminiReasoner({ apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL }));
+
+async function transcribe(text: string) {
+  const audio = Buffer.from(await (await gradium.speak(text)).arrayBuffer());
+  const { token } = await gradium.token();
+  return new Promise<string>((resolve, reject) => {
+    const socket = new WebSocket(`wss://api.gradium.ai/api/speech/asr?token=${encodeURIComponent(token)}`);
+    const transcript = new Transcript();
+    const timer = setTimeout(() => { socket.close(); reject(new Error("timeout")); }, 30_000);
+    let done = false;
+    const finish = (error?: Error) => {
+      if (done) return; done = true; clearTimeout(timer); socket.close();
+      if (error) reject(error); else resolve(transcript.finish() ?? "");
+    };
+    socket.onopen = () => socket.send(JSON.stringify({ type: "setup", model_name: "default", input_format: "wav", json_config: { language: "en" } }));
+    socket.onmessage = (event) => {
+      try {
+        const message = JSON.parse(String(event.data));
+        if (message.type === "ready") {
+          for (let offset = 0; offset < audio.length; offset += 16384) socket.send(JSON.stringify({ type: "audio", audio: audio.subarray(offset, offset + 16384).toString("base64") }));
+          socket.send(JSON.stringify({ type: "end_of_stream" }));
+        } else if (message.type === "text") transcript.text(message);
+        else if (message.type === "end_of_stream") finish();
+        else if (message.type === "error") finish(new Error("STT rejected audio"));
+      } catch { finish(new Error("STT invalid response")); }
+    };
+    socket.onerror = () => finish(new Error("STT connection failed"));
+    socket.onclose = () => { if (!done) finish(new Error("STT closed early")); };
+  });
+}
+
+if (!process.env.GRADIUM_API_KEY || !process.env.GEMINI_API_KEY || !process.env.GEMINI_MODEL) {
+  console.error("Not run: configure GRADIUM_API_KEY, GEMINI_API_KEY and GEMINI_MODEL in .env.local.");
+  process.exitCode = 1;
+} else {
+  try {
+    const { id } = support.open();
+    const turns = [];
+    for (const [spoken, expected] of [["The apartment Wi-Fi is not working.", "network"], ["Yes, I can see that network.", "connect"]]) {
+      const transcript = await transcribe(spoken);
+      if (!transcript) throw new Error("Empty transcription");
+      const view = await support.send(id, { requestId: randomUUID(), revision: support.read(id).revision, message: transcript, channel: "voice" });
+      if (view.reply.stepId !== expected) throw new Error("Unexpected grounded step");
+      const audio = await (await gradium.speak(view.reply.message)).arrayBuffer();
+      if (audio.byteLength < 44) throw new Error("Empty output audio");
+      turns.push({ channel: "voice", transcript, reply: view.reply.message, stepId: view.reply.stepId, audioBytes: audio.byteLength });
+    }
+    const view = support.read(id);
+    const button = view.reply.quickReplies.find((item) => item.id === "still_broken")!;
+    const continued = await support.send(id, { requestId: randomUUID(), revision: view.revision, message: button.label, quickReplyId: "still_broken", channel: "text" });
+    if (continued.reply.stepId !== "power") throw new Error("Text continuation lost context");
+    turns.push({ channel: "text", transcript: button.label, reply: continued.reply.message, stepId: continued.reply.stepId, audioBytes: 0 });
+    await writeFile(new URL("../docs/verification/m2-voice.json", import.meta.url), JSON.stringify({ checkedAt: new Date().toISOString(), source: "Gradium-generated fictional input audio; no physical microphone or listening check", passed: true, turns }, null, 2) + "\n");
+    console.log("PASS: two live Gradium → Gemini → Gradium turns, followed by text at the next approved step. No raw audio saved.");
+  } catch {
+    console.error("FAIL: live voice check did not complete. No credentials or raw provider errors logged.");
+    process.exitCode = 1;
+  }
+}

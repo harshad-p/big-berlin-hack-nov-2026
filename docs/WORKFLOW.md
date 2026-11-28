@@ -2,7 +2,7 @@
 
 ## Guest flow
 
-This diagram shows the target flow. Offline handling, voice, persistence, and incident management arrive in later milestones; see PLAN.md.
+This diagram shows the target flow. M2 adds online voice; offline handling, persistence, and incident management arrive in later milestones; see PLAN.md.
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ flowchart LR
     E --> G[Gradium speech]
 ```
 
-Speech recognition and generation need connectivity for this path. Offline text is the first offline deliverable; offline speech is a separate deferred feature.
+M2 uses explicit recording turns: Use microphone → Done speaking → review the editable transcript → Send. The reply appears in chat and plays aloud; Stop audio interrupts playback and Use text stops voice while retaining the draft and shared conversation. Closing/hiding the panel stops microphone/playback, while an in-flight chat turn can complete. Speech recognition and generation need connectivity for this path. Offline text is the first offline deliverable; offline speech is a separate deferred feature.
 
 ## SMS path (M6)
 
