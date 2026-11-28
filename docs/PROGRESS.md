@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1 text support core: implemented and verified for the defined demo scenarios; ready for user review. Real Gemini smoke and all nine live conversation scenarios passed.
+- M1 text support core: ready for review after the combined Wi-Fi toggle revision. Prior full live suite passed; latest revision passed 59 offline tests and the focused six-turn live Gemini check.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Verification passed; awaiting user review | 56 unit/component/route tests; typecheck, lint, production build; prior browser checks; 9/9 live Gemini scenarios (34 turns), evidence below |
+| M1 Text support | Toggle revision verified; awaiting user review | 59 offline tests; typecheck, lint, build; focused 6-turn live check; prior browser and full-suite evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -26,6 +26,7 @@
 - Build a standalone mobile-first web app; no fictional booking-app shell.
 - Start with English text support for one fictional apartment’s Wi-Fi issue.
 - One question or action per reply; default 2 sentences / 35 words, with essential safety exceptions.
+- User-approved M1 refinement: switching device Wi-Fi off and back on is one familiar toggle step, followed by one `Done` and a separate resolution question.
 - Add features sequentially with unit tests and a user review at each milestone.
 - Local trained model and offline synchronization arrive after the online core.
 - Standalone offline text-to-speech is not prioritized. Revisit Phonon only with reliable offline speech recognition; M5 remains offline text support. Provider resources and eligibility provenance are recorded in REFERENCES.md.
@@ -159,3 +160,18 @@ Date: 2026-11-28, Europe/Berlin. User requested multi-turn Gemini checks, progre
 - The live command exercises the real adapter and application service directly; it does not automate the HTTP route or browser. The existing HTTP/unit and browser/mobile evidence remains recorded above. No new browser verification is claimed for this follow-up.
 - One scripted pass after the correction does not establish production reliability. Network/provider failures can still occur and retain the honest fallback. Safety detection remains limited; sessions remain temporary; requests are not delivered to support; there is no stay authentication or persistence.
 - Next checkpoint: user review of M1. No commits, deployment, publication or submission were performed; no local app server was started for these checks.
+
+## M1 — Combined Wi-Fi toggle review revision
+
+Date: 2026-11-28, Europe/Berlin. User requested combining the off/on instructions, fixing the wording, updating tests, and stopping within M1.
+
+- Replaced the separate `wifi_off` and `wifi_on` steps with one approved `wifi_toggle` step: **“Please turn your device’s Wi-Fi off, then back on.”** This removes the awkward “on on” wording and one guest acknowledgement.
+- `Light on` now leads to the combined instruction. One `Done` leads directly to **“Is the Wi-Fi working now?”** Completing the step does not resolve the issue; the guest must still confirm that it works. Human help and failed checks still stop troubleshooting without repeating the toggle.
+- Updated the phase contract, fictional apartment device guidance (`demo-wifi-2`), and live scenario runner. PRODUCT.md records this user-approved exception to separating individual physical actions. Previous transcript artifacts remain unchanged as historical evidence.
+- Updated procedure and quick-reply service regressions: one combined attempted step, one `Done`, explicit confirmation before resolution, and handover without repeated attempts.
+- `npm test`: **59 passed**, 5 files; all offline with provider fakes.
+- `npm run typecheck`, `npm run lint`, `npm run build`: **passed**.
+- `npm run check:gemini -- --scenario=exhausted-checks`: **passed**, six live requests through network → connect → power → combined toggle → resolution check → honest handover. Evidence: [revised live transcript](verification/m1-gemini-conversations.exhausted-checks.json). The full nine-scenario live suite was not rerun for this focused revision.
+- `git diff --check`: passed. No new browser check is claimed; the real quick-reply service flow is covered by the regression tests, and free text by the live check.
+- For manual review, restart the development server and begin a fresh chat so temporary sessions use the revised procedure. Session migration is not part of this in-memory demo.
+- Ready for user review. M2 remains unstarted; no commit, deployment, or submission was performed.

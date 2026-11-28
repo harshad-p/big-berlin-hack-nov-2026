@@ -19,6 +19,7 @@ The guest types a problem. Gemini selects a relevant next step using fictional a
 ## Non-negotiable communication rules
 
 1. One question OR one actionable instruction per turn.
+   - Approved M1 exception: turning device Wi-Fi off and back on is one familiar toggle step with one `Done` reply. Ask whether it worked afterward.
 2. Default maximum: 2 short sentences, 35 words. Never sacrifice essential safety guidance to meet the limit.
 3. Use buttons for common answers: `Fixed`, `Still broken`, `Get help`.
 4. Put extra explanation behind `More details`; never expand it automatically.

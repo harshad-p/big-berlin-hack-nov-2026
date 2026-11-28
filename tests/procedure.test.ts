@@ -21,12 +21,32 @@ describe("approved Wi-Fi procedure", () => {
   });
   it("exhausts approved checks without looping or assuming done means fixed", () => {
     let state = initialState();
-    for (const intent of ["wifi", "yes", "still_broken", "yes", "done", "done"] as Intent[]) state = turn(state, intent);
+    for (const intent of ["wifi", "yes", "still_broken", "yes", "done"] as Intent[]) state = turn(state, intent);
     expect(state.phase).toBe("check");
     state = turn(state, "still_broken");
     expect(state.phase).toBe("handover");
     expect(new Set(state.attemptedStepIds).size).toBe(state.attemptedStepIds.length);
     expect(replyFor(state, "human").message).toContain("No request has been sent");
+  });
+  it("combines the Wi-Fi toggle and asks for resolution after one Done", () => {
+    const power: SupportState = { ...initialState(), phase: "power" };
+    const reply = replyFor(power, "yes");
+    expect(reply.message).toBe("Please turn your device’s Wi-Fi off, then back on.");
+    expect(reply.sourceIds).toEqual(["wifi.device"]);
+    let state = turn(power, "yes");
+    expect(state.phase).toBe("wifi_toggle");
+    state = turn(state, "done");
+    expect(state.phase).toBe("check");
+    expect(state.attemptedStepIds).toEqual(["wifi_toggle", "check"]);
+    expect(state.outcomes).toContainEqual({ stepId: "wifi_toggle", outcome: "done" });
+    expect(replyFor(state, "done").kind).not.toBe("resolved");
+    expect(turn(state, "fixed").phase).toBe("resolved");
+  });
+  it.each(["still_broken", "human"] as const)("allows %s after the combined toggle without repeating it", (intent) => {
+    const state = turn({ ...initialState(), phase: "power" }, "yes");
+    const next = turn(state, intent);
+    expect(next.phase).toBe("handover");
+    expect(next.attemptedStepIds).toEqual(["wifi_toggle"]);
   });
   it("offers the safe power step only after a light-off answer", () => {
     let state = turn(turn(initialState(), "wifi"), "no");
@@ -60,7 +80,7 @@ describe("approved Wi-Fi procedure", () => {
 
 describe("response policy", () => {
   it("accepts only eligible, concise, fully grounded choices", () => {
-    for (const phase of ["start", "network", "connect", "power", "switch", "wifi_off", "wifi_on", "check", "handover", "resolved", "urgent"] as const) {
+    for (const phase of ["start", "network", "connect", "power", "switch", "wifi_toggle", "check", "handover", "resolved", "urgent"] as const) {
       const state = { ...initialState(), phase };
       for (const decision of choicesFor(state)) {
         expect(validateDecision(decision, state)).toEqual(decision);

@@ -70,7 +70,7 @@ This exercises the real Gemini adapter and support service with fictional conver
 
 ## Current limits
 
-M1 is ready for review. The real Gemini smoke test and all nine live conversation scenarios passed with local credentials; see PROGRESS.md for the reproduced timeout, correction, and preserved evidence. M2 has not started.
+M1 is ready for review. The latest combined Wi-Fi toggle revision passed 59 offline tests and a focused six-turn live Gemini check. The earlier smoke test and full nine-scenario run are preserved in PROGRESS.md alongside the timeout correction. M2 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 

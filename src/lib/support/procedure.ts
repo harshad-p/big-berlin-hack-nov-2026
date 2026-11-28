@@ -12,8 +12,7 @@ const replies: Record<Phase, SupportReply> = {
   connect: { kind: "instruction", message: "Please connect to Courtyard-Guest using the password in More details.", quickReplies: buttons("fixed:Fixed", "still_broken:Still broken"), sourceIds: ["wifi.network"], stepId: "connect" },
   power: { kind: "question", message: "Does the router beside the TV have a power light on?", quickReplies: buttons("yes:Light on", "no:Light off"), sourceIds: ["wifi.router"], stepId: "power" },
   switch: { kind: "instruction", message: "If the socket looks safe, please switch on the router’s wall socket.", quickReplies: buttons("fixed:Fixed", "still_broken:Still broken"), sourceIds: ["wifi.router"], stepId: "switch" },
-  wifi_off: { kind: "instruction", message: "Please turn off Wi-Fi on your device.", quickReplies: buttons("done:Done"), sourceIds: ["wifi.device"], stepId: "wifi_off" },
-  wifi_on: { kind: "instruction", message: "Please turn Wi-Fi back on on your device.", quickReplies: buttons("done:Done"), sourceIds: ["wifi.device"], stepId: "wifi_on" },
+  wifi_toggle: { kind: "instruction", message: "Please turn your device’s Wi-Fi off, then back on.", quickReplies: buttons("done:Done"), sourceIds: ["wifi.device"], stepId: "wifi_toggle" },
   check: { kind: "resolution_check", message: "Is the Wi-Fi working now?", quickReplies: buttons("fixed:Fixed", "still_broken:Still broken"), sourceIds: ["wifi.device"], stepId: "check" },
   handover: { kind: "handover", message: "No request has been sent. Please use the host contact in your booking confirmation.", quickReplies: [{ id: "fixed", label: "It’s fixed now" }], sourceIds: ["support.contact"] },
   urgent: { kind: "urgent", message: "Move to a safe place and call 112 if there’s immediate danger. No one has been contacted through this chat.", quickReplies: [], sourceIds: ["safety.urgent"] },
@@ -42,10 +41,9 @@ function target(state: SupportState, intent: Intent): Phase | null {
     case "start": return intent === "wifi" ? "network" : null;
     case "network": return intent === "yes" ? "connect" : intent === "no" ? "power" : null;
     case "connect": return intent === "still_broken" || intent === "no" ? "power" : null;
-    case "power": return intent === "yes" ? "wifi_off" : intent === "no" ? "switch" : null;
+    case "power": return intent === "yes" ? "wifi_toggle" : intent === "no" ? "switch" : null;
     case "switch": return intent === "still_broken" || intent === "no" ? "handover" : null;
-    case "wifi_off": return intent === "done" ? "wifi_on" : intent === "no" || intent === "still_broken" ? "handover" : null;
-    case "wifi_on": return intent === "done" ? "check" : intent === "no" || intent === "still_broken" ? "handover" : null;
+    case "wifi_toggle": return intent === "done" ? "check" : intent === "no" || intent === "still_broken" ? "handover" : null;
     case "check": return intent === "still_broken" || intent === "no" ? "handover" : intent === "yes" ? "resolved" : null;
     default: return null;
   }

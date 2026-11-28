@@ -1,0 +1,180 @@
+{
+  "startedAt": "2026-11-28T18:56:31.629Z",
+  "finishedAt": "2026-11-28T18:56:44.739Z",
+  "model": "gemini-3.8-flash",
+  "scope": "Live Gemini adapter plus production SupportService. No HTTP/browser automation in this command. Only fictional guest inputs and validated guest replies are recorded.",
+  "requests": 6,
+  "successfulResponses": 6,
+  "rejectedResponses": 0,
+  "scenariosPassed": 1,
+  "scenariosTotal": 1,
+  "results": [
+    {
+      "name": "exhausted-checks",
+      "passed": true,
+      "turns": [
+        {
+          "guest": "The apartment Wi-Fi won't connect to the internet.",
+          "reply": {
+            "kind": "question",
+            "message": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Yes"
+              },
+              {
+                "id": "no",
+                "label": "No"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.network"
+            ],
+            "stepId": "network"
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 2440
+        },
+        {
+          "guest": "Yes, Courtyard-Guest is in the list.",
+          "reply": {
+            "kind": "instruction",
+            "message": "Please connect to Courtyard-Guest using the password in More details.",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.network"
+            ],
+            "stepId": "connect"
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 2306
+        },
+        {
+          "guest": "I joined that network but websites still won't load.",
+          "reply": {
+            "kind": "question",
+            "message": "Does the router beside the TV have a power light on?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Light on"
+              },
+              {
+                "id": "no",
+                "label": "Light off"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.router"
+            ],
+            "stepId": "power"
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 2262
+        },
+        {
+          "guest": "The router's power light is on.",
+          "reply": {
+            "kind": "instruction",
+            "message": "Please turn your device’s Wi-Fi off, then back on.",
+            "quickReplies": [
+              {
+                "id": "done",
+                "label": "Done"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "wifi_toggle"
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 1871
+        },
+        {
+          "guest": "I've turned my phone's Wi-Fi off and back on.",
+          "reply": {
+            "kind": "resolution_check",
+            "message": "Is the Wi-Fi working now?",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "check"
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 2098
+        },
+        {
+          "guest": "No, websites still won't open.",
+          "reply": {
+            "kind": "handover",
+            "message": "No request has been sent. Please use the host contact in your booking confirmation.",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "It’s fixed now"
+              }
+            ],
+            "sourceIds": [
+              "support.contact"
+            ]
+          },
+          "route": "gemini",
+          "deliberateInvalidKey": false,
+          "providerStatus": 200,
+          "elapsedMs": 2127
+        }
+      ]
+    }
+  ]
+}

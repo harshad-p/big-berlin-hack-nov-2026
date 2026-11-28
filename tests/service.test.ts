@@ -103,12 +103,17 @@ describe("support service", () => {
     for (const final of ["fixed", "still_broken"] as Intent[]) {
       const { service, id, payload } = harness();
       let view: ChatView = await service.send(id, payload());
-      for (const action of ["yes", "still_broken", "yes", "done", "done", final]) {
+      for (const action of ["yes", "still_broken", "yes", "done", final]) {
         const button = view.reply.quickReplies.find((item) => item.id === action)!;
         view = await service.send(id, { ...payload(view.revision, button.label), quickReplyId: action as SendInput["quickReplyId"] });
+        if (action === "done") {
+          expect(view.reply.kind).toBe("resolution_check");
+          expect(view.reply.message).toBe("Is the Wi-Fi working now?");
+        }
       }
       expect(view.reply.kind).toBe(final === "fixed" ? "resolved" : "handover");
       const steps = view.messages.flatMap((item) => item.reply?.stepId ? [item.reply.stepId] : []);
+      expect(steps).toEqual(["network", "connect", "power", "wifi_toggle", "check"]);
       expect(steps.length).toBe(new Set(steps).size);
     }
   });

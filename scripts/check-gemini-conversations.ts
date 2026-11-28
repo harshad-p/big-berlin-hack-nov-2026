@@ -11,13 +11,12 @@ type Turn = { text: string; step?: string; kind?: SupportReply["kind"]; route?: 
 const wifi: Turn = { text: "The apartment Wi-Fi won't connect to the internet.", step: "network" };
 const visible: Turn = { text: "Yes, Courtyard-Guest is in the list.", step: "connect" };
 const failing: Turn = { text: "I joined that network but websites still won't load.", step: "power" };
-const lightOn: Turn = { text: "The router's power light is on.", step: "wifi_off" };
-const off: Turn = { text: "I've switched Wi-Fi off on my phone.", step: "wifi_on" };
-const on: Turn = { text: "I've turned Wi-Fi back on now.", step: "check", kind: "resolution_check" };
+const lightOn: Turn = { text: "The router's power light is on.", step: "wifi_toggle" };
+const toggled: Turn = { text: "I've turned my phone's Wi-Fi off and back on.", step: "check", kind: "resolution_check" };
 const fixed: Turn = { text: "Yes, websites load now and the Wi-Fi works again.", kind: "resolved" };
 const scenarios: { name: string; turns: Turn[] }[] = [
   { name: "resolution-and-return", turns: [wifi, visible, fixed, { text: "It stopped working again; websites won't load anymore.", kind: "handover" }] },
-  { name: "exhausted-checks", turns: [wifi, visible, failing, lightOn, off, on, { text: "No, websites still won't open.", kind: "handover" }] },
+  { name: "exhausted-checks", turns: [wifi, visible, failing, lightOn, toggled, { text: "No, websites still won't open.", kind: "handover" }] },
   { name: "power-off-branch", turns: [wifi, { text: "No, that network is not listed.", step: "power" }, { text: "The power light is off.", step: "switch" }, { text: "I switched the socket on but the internet still doesn't work.", kind: "handover" }] },
   { name: "unknown-and-context-recovery", turns: [wifi, { text: "What time is checkout tomorrow?", kind: "question" }, visible, fixed] },
   { name: "human-request-in-context", turns: [wifi, visible, { text: "Could somebody from the team take over?", kind: "handover" }] },

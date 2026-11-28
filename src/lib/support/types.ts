@@ -12,7 +12,7 @@ export const intents = ["wifi", "yes", "no", "done", "still_broken", "fixed", "h
 export type Intent = typeof intents[number];
 export const decisionSchema = z.strictObject({ intent: z.enum(intents), reply: replySchema });
 export type Decision = z.infer<typeof decisionSchema>;
-export type Phase = "start" | "network" | "connect" | "power" | "switch" | "wifi_off" | "wifi_on" | "check" | "handover" | "urgent" | "resolved";
+export type Phase = "start" | "network" | "connect" | "power" | "switch" | "wifi_toggle" | "check" | "handover" | "urgent" | "resolved";
 export type Message = { id: string; role: "guest" | "assistant"; text: string; reply?: SupportReply };
 export type SupportState = {
   phase: Phase;
