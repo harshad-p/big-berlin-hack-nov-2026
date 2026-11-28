@@ -36,7 +36,7 @@ Urgent offline cases also show available emergency/contact guidance immediately.
 
 M1 portal navigation shares one support session. Opening `Get help` starts loading the chat; switching to `My stay` or `Apartment guide` keeps it mounted but hidden. Drafts and pending replies remain intact, and background replies do not move focus into the hidden chat. The guide and support details read the same fictional apartment fixture.
 
-My stay needs no arrival confirmation. The page uses a server-supplied clock and apartment-timezone stay dates to select suggestions; opening/reloading the page refreshes the phase. Only a completed, nonfuture fictional collection event enables the key-collection message. Selecting Wi-Fi on first opening starts the offered Wi-Fi quick reply only for a new session (revision zero); loaded conversations are resumed. Unsupported suggestions show contact guidance locally, without contacting Gemini or the host or replacing the current chat/draft.
+My stay needs no arrival confirmation. The page uses a server-supplied clock and apartment-timezone stay dates to select suggestions; opening/reloading the page refreshes the phase. Only a completed, nonfuture fictional collection event enables the key-collection message. Every portal issue opens Get help. The agent's `Help topics` picker also offers the complete topic list with stay-relevant issues first. Selecting Wi-Fi can start the offered Wi-Fi quick reply only for a new session (revision zero); loaded conversations and drafts are preserved. Unsupported topics show contact guidance inside the agent, without sending to Gemini or the host. Opening the agent still loads its session through the normal GET endpoint.
 
 ## Online voice path
 

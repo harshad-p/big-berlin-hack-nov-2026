@@ -15,6 +15,7 @@ const suggestions: Record<StayPhase, Issue[]> = {
   departure: [{ id: "checkout", label: "Checkout instructions", supported: false }, { id: "luggage", label: "Leaving luggage", supported: false }, { id: "left-behind", label: "Something left behind", supported: false }, damage],
   after: [{ id: "left-behind", label: "Something left behind", supported: false }, damage],
 };
+export const allIssues: Issue[] = [...new Map(Object.values(suggestions).flat().map((issue) => [issue.id, issue])).values()];
 
 export function getStayExperience(stay: Stay, now: Date) {
   // Use the apartment's calendar day, including across daylight-saving changes.

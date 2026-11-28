@@ -43,8 +43,48 @@ describe("guest portal", () => {
     await user.click(screen.getByRole("button", { name: /No hot water/u }));
     expect(screen.getByRole("status")).toHaveTextContent("I don’t have approved guidance for this issue.");
     expect(screen.getByRole("status")).toHaveTextContent("no request has been sent");
-    expect(fetcher).not.toHaveBeenCalled();
-    expect(navigation().getByRole("button", { name: "My stay" })).toHaveAttribute("aria-current", "page");
+    expect(fetcher).toHaveBeenCalledOnce(); // Loads the chat, sends no issue to a provider.
+    expect(fetcher.mock.calls[0][1]?.method).not.toBe("POST");
+    expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-current", "page");
+  });
+  it("shows all topics inside the agent, including topics outside the current stay phase", async () => {
+    const user = userEvent.setup();
+    const fetcher = transport();
+    render(<GuestPortal now="2026-11-28T12:00:00Z" />);
+    await user.click(navigation().getByRole("button", { name: "Get help" }));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Your message" })).toBeEnabled());
+    const chat = screen.getByRole("region", { name: "Stay support chat" });
+    await user.click(within(chat).getByText("Help topics", { exact: true }));
+    expect(within(chat).getByRole("button", { name: /Checkout instructions/u })).toBeVisible();
+    expect(within(chat).getByRole("button", { name: /No hot water/u })).toBeVisible();
+    await user.click(within(chat).getByRole("button", { name: /Checkout instructions/u }));
+    expect(within(chat).getByRole("status")).toHaveTextContent("no request has been sent");
+    expect(within(chat).getByRole("heading", { name: "Checkout instructions" })).toBeVisible();
+    expect(within(chat).queryByRole("button", { name: "Wi-Fi isn’t working" })).not.toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(within(chat).getByText("Help topics").closest("details")).not.toHaveAttribute("open");
+  });
+  it("starts Wi-Fi from the agent topic picker without resetting a draft or active chat", async () => {
+    const user = userEvent.setup();
+    const reply = replyFor(initialState(), "wifi");
+    const fetcher = transport().mockResolvedValueOnce(Response.json({ revision: 1, reply, messages: [...initial.messages, { id: "network", role: "assistant", text: reply.message, reply }] }));
+    render(<GuestPortal now="2026-11-28T12:00:00Z" />);
+    await user.click(navigation().getByRole("button", { name: "Get help" }));
+    const input = await screen.findByRole("textbox", { name: "Your message" });
+    await waitFor(() => expect(input).toBeEnabled());
+    await user.type(input, "Keep this draft");
+    await user.click(screen.getByText("Help topics", { exact: true }));
+    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    expect(input).toHaveValue("Keep this draft");
+    expect(fetcher).toHaveBeenCalledOnce();
+    await user.clear(input);
+    await user.click(screen.getByText("Help topics", { exact: true }));
+    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    expect(await screen.findByText(reply.message)).toBeVisible();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    await user.click(screen.getByText("Help topics", { exact: true }));
+    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it("resumes a previously saved chat instead of starting another Wi-Fi procedure", async () => {
     const user = userEvent.setup();

@@ -14,6 +14,7 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Build the mobile-first chat screen, quick replies, loading/error states, and optional details.
 - User-approved M1 interface revision: wrap support in an Arbio-inspired guest portal with `My stay`, `Apartment guide`, and `Get help`. Preserve chat, draft and pending replies across navigation; use only fictional stay data and label integration limits.
 - User-approved My stay refinement: automatic welcome from fictional key-collection data and date-based suggestions. No arrival confirmation step, location tracking, push notifications or real key-event integration. Unsupported topics offer honest contact guidance.
+- Issue shortcuts remain on My stay and open Get help. The agent also offers all topics in a collapsible picker, keeps stay-relevant topics first, and preserves active conversations and drafts when changing the local topic selection.
 - Add one fictional apartment and an approved Wi-Fi troubleshooting procedure.
 - Integrate Gemini server-side with structured responses and validated grounding.
 - Track attempted steps; support guest confirmation, exhausted steps, and a human-help request. Until M3, clearly state that support requests are not sent.

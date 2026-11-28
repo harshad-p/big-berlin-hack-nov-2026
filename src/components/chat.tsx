@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { apartment, type SourceId } from "../lib/support/apartment";
 import type { ChatView, Message } from "../lib/support/types";
 import type { SendInput } from "../lib/support/service";
+import type { Issue } from "../lib/stay-experience";
+import { IssueChoices } from "./issue-choices";
 
 async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
   const response = await fetch("/api/chat", { cache: "no-store", signal });
@@ -28,7 +30,10 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat({ active = true, startWifi = false }: { active?: boolean; startWifi?: boolean }) {
+export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue }: {
+  active?: boolean; startWifi?: boolean; issues?: Issue[];
+  selectedIssue?: Issue | null; onSelectIssue?: (issue: Issue) => void;
+}) {
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,6 +44,7 @@ export function Chat({ active = true, startWifi = false }: { active?: boolean; s
   const bottom = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const initialWifiRequest = useRef(startWifi);
+  const topicPicker = useRef<HTMLDetailsElement>(null);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -52,7 +58,7 @@ export function Chat({ active = true, startWifi = false }: { active?: boolean; s
 
   useEffect(() => {
     if (active) bottom.current?.scrollIntoView?.({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
-  }, [view, loading, error, active]);
+  }, [view, loading, error, active, selectedIssue]);
 
   const send = useCallback(async (payload: SendInput) => {
     if (lock.current) return;
@@ -102,19 +108,29 @@ export function Chat({ active = true, startWifi = false }: { active?: boolean; s
     void send({ requestId: crypto.randomUUID(), revision: view.revision, message: message.trim(), ...(quickReplyId ? { quickReplyId } : {}) });
   }
 
+  function chooseIssue(issue: Issue) {
+    onSelectIssue?.(issue);
+    if (topicPicker.current) topicPicker.current.open = false;
+    const wifi = view?.reply.quickReplies.find((reply) => reply.id === "wifi");
+    // Topic selection must never replace a draft or restart an active issue.
+    if (issue.supported && view?.revision === 0 && !draft.trim() && wifi) submit(wifi.label, "wifi");
+  }
+
   return <section className="chat-shell" aria-label="Stay support chat">
       <header className="chat-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>Stay support</h2><p>{apartment.name} · English</p></div></header>
+      {issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh} /></details>}
       <section className="conversation" aria-label="Support conversation">
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
         </div>
+        {selectedIssue && !selectedIssue.supported && <div className="issue-guidance" role="status"><h3>{selectedIssue.label}</h3><p>I don’t have approved guidance for this issue. Please use the host contact in your booking confirmation; no request has been sent.</p></div>}
         {!view && !error && <p role="status" className="loading">Opening your chat…</p>}
         {pending && <article className="message guest pending" aria-label="Pending reply"><span className="speaker">You · {loading ? "sending" : "unconfirmed"}</span><div className="bubble"><p>{pending.message}</p></div></article>}
         {loading && <p role="status" className="loading">Finding the next step<span className="loading-dots" aria-hidden="true">…</span></p>}
         {error && <div role="alert" className="error"><p>{error}</p>
           <button type="button" disabled={loading} onClick={() => needsRefresh || !view ? void load() : pending ? void send(pending) : void load()}>{needsRefresh ? "Refresh chat" : "Retry"}</button>
         </div>}
-        {view && !pending && !needsRefresh && <div className="quick-replies" aria-label="Suggested replies">
+        {view && !pending && !needsRefresh && (!selectedIssue || selectedIssue.supported) && <div className="quick-replies" aria-label="Suggested replies">
           {view.reply.quickReplies.map((button) => <button type="button" key={button.id} disabled={loading} className={button.id === "human" ? "help-button" : ""} onClick={() => submit(button.label, button.id as SendInput["quickReplyId"])}>{button.label}</button>)}
         </div>}
         <div ref={bottom} className="chat-end" />

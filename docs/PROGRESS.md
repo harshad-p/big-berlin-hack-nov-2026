@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1: automatic welcome and stay-based issue suggestions ready for review. My stay uses explicitly fictional key-collection data and Berlin stay dates; 81 offline tests and focused browser checks pass. Existing Gemini support remains within M1.
+- M1: portal shortcuts and a complete issue picker inside the agent are ready for review. Stay-based suggestions remain on My stay; all issues are also available under Help topics in Get help. Existing Gemini support remains within M1.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Welcome/suggestions verified; awaiting user review | 81 offline tests; typecheck, lint, build; focused welcome/issue browser checks; earlier portal and Gemini evidence below |
+| M1 Text support | Agent topic picker verified; awaiting user review | 83 offline tests; typecheck, lint, build; portal-to-agent and narrow topic-picker browser checks; earlier Gemini evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -29,6 +29,7 @@
 - One question or action per reply; default 2 sentences / 35 words, with essential safety exceptions.
 - User-approved M1 refinement: switching device Wi-Fi off and back on is one familiar toggle step, followed by one `Done` and a separate resolution question.
 - User-approved My stay welcome: acknowledge a completed fictional key collection without asking for arrival confirmation. Select issue suggestions from stay dates; keep unsupported topics explicit and make no contact/delivery claims. No location tracking or phone notifications in M1.
+- Clarification: issue shortcuts remain in the portal and open the agent; they are also available inside its Help topics picker. Unsupported guidance belongs inside the agent, not as a separate panel on My stay.
 - Add features sequentially with unit tests and a user review at each milestone.
 - Local trained model and offline synchronization arrive after the online core.
 - Standalone offline text-to-speech is not prioritized. Revisit Phonon only with reliable offline speech recognition; M5 remains offline text support. Provider resources and eligibility provenance are recorded in REFERENCES.md.
@@ -239,3 +240,18 @@ Date: 2026-11-28, Europe/Berlin. User requested automatic welcome, fictional key
 - This is an in-app demo, not real key-event ingestion, arrival detection, phone notification delivery, new repair knowledge, or host messaging. The supported troubleshooting scope is still Wi-Fi. Reload after a calendar day changes; restart the development server after fixture/server changes if it holds older in-memory state.
 - The separate production preview was stopped; the user's existing development server was not interrupted.
 - Ready for user review. **M2 has not started.** No commits, deployment, publication or submission performed.
+
+## M1 — Issues available in both portal and agent
+
+Date: 2026-11-28, Europe/Berlin. User clarified that issue shortcuts should stay in the portal, open the agent, and also be available inside the agent window.
+
+- Retained the My stay issue shortcuts and welcome. Every issue shortcut now opens Get help with that topic selected, including unsupported topics.
+- Added a collapsible **Help topics** picker inside the chat pane containing all nine distinct issues: Wi-Fi, hot water, heating/cooling, appliances, damage, access, checkout, luggage and left-behind items. Current stay suggestions appear first; topics outside that phase remain available.
+- Shared `IssueChoices` keeps labels and support-level descriptions consistent between portal and agent. The picker collapses after selection and scrolls within a bounded area on narrow screens.
+- Unsupported selections display honest contact guidance in the agent without sending a topic to Gemini or the host. Opening the agent loads its session via GET. Unrelated Wi-Fi quick replies are hidden while unsupported guidance is selected; existing messages, draft and backend state remain intact.
+- Choosing Wi-Fi inside the agent starts the offered Wi-Fi action only for a new revision-zero conversation with an empty draft. It never restarts an existing issue or discards a draft.
+- `npm test`: **83 passed**, 7 files. Updated the portal-to-agent unsupported-topic expectation; added picker coverage for out-of-phase topics, no topic POST for unsupported guidance, picker collapse, draft preservation, first Wi-Fi start and no active-session restart. Prior duplicate-send and navigation checks remain in place.
+- `npm run typecheck`, `npm run lint`, `npm run build`: passed. `git diff --check`: passed at final checkpoint.
+- Browser: verified No hot water on My stay opened the agent with its contact guidance; expanded Help topics exposed the full list. At 320 × 740 selected Checkout instructions from the menu; guidance appeared inside the chat and the menu collapsed. Document width equaled viewport width. Subsequent removal of unrelated Wi-Fi reply buttons was verified by the updated interaction test.
+- Updated product/workflow/plan/architecture/README instructions. No provider logic, approved repair steps or M2 functionality changed; no new live Gemini calls or full scenario rerun were required for these local topic controls.
+- Separate local production preview stopped; existing user development server left untouched. Ready for review within M1. **M2 remains unstarted.** No commit, deployment, publication or submission performed.

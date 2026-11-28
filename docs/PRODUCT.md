@@ -18,7 +18,7 @@ Help the guest resolve a stay problem with minimal reading, minimal repetition, 
 
 ## Core guest experience
 
-The guest sees the welcome and suggested help immediately on My stay. Selecting Wi-Fi can start a new approved conversation in one click; an existing chat is resumed without restarting steps or replacing a draft. Unsupported topics show honest contact guidance on My stay. Guests can also open `Get help` from their stay or guide and type a problem. Gemini selects a relevant next step using fictional apartment instructions. Voice is added to the same support session later.
+The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini selects a relevant next step using fictional apartment instructions. Voice is added to the same support session later.
 
 ## Non-negotiable communication rules
 
