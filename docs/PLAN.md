@@ -61,6 +61,8 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 
 ## M5 — Offline text support and trained local model
 
+- User-authorized parallel preparation (2026-11-28): training data, task definition and evaluation tooling may proceed while other milestones are implemented. This does not mark M5 complete or bypass runtime verification before training.
+- Clarified target: our own Arbio-style demo app on an iPhone 12 Pro Max, with native on-device inference; not Arbio's actual app, a browser, a cloud endpoint or a laptop helper. Native packaging/inference is not implemented by the current Next.js prototype; validate this deployment path before committing to a student/export.
 - Verify the local inference runtime on the actual demo hardware before training.
 - Define a narrow classification/procedure-selection task, training examples, and a separate held-out set.
 - Train with Distil Labs, export the model, and compare trained vs. base performance. Include a cloud-model comparison for the wider brief.

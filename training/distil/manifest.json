@@ -1,0 +1,47 @@
+{
+  "knowledgeVersion": "demo-wifi-2",
+  "counts": {
+    "train": {
+      "wifi": 6,
+      "yes": 6,
+      "no": 6,
+      "done": 6,
+      "still_broken": 6,
+      "fixed": 6,
+      "human": 6,
+      "urgent": 6,
+      "unknown": 6,
+      "greeting": 6
+    },
+    "test": {
+      "wifi": 4,
+      "yes": 4,
+      "no": 4,
+      "done": 4,
+      "still_broken": 4,
+      "fixed": 4,
+      "human": 4,
+      "urgent": 4,
+      "unknown": 4,
+      "greeting": 4
+    },
+    "audit": {
+      "wifi": 2,
+      "yes": 2,
+      "no": 2,
+      "done": 2,
+      "still_broken": 2,
+      "fixed": 2,
+      "human": 2,
+      "urgent": 2,
+      "unknown": 2,
+      "greeting": 2
+    }
+  },
+  "sha256": {
+    "train": "3895cd2186f47181d4ef5053349dfd5a2954605c1c676f92749fc340929569b9",
+    "test": "838d264bbda20e182dcd4ae92eae8f008ad97ad4362534c90ab596a2a96b3e40",
+    "audit": "38053465943bea316c659d3a2f651d894bf261433ba207646b7085867ead3574"
+  },
+  "status": "Data structure checked; labels authored for review; no model evaluated or trained"
+}

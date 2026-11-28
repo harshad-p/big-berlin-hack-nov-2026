@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin",
+  "revision": "v2",
+  "cliVersion": "0.43.0",
+  "uploadedDatasetId": "b5e6e13e-a70d-4a88-9af5-f984edae8c66",
+  "generatedDatasetId": "0998751a-403c-4d09-b487-20b26efe6006",
+  "target": 128,
+  "generationBatchSize": 64,
+  "estimatedPriceUsd": 0.20468,
+  "balanceBeforeUsd": 200,
+  "status": "JOB_SUCCESS",
+  "modelTrainingStarted": false,
+  "platformLlmValidationEnabled": true,
+  "localExactContextValidationEnabled": true,
+  "generatedRows": 167,
+  "structuralCandidates": 163,
+  "rejectedRows": 4,
+  "semanticReviewHoldRows": [
+    113,
+    193,
+    245,
+    121,
+    127,
+    233
+  ],
+  "balanceAfterUsd": 200,
+  "actualChargeUsd": null,
+  "reviewVerdict": "READY_FOR_JOINT_DATA_REVIEW_NOT_FOR_TRAINING",
+  "submittedTaskFieldsPreserved": true,
+  "runCasesContain": "train and test only; reserved audit remains under v2"
+}

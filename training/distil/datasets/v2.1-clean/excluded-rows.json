@@ -1,0 +1,18 @@
+[
+  {
+    "downloadRow": 114,
+    "reason": "input_schema"
+  },
+  {
+    "downloadRow": 190,
+    "reason": "input_schema"
+  },
+  {
+    "downloadRow": 211,
+    "reason": "generated_utterance_duplicate"
+  },
+  {
+    "downloadRow": 225,
+    "reason": "input_schema"
+  }
+]

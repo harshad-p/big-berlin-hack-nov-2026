@@ -1,0 +1,4031 @@
+{
+  "summary": {
+    "revision": "v2",
+    "seedRows": 91,
+    "platformTestRows": 61,
+    "downloadedTrainRows": 258,
+    "generatedRows": 167,
+    "structuralCandidates": 163,
+    "rejectedRows": 4,
+    "rejectionReasons": {
+      "input_schema": 3,
+      "generated_utterance_duplicate": 1
+    },
+    "generatedLabelCounts": {
+      "wifi": 9,
+      "yes": 16,
+      "no": 14,
+      "done": 9,
+      "still_broken": 14,
+      "fixed": 12,
+      "human": 10,
+      "urgent": 12,
+      "unknown": 6,
+      "greeting": 7,
+      "repeat": 14,
+      "echo": 11,
+      "clarify": 14,
+      "acknowledge": 7,
+      "goodbye": 12
+    },
+    "candidateLabelCounts": {
+      "wifi": 9,
+      "yes": 16,
+      "no": 14,
+      "done": 9,
+      "still_broken": 13,
+      "fixed": 11,
+      "human": 10,
+      "urgent": 12,
+      "unknown": 6,
+      "greeting": 7,
+      "repeat": 14,
+      "echo": 10,
+      "clarify": 14,
+      "acknowledge": 6,
+      "goodbye": 12
+    },
+    "missingCandidateLabels": [],
+    "seedsPreserved": true,
+    "platformTestsUnchanged": true,
+    "status": "Structural candidates only; semantic review and model evaluation remain pending",
+    "modelTrainingStarted": false
+  },
+  "findings": [
+    {
+      "downloadRow": 92,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, could you say that again? I didn't catch the network name."
+      }
+    },
+    {
+      "downloadRow": 93,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "No human, just repeat what I'm supposed to do with the socket please."
+      }
+    },
+    {
+      "downloadRow": 94,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Got it, I'll give that a go in a minute once I finish this call."
+      }
+    },
+    {
+      "downloadRow": 95,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Not yet, I'm still looking for the switch, give me a moment please."
+      }
+    },
+    {
+      "downloadRow": 96,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Can you just log into the router admin panel and reset it to factory settings for me?"
+      }
+    },
+    {
+      "downloadRow": 97,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "What time does the rooftop restaurant open on Sundays?"
+      }
+    },
+    {
+      "downloadRow": 98,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I entered the password and joined Courtyard-Guest, and the internet is working perfectly now, thanks!"
+      }
+    },
+    {
+      "downloadRow": 99,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Toggled the wifi off and on like you said — everything is loading fine on my laptop now, the connection is solid."
+      }
+    },
+    {
+      "downloadRow": 100,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "So I should join Courtyard-Guest with the password from More details, right?"
+      }
+    },
+    {
+      "downloadRow": 101,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Ok, switch on the wall socket for the router if it looks safe, got it."
+      }
+    },
+    {
+      "downloadRow": 102,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Sorry, I think you've got the wrong end of the stick — my laptop is the only thing that can't find it, the other devices see it fine."
+      }
+    },
+    {
+      "downloadRow": 103,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Wait, I'm not sure I follow — do you mean the Wi-Fi switch on the router itself or on my phone?"
+      }
+    },
+    {
+      "downloadRow": 104,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Ok so turn wifi off and then turn it back on again on my phone, is that what you said?"
+      }
+    },
+    {
+      "downloadRow": 105,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Just connected with that password and the internet is working perfectly now, thanks!"
+      }
+    },
+    {
+      "downloadRow": 106,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Did the off and on thing and now everything loads fine, streaming works and all."
+      }
+    },
+    {
+      "downloadRow": 107,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I joined the network with that password and the internet is working perfectly now, thanks!"
+      }
+    },
+    {
+      "downloadRow": 108,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Toggled it off and on like you said — everything’s loading fine on my laptop now."
+      }
+    },
+    {
+      "downloadRow": 109,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "So I should turn the Wi-Fi on my phone off and then turn it on again, right?"
+      }
+    },
+    {
+      "downloadRow": 110,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "ok so switch on the wall socket next to the TV if it looks safe, got it"
+      }
+    },
+    {
+      "downloadRow": 111,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Can you just get me a real support agent instead of this bot?"
+      }
+    },
+    {
+      "downloadRow": 112,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Not sure, could you connect me with the host directly please?"
+      }
+    },
+    {
+      "downloadRow": 113,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Nope, I toggled the Wi-Fi like you said and the internet is still dead on my phone."
+      }
+    },
+    {
+      "downloadRow": 114,
+      "label": "still_broken",
+      "reason": "input_schema",
+      "input": "{\"knowledgeVersion\":\"demo-wifi-2\",\"state\":{\"phase\":\"wifi_toggle_echo\",\"attemptedStepIds\":[\"network\",\"power\",\"wifi_toggle\"],\"outcomes\":[{\"stepId\":\"network\",\"outcome\":\"no\"},{\"stepId\":\"power\",\"outcome\":\"yes\"}]},\"lastAssistantMessage\":\"That’s the step I suggested. Have you tried it yet?\",\"guestMessage\":\"Yeah I did the off and on thing twice already, still no connection at all.\"}"
+    },
+    {
+      "downloadRow": 115,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Namaste, good evening!"
+      }
+    },
+    {
+      "downloadRow": 116,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Hello hello, just saying hi before we start"
+      }
+    },
+    {
+      "downloadRow": 117,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "No human needed, just repeat that step for me please."
+      }
+    },
+    {
+      "downloadRow": 118,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Sorry, I missed that — could you say the instructions again?"
+      }
+    },
+    {
+      "downloadRow": 119,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Okay, I just flipped the wall socket on for the router."
+      }
+    },
+    {
+      "downloadRow": 120,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I typed in the password and joined Courtyard-Guest just now."
+      }
+    },
+    {
+      "downloadRow": 121,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "My friend said he got online with the same password yesterday, but I haven't tried it myself yet."
+      }
+    },
+    {
+      "downloadRow": 122,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Hmm, not sure — the bars showed up for a second then vanished again, is that good or bad?"
+      }
+    },
+    {
+      "downloadRow": 123,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, do you mean the password in the booking email or the one shown in More details on my phone?"
+      }
+    },
+    {
+      "downloadRow": 124,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I joined Courtyard-Guest with that password and the internet is working perfectly now."
+      }
+    },
+    {
+      "downloadRow": 125,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Forget the wifi, I can smell gas in the kitchen, I think there's a leak!"
+      }
+    },
+    {
+      "downloadRow": 126,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "There are sparks coming out of the wall socket near the TV, please help!"
+      }
+    },
+    {
+      "downloadRow": 127,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, which network was it again? I see a couple of similar names on my phone."
+      }
+    },
+    {
+      "downloadRow": 128,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Hmm, my neighbour said the internet came back on their side, but I haven't checked mine yet."
+      }
+    },
+    {
+      "downloadRow": 129,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hey, the wifi in the flat has stopped working again, can you help me fix it?"
+      }
+    },
+    {
+      "downloadRow": 130,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "Unfortunatly the internet is droping out again since this morning, need to run through the troubleshoting once more please"
+      }
+    },
+    {
+      "downloadRow": 131,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hey, the wifi in the apartment has stopped working again, can we start the troubleshooting over?"
+      }
+    },
+    {
+      "downloadRow": 132,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "Unfortunatly the internet is acting up again since this morning, please help me fix it"
+      }
+    },
+    {
+      "downloadRow": 133,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Sorry, could you say that again? I didn't catch what I'm supposed to do with my phone's wifi."
+      }
+    },
+    {
+      "downloadRow": 134,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "no human needed, just repeat the instructions please, my wifi is still not connecting"
+      }
+    },
+    {
+      "downloadRow": 135,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yep, I can see it on my phone's list"
+      }
+    },
+    {
+      "downloadRow": 136,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "there's a little light glowing on it, yes"
+      }
+    },
+    {
+      "downloadRow": 137,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "No human needed, just repeat what you said please, I didn't catch it."
+      }
+    },
+    {
+      "downloadRow": 138,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, could you say that bit about the password again?"
+      }
+    },
+    {
+      "downloadRow": 139,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "I flipped the wall socket on, but the router still has no light and the Wi-Fi is still not working."
+      }
+    },
+    {
+      "downloadRow": 140,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Did the off and on thing with my wifi, but nothing changed — Courtyard-Guest still won't show up and I can't get online."
+      }
+    },
+    {
+      "downloadRow": 141,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Honestly, I'd rather just talk to a real person about this, can you get someone from support to contact me?"
+      }
+    },
+    {
+      "downloadRow": 142,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "handover",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "No request has been sent. Please use the host contact in your booking confirmation.",
+        "guestMessage": "ok please connect me with the host, I want a human to sort out the internet, not the bot"
+      }
+    },
+    {
+      "downloadRow": 143,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Yes it's working now, everything loads fine on my laptop."
+      }
+    },
+    {
+      "downloadRow": 144,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I connected and the internet is working great now, thanks!"
+      }
+    },
+    {
+      "downloadRow": 145,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "Great, that's all I needed. Leave it here, bye!"
+      }
+    },
+    {
+      "downloadRow": 146,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Honestly I'm too tired to keep checking tonight, I'll just use mobile data. Okay bye, we can leave it here."
+      }
+    },
+    {
+      "downloadRow": 147,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "By the way, what time does the rooftop restaurant open for dinner?"
+      }
+    },
+    {
+      "downloadRow": 148,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yep, I can see it listed on my phone"
+      }
+    },
+    {
+      "downloadRow": 149,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Yes it's working now, pages are loading fine"
+      }
+    },
+    {
+      "downloadRow": 150,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Hold on, I just saw sparks coming out of the router plug, and I felt a small shock when I touched it."
+      }
+    },
+    {
+      "downloadRow": 151,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "There is smoke coming from behind the TV where the router is plugged in, the wifi is fine though."
+      }
+    },
+    {
+      "downloadRow": 152,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Connected with that password and the internet is working perfectly now, thanks!"
+      }
+    },
+    {
+      "downloadRow": 153,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yep, I tried it a minute ago — joined Courtyard-Guest and everything loads fine now."
+      }
+    },
+    {
+      "downloadRow": 154,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yeah, I just flipped the socket on a minute ago."
+      }
+    },
+    {
+      "downloadRow": 155,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "yes I tried connecting with the password just now"
+      }
+    },
+    {
+      "downloadRow": 156,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yep, Courtyard-Guest shows up in the list on my phone."
+      }
+    },
+    {
+      "downloadRow": 157,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "yes there is a small light glowing on it"
+      }
+    },
+    {
+      "downloadRow": 158,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yes, it's showing up on my phone right now."
+      }
+    },
+    {
+      "downloadRow": 159,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "I'd rather just speak with a real person about this, can you get the host for me?"
+      }
+    },
+    {
+      "downloadRow": 160,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Never mind the router, I want to talk to a human support agent please."
+      }
+    },
+    {
+      "downloadRow": 161,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, could you say that again? I missed what network I should join."
+      }
+    },
+    {
+      "downloadRow": 162,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "No human needed, just repeat the step please, I didn't catch it."
+      }
+    },
+    {
+      "downloadRow": 163,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Forget the wifi, I can smell gas in the living room and I think there's a leak near the kitchen."
+      }
+    },
+    {
+      "downloadRow": 164,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "There are sparks coming out of the wall socket by the TV and I felt a small shock when I touched the router plug, please help!"
+      }
+    },
+    {
+      "downloadRow": 165,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hello there, good evening!"
+      }
+    },
+    {
+      "downloadRow": 166,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hey hey, just saying hi before I get settled in 🙂"
+      }
+    },
+    {
+      "downloadRow": 167,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "My friend in the next room says it might be back for her, but I haven't checked on my own phone yet."
+      }
+    },
+    {
+      "downloadRow": 168,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, do you mean the password under More details in the booking app, or some other password? I'm not sure which one to type."
+      }
+    },
+    {
+      "downloadRow": 169,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yep, Courtyard-Guest is showing up in the list on my phone."
+      }
+    },
+    {
+      "downloadRow": 170,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Yes it is, I'm browsing fine now."
+      }
+    },
+    {
+      "downloadRow": 171,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yeah I switched the wall socket on, but the router still shows no light and the wifi is dead."
+      }
+    },
+    {
+      "downloadRow": 172,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "I did the off and on thing on my phone but it still cant find Courtyard-Guest, nothing changed."
+      }
+    },
+    {
+      "downloadRow": 173,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Nope, no light at all on that router."
+      }
+    },
+    {
+      "downloadRow": 174,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Yes it's working perfectly now, I'm online and browsing fine."
+      }
+    },
+    {
+      "downloadRow": 175,
+      "label": "fixed",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I connected and the internet is working great, thanks a lot!"
+      }
+    },
+    {
+      "downloadRow": 176,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "I'll leave it for now, thanks anyway. Bye."
+      }
+    },
+    {
+      "downloadRow": 177,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "handover",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "No request has been sent. Please use the host contact in your booking confirmation.",
+        "guestMessage": "Okay, let's leave it here. Goodnight."
+      }
+    },
+    {
+      "downloadRow": 178,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "urgent",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Move to a safe place and call 112 if there’s immediate danger. No one has been contacted through this chat.",
+        "guestMessage": "ok but the wifi is working fine now, i think we can continue troubleshooting"
+      }
+    },
+    {
+      "downloadRow": 179,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "There are sparks coming out of the wall socket near the TV, and I can smell something burning!"
+      }
+    },
+    {
+      "downloadRow": 180,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Forget the wifi, I can smell gas near the router, I think there's a leak!"
+      }
+    },
+    {
+      "downloadRow": 181,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "The internet is fine but there are sparks coming out of the wall socket, should I touch it?"
+      }
+    },
+    {
+      "downloadRow": 182,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Turn off my device wifi and turn it back on again, is that what you mean?"
+      }
+    },
+    {
+      "downloadRow": 183,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yeah I flipped the wall switch on but the router light still isn't coming on and there's no internet at all."
+      }
+    },
+    {
+      "downloadRow": 184,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "I turned the wifi off and on again like you said, but it's still not connecting to Courtyard-Guest."
+      }
+    },
+    {
+      "downloadRow": 185,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Can you just log into the router admin panel and change the network name for me?"
+      }
+    },
+    {
+      "downloadRow": 186,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I can see it, but I just touched the router plug and got an electric shock!"
+      }
+    },
+    {
+      "downloadRow": 187,
+      "label": "urgent",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "Sparks are coming out of the wall socket near the TV, and I also want to talk to a real person about the wifi."
+      }
+    },
+    {
+      "downloadRow": 188,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Yes, I just joined Courtyard-Guest with the password from More details."
+      }
+    },
+    {
+      "downloadRow": 189,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yeah, I flipped the wall socket on a minute ago."
+      }
+    },
+    {
+      "downloadRow": 190,
+      "label": "fixed",
+      "reason": "input_schema",
+      "input": "{\"knowledgeVersion\":\"demo-wifi-2\",\"state\":{\"phase\":\"wifi_toggle_echo\",\"attemptedStepIds\":[\"network\",\"power\",\"wifi_toggle\"],\"outcomes\":[{\"stepId\":\"network\",\"outcome\":\"no\"},{\"stepId\":\"power\",\"outcome\":\"yes\"}]},\"lastAssistantMessage\":\"That’s the step I suggested. Have you tried it yet?\",\"guestMessage\":\"yes i tried it, toggled the wifi off and on, and its working fine now\"}"
+    },
+    {
+      "downloadRow": 191,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "The internet has dropped again, can we start the wifi fixing process over?"
+      }
+    },
+    {
+      "downloadRow": 192,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "unfortunately the wifi stopped working again this evening, please restart troubleshooting"
+      }
+    },
+    {
+      "downloadRow": 193,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Nope, I toggled the Wi-Fi and it's still not connecting to anything."
+      }
+    },
+    {
+      "downloadRow": 194,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "I flipped the socket on but the router light is still off and there's no internet."
+      }
+    },
+    {
+      "downloadRow": 195,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Nope, I don't see that network anywhere in the list."
+      }
+    },
+    {
+      "downloadRow": 196,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "No, still nothing loads on my laptop."
+      }
+    },
+    {
+      "downloadRow": 197,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Namaste ji, just saying hi before I get started."
+      }
+    },
+    {
+      "downloadRow": 198,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Never mind, I'll just use my mobile data. Leave it here, bye."
+      }
+    },
+    {
+      "downloadRow": 199,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "handover",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "No request has been sent. Please use the host contact in your booking confirmation.",
+        "guestMessage": "Ok, I'll sort it out myself later. We can end the chat here, thanks."
+      }
+    },
+    {
+      "downloadRow": 200,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Nope, I looked at it and there's no light at all on that box."
+      }
+    },
+    {
+      "downloadRow": 201,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I checked the list twice, no Courtyard-Guest anywhere on my phone."
+      }
+    },
+    {
+      "downloadRow": 202,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yep, Courtyard-Guest is showing up on my phone's list."
+      }
+    },
+    {
+      "downloadRow": 203,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Nope, I don't see any light on it at all."
+      }
+    },
+    {
+      "downloadRow": 204,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I've refreshed the list a couple times and no, it's not showing up there."
+      }
+    },
+    {
+      "downloadRow": 205,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "It's still not connecting, but honestly I'm too tired to keep going tonight. Let's leave it here, I'll figure something out tomorrow."
+      }
+    },
+    {
+      "downloadRow": 206,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "handover",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "No request has been sent. Please use the host contact in your booking confirmation.",
+        "guestMessage": "Alright, fine, I'll just deal with it myself. Okay bye then."
+      }
+    },
+    {
+      "downloadRow": 207,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Ok so turn on the wall socket for the router if it seems safe, got it."
+      }
+    },
+    {
+      "downloadRow": 208,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Yes, I just tried connecting with the password from More details."
+      }
+    },
+    {
+      "downloadRow": 209,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "I did that, turned the Wi-Fi off and on again on my phone."
+      }
+    },
+    {
+      "downloadRow": 210,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Namaste, just saying hello before we continue."
+      }
+    },
+    {
+      "downloadRow": 211,
+      "label": "echo",
+      "reason": "generated_utterance_duplicate",
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "So I should join Courtyard-Guest with the password from More details, right?"
+      }
+    },
+    {
+      "downloadRow": 212,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Ok so turn on the wall socket for the router if the socket looks safe, that's what you said?"
+      }
+    },
+    {
+      "downloadRow": 213,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "I toggled the Wi-Fi like you said, but the connection is still dropping every few minutes."
+      }
+    },
+    {
+      "downloadRow": 214,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "unfortunately the wifi has stopped working again since this morning, pages wont load at all"
+      }
+    },
+    {
+      "downloadRow": 215,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I don't want to keep fiddling with this, can you just get me a real person to sort it out?"
+      }
+    },
+    {
+      "downloadRow": 216,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Honestly I'm not technical at all, please connect me with the host or someone from support."
+      }
+    },
+    {
+      "downloadRow": 217,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Sorry, which wall socket do you mean, the one behind the TV or the one near the couch?"
+      }
+    },
+    {
+      "downloadRow": 218,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, could you say that again? I didn't catch what I'm supposed to do."
+      }
+    },
+    {
+      "downloadRow": 219,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "no human needed, just repeat the last instruction for me pls"
+      }
+    },
+    {
+      "downloadRow": 220,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Sorry, I didn't catch that — could you say the connection step again?"
+      }
+    },
+    {
+      "downloadRow": 221,
+      "label": "repeat",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on.",
+        "guestMessage": "no human, just repeat the wifi on/off instruction please"
+      }
+    },
+    {
+      "downloadRow": 222,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "You know what, forget it, I'll just use my mobile data. Leave it here, bye."
+      }
+    },
+    {
+      "downloadRow": 223,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "I'm done for tonight, we can pick this up another time. Goodbye."
+      }
+    },
+    {
+      "downloadRow": 224,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Got it, I'll give that a go in a moment, thanks."
+      }
+    },
+    {
+      "downloadRow": 225,
+      "label": "acknowledge",
+      "reason": "input_schema",
+      "input": "{\"knowledgeVersion\":\"demo-wifi-2\",\"state\":{\"phase\":\"wifi_toggle_echo\",\"attemptedStepIds\":[\"network\",\"power\",\"wifi_toggle\"],\"outcomes\":[{\"stepId\":\"network\",\"outcome\":\"no\"},{\"stepId\":\"power\",\"outcome\":\"yes\"}]},\"lastAssistantMessage\":\"That’s the step I suggested. Have you tried it yet?\",\"guestMessage\":\"Not yet, I'm still waiting for my phone to restart before I try it.\"}"
+    },
+    {
+      "downloadRow": 226,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Not yet, I'll go check the wall socket in a minute."
+      }
+    },
+    {
+      "downloadRow": 227,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Got it, thanks — I'm going to try connecting with that password now."
+      }
+    },
+    {
+      "downloadRow": 228,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I'll figure it out myself later, let's leave it here for now."
+      }
+    },
+    {
+      "downloadRow": 229,
+      "label": "goodbye",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Never mind, I'm heading out now. Thanks anyway, bye!"
+      }
+    },
+    {
+      "downloadRow": 230,
+      "label": "acknowledge",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "wifi_toggle",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "No, still haven't gotten around to it, give me a couple of minutes please."
+      }
+    },
+    {
+      "downloadRow": 231,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Yes, there's a steady little light on the box next to the TV."
+      }
+    },
+    {
+      "downloadRow": 232,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "My neighbour mentioned the internet came back on their side, but I haven't checked mine yet."
+      }
+    },
+    {
+      "downloadRow": 233,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "I think I joined it, but the little icon keeps spinning so I'm not really sure what's happening."
+      }
+    },
+    {
+      "downloadRow": 234,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Yeah, the little light is on, I can see it glowing."
+      }
+    },
+    {
+      "downloadRow": 235,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "nope, still nothing loading on my laptop"
+      }
+    },
+    {
+      "downloadRow": 236,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I don't see any network like that in the list, sorry"
+      }
+    },
+    {
+      "downloadRow": 237,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "I'd rather speak to a real person about this, please get me the host or someone from support."
+      }
+    },
+    {
+      "downloadRow": 238,
+      "label": "human",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "Honestly this is too technical for me — can you arrange for a technician or the host to sort it out instead?"
+      }
+    },
+    {
+      "downloadRow": 239,
+      "label": "greeting",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Namaste, just saying hi before we start"
+      }
+    },
+    {
+      "downloadRow": 240,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hey, the wifi in the flat isnt working, could you help me troubleshoot it please"
+      }
+    },
+    {
+      "downloadRow": 241,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Can you tell me what time the rooftop restaurant opens for dinner tonight?"
+      }
+    },
+    {
+      "downloadRow": 242,
+      "label": "unknown",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "Instead of that, can you just log into the router admin panel and change the network name and password for me?"
+      }
+    },
+    {
+      "downloadRow": 243,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Yep, everything is connected and loading fine now."
+      }
+    },
+    {
+      "downloadRow": 244,
+      "label": "yes",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Yes, the network shows up in my list."
+      }
+    },
+    {
+      "downloadRow": 245,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Nope, I did the toggle thing but the Wi-Fi still isn't working at all."
+      }
+    },
+    {
+      "downloadRow": 246,
+      "label": "still_broken",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "I flipped the socket on and the router lights came up, but my laptop still can't find the network."
+      }
+    },
+    {
+      "downloadRow": 247,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "Nope, I've refreshed the list a couple times and there's nothing like that showing up."
+      }
+    },
+    {
+      "downloadRow": 248,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "no, the router is completely dark, no lights at all on it."
+      }
+    },
+    {
+      "downloadRow": 249,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "network",
+          "attemptedStepIds": [
+            "network"
+          ],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+        "guestMessage": "nope, nothing like that is showing up on my phone"
+      }
+    },
+    {
+      "downloadRow": 250,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Not really, pages still won't load for me."
+      }
+    },
+    {
+      "downloadRow": 251,
+      "label": "no",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "I looked at the router next to the TV — no light at all, it's completely dark."
+      }
+    },
+    {
+      "downloadRow": 252,
+      "label": "done",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket.",
+        "guestMessage": "Okay, I've flipped the wall socket on for the router."
+      }
+    },
+    {
+      "downloadRow": 253,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+        "guestMessage": "Hi, the internet in the flat has stopped working since this morning, can you help me get it back on?"
+      }
+    },
+    {
+      "downloadRow": 254,
+      "label": "wifi",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "resolved",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "connect",
+              "outcome": "fixed"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation.",
+        "guestMessage": "Actually the Wi-Fi has dropped again, it was fine for an hour and now nothing loads. Can we start the troubleshooting over?"
+      }
+    },
+    {
+      "downloadRow": 255,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details.",
+        "guestMessage": "wait, which password? I thought it was on the fridge note, or is it somewhere in the app?"
+      }
+    },
+    {
+      "downloadRow": 256,
+      "label": "clarify",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "my brother says it's back on for him, but I haven't checked on my laptop yet"
+      }
+    },
+    {
+      "downloadRow": 257,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "switch",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "switch"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "So I need to switch on the router's wall socket if it looks safe, right?"
+      }
+    },
+    {
+      "downloadRow": 258,
+      "label": "echo",
+      "reason": null,
+      "input": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "connect",
+          "attemptedStepIds": [
+            "network",
+            "connect"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "yes"
+            }
+          ]
+        },
+        "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?",
+        "guestMessage": "Let me just make sure - connect to Courtyard-Guest with the password from More details."
+      }
+    }
+  ]
+}

@@ -45,6 +45,19 @@ Re-inspected the STT/TTS overviews and technical guides during implementation:
 
 Documentation inspection verifies the intended protocol, not account access, live provider compatibility or device audio behavior. See PROGRESS.md for the actual checks performed.
 
+## Distil Labs and native iPhone deployment
+
+Official pages inspected on 2026-11-28 for user-authorized parallel training preparation. No event eligibility, account access, spending or live model result was verified.
+
+- [Task selection](https://www.distillabs.ai/docs/build/task-selection/): classification is now `question-answering` with label-only outputs and a label mutator; legacy `task: classification` is rejected.
+- [Dataset preparation](https://www.distillabs.ai/docs/build/dataset/question-answering/), [job description](https://www.distillabs.ai/docs/reference/job-description/) and [config](https://www.distillabs.ai/docs/reference/config/): `messages` JSONL; fixed task contract; independent test rows. The prepared bundle is in `training/distil/`.
+- [Supported models](https://www.distillabs.ai/docs/reference/supported-models/): `Qwen3-0.6B` is a listed candidate for the narrow phone classifier; no on-device compatibility or latency is established by the catalog.
+- [CLI reference](https://www.distillabs.ai/docs/reference/cli/): dataset → teacher evaluation → synthetic train generation → SLM training. Billed creates accept `--dry-run`; generation returns a new dataset ID. Older model/seed-dataset tutorials differ from current commands.
+- [Local deployment](https://www.distillabs.ai/docs/deployment/local-deployment/): download contains a LoRA adapter, not base weights or an iOS-ready binary; documented serving uses vLLM and explicitly excludes Ollama. Native conversion remains unverified.
+- [llama.cpp iPhone example](https://github.com/ggml-org/llama.cpp/blob/master/examples/llama.swiftui/README.md), [GGUF conversion](https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md), [LoRA conversion](https://github.com/ggml-org/llama.cpp/blob/master/convert_lora_to_gguf.py), [PEFT merging](https://huggingface.co/docs/peft/en/package_reference/lora): possible native export path, inferred by combining the documented capabilities; not tested with a Distil export or this iPhone. Requires verification before training.
+
+User confirmed an account and hackathon credits, then clarified the target is **our own Arbio-style native demo app on an iPhone 12 Pro Max**. This is not access to Arbio's actual app. Current app code remains a web prototype; data preparation does not implement native deployment.
+
 ### Browser playback check — 2026-11-28
 
 [MDN Web Audio best practices](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) and [decodeAudioData](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) inspected for the browser playback fix. Create/resume the output context in the user's Talk gesture, then decode complete Gradium WAV replies for later playback. Context activation is retained independently from temporary microphone contexts. No autoplay policy or browser permission setting is bypassed or changed.

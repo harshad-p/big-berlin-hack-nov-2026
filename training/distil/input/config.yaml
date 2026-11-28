@@ -1,0 +1,32 @@
+# Candidate only: verify native iPhone 12 Pro Max export/runtime before training.
+base:
+  task: question-answering
+  student_model_name: Qwen3-0.6B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  enable_thinking: false
+  random_seed: 123
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+tuning:
+  max_completion_length: 32
+  rlvr_dataset_size: 0
+synthgen:
+  # Small generation smoke first. Review rows before raising the target.
+  train_generation_target: 128
+  test_generation_target: 0
+  generation_iteration_size: 128
+  use_traces_as_context: false
+  mutators:
+    - name: label
+      description: the correct intent label for the contextual guest reply
+      values:
+        - "a contextual guest message whose correct label is wifi"
+        - "a contextual guest message whose correct label is yes"
+        - "a contextual guest message whose correct label is no"
+        - "a contextual guest message whose correct label is done"
+        - "a contextual guest message whose correct label is still_broken"
+        - "a contextual guest message whose correct label is fixed"
+        - "a contextual guest message whose correct label is human"
+        - "a contextual guest message whose correct label is urgent"
+        - "a contextual guest message whose correct label is unknown"
+        - "a contextual guest message whose correct label is greeting"

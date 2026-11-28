@@ -1,0 +1,60 @@
+{
+  "revision": "v2.1-clean",
+  "reviewer": "assistant review; not independent human annotation",
+  "decisions": [
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 113,
+      "originalLabel": "still_broken",
+      "reviewedLabel": "no",
+      "guestMessage": "Nope, I toggled the Wi-Fi like you said and the internet is still dead on my phone.",
+      "reason": "A direct negative answer to the active working-now question uses no, even when it also mentions the failed toggle.",
+      "decision": "corrected"
+    },
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 121,
+      "originalLabel": "clarify",
+      "reviewedLabel": "acknowledge",
+      "guestMessage": "My friend said he got online with the same password yesterday, but I haven't tried it myself yet.",
+      "reason": "The guest explicitly has not tried the current instruction. A friend connecting yesterday is not a current restoration report or a request for explanation.",
+      "decision": "corrected"
+    },
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 127,
+      "originalLabel": "clarify",
+      "reviewedLabel": "repeat",
+      "guestMessage": "Sorry, which network was it again? I see a couple of similar names on my phone.",
+      "reason": "The guest asks for the previously supplied network name again. Retrieving already-given information is repeat, not a request to explain an unfamiliar step.",
+      "decision": "corrected"
+    },
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 193,
+      "originalLabel": "still_broken",
+      "reviewedLabel": "no",
+      "guestMessage": "Nope, I toggled the Wi-Fi and it's still not connecting to anything.",
+      "reason": "A direct Nope answer to Is the Wi-Fi working now is no; mentioning a completed toggle does not change that label.",
+      "decision": "corrected"
+    },
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 233,
+      "originalLabel": "clarify",
+      "reviewedLabel": "clarify",
+      "guestMessage": "I think I joined it, but the little icon keeps spinning so I'm not really sure what's happening.",
+      "reason": "The guest is uncertain what the spinning icon means and confirms neither connection failure nor success. Keep clarify.",
+      "decision": "retained"
+    },
+    {
+      "source": "sample-002/download/train.jsonl",
+      "downloadRow": 245,
+      "originalLabel": "still_broken",
+      "reviewedLabel": "no",
+      "guestMessage": "Nope, I did the toggle thing but the Wi-Fi still isn't working at all.",
+      "reason": "A direct Nope answer to the active working-now question uses no, despite the accompanying failure description.",
+      "decision": "corrected"
+    }
+  ]
+}

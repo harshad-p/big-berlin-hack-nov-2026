@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin",
+  "cliVersion": "0.43.0",
+  "uploadedDatasetId": "e11b64ca-c4c6-46d9-8aae-c23b10a18bfd",
+  "generatedDatasetId": "5f694e7b-2c86-4eb7-9d9f-44b04e01a529",
+  "generationTarget": 128,
+  "estimatedPriceUsd": 0.19818,
+  "status": "JOB_SUCCESS",
+  "trainingStarted": false,
+  "generatedRows": 173,
+  "totalTrainRows": 233,
+  "preservedSeedRows": 60,
+  "platformTestRows": 40,
+  "balanceAfterUsd": 200,
+  "actualChargeUsd": null,
+  "reviewVerdict": "NOT_READY_FOR_TRAINING",
+  "rowsWithSchemaIssue": 116,
+  "rowsWithAnyContextOrSchemaIssue": 165,
+  "uploadedIntentLabels": [
+    "wifi",
+    "yes",
+    "no",
+    "done",
+    "still_broken",
+    "fixed",
+    "human",
+    "urgent",
+    "unknown",
+    "greeting"
+  ],
+  "subsequentlyAddedAppIntentsNotCovered": [
+    "repeat",
+    "echo",
+    "clarify",
+    "acknowledge",
+    "goodbye"
+  ]
+}

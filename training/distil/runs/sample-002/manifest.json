@@ -1,0 +1,82 @@
+{
+  "revision": "v2",
+  "intents": [
+    "wifi",
+    "yes",
+    "no",
+    "done",
+    "still_broken",
+    "fixed",
+    "human",
+    "urgent",
+    "unknown",
+    "greeting",
+    "repeat",
+    "echo",
+    "clarify",
+    "acknowledge",
+    "goodbye"
+  ],
+  "counts": {
+    "train": {
+      "wifi": 6,
+      "yes": 6,
+      "no": 6,
+      "done": 7,
+      "still_broken": 6,
+      "fixed": 6,
+      "human": 6,
+      "urgent": 6,
+      "unknown": 6,
+      "greeting": 6,
+      "repeat": 6,
+      "echo": 6,
+      "clarify": 6,
+      "acknowledge": 6,
+      "goodbye": 6
+    },
+    "test": {
+      "wifi": 4,
+      "yes": 4,
+      "no": 4,
+      "done": 5,
+      "still_broken": 4,
+      "fixed": 4,
+      "human": 4,
+      "urgent": 4,
+      "unknown": 4,
+      "greeting": 4,
+      "repeat": 4,
+      "echo": 4,
+      "clarify": 4,
+      "acknowledge": 4,
+      "goodbye": 4
+    },
+    "audit": {
+      "wifi": 2,
+      "yes": 2,
+      "no": 2,
+      "done": 3,
+      "still_broken": 2,
+      "fixed": 2,
+      "human": 2,
+      "urgent": 2,
+      "unknown": 2,
+      "greeting": 2,
+      "repeat": 2,
+      "echo": 2,
+      "clarify": 2,
+      "acknowledge": 2,
+      "goodbye": 2
+    }
+  },
+  "sha256": {
+    "input/train.jsonl": "5bf4d26e56f86f2f21059658b99b1754b0b5fa8040db9f75d73f3b7563e11cf1",
+    "input/test.jsonl": "e6b27fdf950838aa8984cab30fcf3afa3c6a3fb6c6d72ad81a1a5cfeb0d25016",
+    "evaluation/audit.jsonl": "7fd213842a965d9ea82c8510801fa2e1c6a32248d8f67fd3b7fad5fa1e9915d6",
+    "contexts.json": "6a24e6262cffeb9d779c3ebbf1253bae654575b099e2a74645af592ffb7f32b6",
+    "input/job_description.json": "b3a3f12b81168ca10e5584394f27d18c276a2f158a46dbff578afdf0ff5aca88",
+    "input/config.yaml": "b85df8760e312e4b6062ea3c4cfd85de604969618c2b3eba10d4459fbca7bbc2"
+  },
+  "status": "Prepared seeds and evaluation; no model performance measured"
+}

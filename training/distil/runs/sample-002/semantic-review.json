@@ -1,0 +1,12 @@
+{
+  "reviewType": "Assistant inspection of all generated guest-message/label/context combinations; not independent ground truth",
+  "holdRows": {
+    "113": "Direct Nope to the working-now question is labeled still_broken. Both routes stop troubleshooting here, but the task says a direct negative answer uses no; settle this convention before training.",
+    "193": "Same no vs. still_broken convention: direct Nope plus a completed toggle and failure.",
+    "245": "Same no vs. still_broken convention: direct Nope plus a completed toggle and failure.",
+    "121": "Mentions a friend connecting yesterday and not having tried it personally; clarify vs. acknowledge needs review.",
+    "127": "Asks which network it was again while seeing similar names; repeat vs. clarify is ambiguous.",
+    "233": "Connection icon spinning without a tested outcome; clarify is plausible, but review alongside failed-connection examples."
+  },
+  "notes": "These are label-convention/borderline review holds, not established unsafe outputs. No raw output labels were modified."
+}

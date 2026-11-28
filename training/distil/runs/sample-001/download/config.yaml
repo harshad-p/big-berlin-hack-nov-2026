@@ -1,0 +1,29 @@
+base:
+  student_model_name: Qwen3-0.6B
+  task: question-answering
+  teacher_model_name: zai.glm-5.3-low-thinking
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  mutators:
+  - description: the correct intent label for the contextual guest reply
+    name: label
+    values:
+    - a contextual guest message whose correct label is wifi
+    - a contextual guest message whose correct label is yes
+    - a contextual guest message whose correct label is no
+    - a contextual guest message whose correct label is done
+    - a contextual guest message whose correct label is still_broken
+    - a contextual guest message whose correct label is fixed
+    - a contextual guest message whose correct label is human
+    - a contextual guest message whose correct label is urgent
+    - a contextual guest message whose correct label is unknown
+    - a contextual guest message whose correct label is greeting
+  train_generation_target: 128
+  use_traces_as_context: false
+trace_processing:
+  teacher_model_name: zai.glm-5.3-low-thinking
+tuning:
+  max_completion_length: 32
+  rlvr_llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+  rlvr_reward_metric: llm-judge-reference-free
