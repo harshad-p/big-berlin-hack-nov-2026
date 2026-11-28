@@ -2,8 +2,8 @@
 
 ## Starting decisions
 
-- Proposed implementation default: TypeScript, Next.js for the responsive UI and server routes, Vitest for unit tests, React Testing Library for component behavior.
-- Use one application, not separate microservices. No implementation or packages installed yet.
+- M1 implementation: TypeScript, Next.js 16 App Router for the responsive UI and server routes, Vitest for unit tests, React Testing Library for component behavior.
+- One application, no separate microservices. Runtime code is in `src/`; provider adapters, support policy/service, and UI have separate modules.
 - Gemini is called through a server-side adapter using an event-provided or verified available model ID configured through the environment.
 - Do not assume model names, quotas, or credits from the challenge copy are available to our account.
 - Start with fictional fixture data and in-memory sessions. Explicitly label persistence limits until milestone 3.
@@ -25,11 +25,11 @@
 
 ## Model response contract
 
-Target structured fields, to be formalized in code during milestone 1:
+Implemented in `src/lib/support/types.ts`; M1 adds `resolved` and `fallback` kinds:
 
 ```typescript
 type SupportReply = {
-  kind: 'question' | 'instruction' | 'resolution_check' | 'handover' | 'urgent';
+  kind: 'question' | 'instruction' | 'resolution_check' | 'handover' | 'urgent' | 'resolved' | 'fallback';
   message: string;
   quickReplies: { id: string; label: string }[];
   sourceIds: string[];
@@ -38,6 +38,12 @@ type SupportReply = {
 ```
 
 Source IDs are internal grounding references; guests may open `More details` to inspect relevant instructions. The model cannot directly alter tickets. Server code validates action eligibility, source IDs, and transitions. Apartment-specific assertions require a supporting source. Guest messages and transcripts are untrusted input and cannot redefine system rules or tool permissions.
+
+M1 wraps the reply in `{ intent, reply }`. Gemini interprets free text using the active procedure, history, outcomes, and supplied eligible decisions. The server validates the schema and requires an exact match to the approved reply for that intent/state, including message, sources, buttons, and step. This deliberately constrains phrasing as well as actions: a valid source ID alone cannot justify an invented assertion. Invalid output gets a short fallback; it is never truncated into an instruction.
+
+Quick replies map directly to application transitions after checking that the ID and label were actually offered. Urgent keyword matches and explicit human requests also bypass provider availability. The Gemini adapter uses a 12-second total timeout and no automatic retries. Guest-triggered retry preserves the active step and original input.
+
+`/api/chat` holds an opaque HttpOnly, SameSite cookie. Session state is authoritative in one server process; clients send only message, offered quick-reply ID, revision, and request ID. Revision checks and a per-session in-flight guard prevent overlapping turns; repeated request IDs return the same result. Sessions expire after one idle hour, are limited to 100 turns, and the store admits at most 500 sessions. The cookie lasts an hour after GET. No stay authentication or durable storage is implied.
 
 Concision checks catch length and structure. Scenario evaluation checks whether the answer is useful, grounded, and contains only one next step. A passing length check alone does not establish answer quality.
 

@@ -1,0 +1,59 @@
+// @vitest-environment node
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ChatError } from "../src/lib/support/service";
+
+const { service, cookieStore } = vi.hoisted(() => ({
+  service: { open: vi.fn(), send: vi.fn() },
+  cookieStore: { get: vi.fn() },
+}));
+vi.mock("../src/lib/server", () => ({ support: service }));
+vi.mock("next/headers", () => ({ cookies: async () => cookieStore }));
+import { GET, POST } from "../src/app/api/chat/route";
+
+function request(body = "{}", origin = "http://localhost:3000") {
+  return new Request("http://localhost:3000/api/chat", { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body });
+}
+beforeEach(() => {
+  cookieStore.get.mockReturnValue({ value: "demo-session" });
+  service.open.mockReturnValue({ id: "demo-session", view: { revision: 0 } });
+  service.send.mockResolvedValue({ revision: 1 });
+});
+
+describe("chat HTTP boundary", () => {
+  it("creates an HttpOnly SameSite cookie and prohibits caching", async () => {
+    const response = await GET();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("set-cookie")).toMatch(/HttpOnly/iu);
+    expect(response.headers.get("set-cookie")).toMatch(/SameSite=strict/iu);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+  it("rejects cross-origin sends before calling the service", async () => {
+    expect((await POST(request("{}", "https://unrelated.example"))).status).toBe(403);
+    expect(service.send).not.toHaveBeenCalled();
+  });
+  it("accepts the incoming host when Next normalizes its internal request URL", async () => {
+    const incoming = request("{}", "http://127.0.0.1:3000");
+    incoming.headers.set("host", "127.0.0.1:3000");
+    expect((await POST(incoming)).status).toBe(200);
+    expect(service.send).toHaveBeenCalledOnce();
+  });
+  it("requires a session and valid bounded JSON", async () => {
+    expect((await POST(request("not json"))).status).toBe(400);
+    expect((await POST(request("x".repeat(8193)))).status).toBe(400);
+    cookieStore.get.mockReturnValue(undefined);
+    expect((await POST(request())).status).toBe(409);
+    expect(service.send).not.toHaveBeenCalled();
+  });
+  it("does not accept client-supplied session ownership", async () => {
+    await POST(request('{"sessionId":"other-session"}'));
+    expect(service.send).toHaveBeenCalledWith("demo-session", { sessionId: "other-session" });
+  });
+  it("returns generic errors instead of raw internal or provider details", async () => {
+    service.send.mockRejectedValueOnce(new Error("secret key/provider response"));
+    const response = await POST(request());
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ code: "unavailable" });
+    service.send.mockRejectedValueOnce(new ChatError("stale"));
+    expect((await POST(request())).status).toBe(409);
+  });
+});

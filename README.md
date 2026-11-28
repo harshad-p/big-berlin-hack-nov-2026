@@ -15,6 +15,56 @@ A mobile-first guest support app for the Arbio challenge: short, useful help by 
 
 The challenge briefs remain in `challenges/` and `side-challenges/`.
 
-## Current state
+## Run locally
 
-Definition only. No application code, dependencies, or tests have been created yet. Milestone 1 is the first implementation step; setup and run commands will be added when it exists.
+Requires Node.js 22.12+ (Node.js 24 LTS recommended) and npm.
+
+```sh
+npm ci
+cp .env.example .env.local
+```
+
+Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env.local` using a model available to your Google AI Studio account that supports structured JSON output. Keep both variables server-side; never prefix the key with `NEXT_PUBLIC_`. Restart the server after changing configuration.
+
+```sh
+npm run dev
+```
+
+Open [the local app](http://127.0.0.1:3000). Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use the quick replies to exercise approved steps without provider calls. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
+
+## Checks
+
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+Unit tests use deterministic fakes and block network access. Run the real-provider check separately after setting credentials:
+
+```sh
+npm run smoke:gemini
+```
+
+The smoke check sends fictional Wi-Fi text to Gemini and verifies an eligible grounded response. A successful mocked test run does **not** verify the live integration. See [progress evidence](docs/PROGRESS.md) for actual results and the outstanding review checkpoint.
+
+## Milestone 1 behavior
+
+- Mobile-first English text chat, quick replies, loading and retry states, optional apartment details.
+- One fictional stay with approved Wi-Fi checks. No real guest data or credentials.
+- Gemini interprets free text in conversation context and selects a structured decision. Server code accepts only exact approved replies, sources, buttons, and eligible steps. Unapproved output uses a safe fallback without truncating instructions.
+- Explicit application state tracks attempted steps, outcomes, stopping conditions, guest confirmation, and human-help requests. Quick replies execute validated transitions locally. Exhausted checks stop; a returning problem offers human contact without restarting attempted steps.
+- Provider calls time out after 12 seconds, with no automatic retries. “Try again” retries interpretation without discarding the active procedure. Unconfirmed HTTP sends reuse the same request ID to avoid duplicate turns.
+
+## Current limits
+
+M1 implementation is ready for review; real Gemini verification requires credentials. M2 has not started.
+
+Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
+
+Requests are **not sent to support**. There are no persistent tickets, voice, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword/model route, not a comprehensive emergency detection system.
+
+## Gemini API reference
+
+The server adapter uses Google’s [generateContent REST endpoint](https://ai.google.dev/api/generate-content) with [structured JSON output](https://ai.google.dev/gemini-api/docs/structured-output). The key is sent in a server request header and is never returned to the browser or logged.

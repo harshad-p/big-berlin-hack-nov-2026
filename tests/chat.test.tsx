@@ -1,0 +1,98 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { Chat } from "../src/components/chat";
+import { initialReply, initialState, providerFallback, replyFor } from "../src/lib/support/procedure";
+import type { ChatView } from "../src/lib/support/types";
+
+const initial: ChatView = { revision: 0, reply: initialReply, messages: [{ id: "initial", role: "assistant", text: initialReply.message, reply: initialReply }] };
+const networkReply = replyFor(initialState(), "wifi");
+const nextView: ChatView = {
+  revision: 1, reply: networkReply,
+  messages: [...initial.messages, { id: "guest", role: "guest", text: "Wi-Fi isn’t working" }, { id: "assistant", role: "assistant", text: networkReply.message, reply: networkReply }],
+};
+function transport() {
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(initial));
+  vi.stubGlobal("fetch", fetcher);
+  return fetcher;
+}
+
+describe("guest chat interactions", () => {
+  it("sends a quick reply once and discloses instructions only on demand", async () => {
+    const user = userEvent.setup();
+    const fetcher = transport();
+    let resolve!: (value: Response) => void;
+    fetcher.mockImplementationOnce(() => new Promise((done) => { resolve = done; }));
+    render(<Chat />);
+    const wifi = await screen.findByRole("button", { name: "Wi-Fi isn’t working" });
+    await user.dblClick(wifi);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("status")).toHaveTextContent("Finding the next step");
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    const sent = JSON.parse(fetcher.mock.calls[1][1]?.body as string);
+    expect(sent).toMatchObject({ revision: 0, message: "Wi-Fi isn’t working", quickReplyId: "wifi" });
+    resolve(Response.json(nextView));
+    const details = await screen.findByText("More details");
+    expect(screen.getByText(/Password: WelcomeDemo2026/u)).not.toBeVisible();
+    await user.click(details);
+    expect(screen.getByText(/Password: WelcomeDemo2026/u)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Yes" })).toBeEnabled();
+    expect(within(screen.getByRole("log")).getAllByRole("article", { name: "You" })).toHaveLength(1);
+  });
+  it("prevents empty sends and submits text with Enter", async () => {
+    const user = userEvent.setup();
+    const fetcher = transport().mockResolvedValueOnce(Response.json(nextView));
+    render(<Chat />);
+    const input = await screen.findByRole("textbox", { name: "Your message" });
+    await waitFor(() => expect(input).toBeEnabled());
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    await user.type(input, "My internet is down{Enter}");
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(fetcher.mock.calls[1][1]?.body as string)).toMatchObject({ message: "My internet is down" });
+    await waitFor(() => expect(input).toHaveValue(""));
+  });
+  it("keeps the draft and retries an unconfirmed send with the identical request ID", async () => {
+    const user = userEvent.setup();
+    const fetcher = transport().mockRejectedValueOnce(new Error("private raw network error")).mockResolvedValueOnce(Response.json(nextView));
+    render(<Chat />);
+    const input = await screen.findByRole("textbox", { name: "Your message" });
+    await waitFor(() => expect(input).toBeEnabled());
+    await user.type(input, "Wi-Fi failed");
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your reply wasn’t confirmed");
+    expect(screen.queryByText(/private raw/u)).not.toBeInTheDocument();
+    expect(input).toHaveValue("Wi-Fi failed");
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
+    expect(fetcher.mock.calls[1][1]?.body).toBe(fetcher.mock.calls[2][1]?.body);
+  });
+  it("offers a refresh after a stale session and preserves typed text", async () => {
+    const user = userEvent.setup();
+    transport().mockResolvedValueOnce(Response.json({ code: "stale" }, { status: 409 })).mockResolvedValueOnce(Response.json(nextView));
+    render(<Chat />);
+    const input = await screen.findByRole("textbox", { name: "Your message" });
+    await waitFor(() => expect(input).toBeEnabled());
+    await user.type(input, "Wi-Fi failed{Enter}");
+    await user.click(await screen.findByRole("button", { name: "Refresh chat" }));
+    await waitFor(() => expect(input).toBeEnabled());
+    expect(input).toHaveValue("Wi-Fi failed");
+  });
+  it("handles initialization failure without exposing errors", async () => {
+    const user = userEvent.setup();
+    const fetcher = vi.fn().mockRejectedValueOnce(new Error("secret")).mockResolvedValueOnce(Response.json(initial));
+    vi.stubGlobal("fetch", fetcher);
+    render(<Chat />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Chat couldn’t open");
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByRole("button", { name: "Get help" })).toBeEnabled();
+  });
+  it("shows the safe provider fallback and never claims a support request was sent", async () => {
+    const user = userEvent.setup();
+    transport().mockResolvedValueOnce(Response.json({ ...nextView, reply: providerFallback, messages: [...initial.messages, { id: "fallback", role: "assistant", text: providerFallback.message, reply: providerFallback }] }));
+    render(<Chat />);
+    await user.click(await screen.findByRole("button", { name: "Wi-Fi isn’t working" }));
+    expect(await screen.findByRole("button", { name: "Try again" })).toBeEnabled();
+    expect(screen.getByText(/Requests aren’t sent to support/u)).toBeVisible();
+    expect(screen.queryByText(/API|Gemini|ticket/iu)).not.toBeInTheDocument();
+  });
+});
