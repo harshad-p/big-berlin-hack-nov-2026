@@ -1,0 +1,67 @@
+# Architecture
+
+## Starting decisions
+
+- Proposed implementation default: TypeScript, Next.js for the responsive UI and server routes, Vitest for unit tests, React Testing Library for component behavior.
+- Use one application, not separate microservices. No implementation or packages installed yet.
+- Gemini is called through a server-side adapter using an event-provided or verified available model ID configured through the environment.
+- Do not assume model names, quotas, or credits from the challenge copy are available to our account.
+- Start with fictional fixture data and in-memory sessions. Explicitly label persistence limits until milestone 3.
+- Add durable local development storage for tickets in milestone 3; choose deployment-compatible storage before hosting.
+
+## Responsibilities
+
+| Module | Owns |
+|---|---|
+| Guest interface | Conversation, short buttons, details disclosure, pending/error states, later microphone controls. |
+| Support service | Session state, approved steps, attempted actions, stop conditions, escalation and resolution. |
+| Apartment knowledge | Versioned instructions with stable source IDs and known limitations. |
+| Gemini adapter | Provider requests, structured response parsing, timeouts and bounded retries. |
+| Response policy | Concision, allowed action validation, evidence/source validation, safe fallback. |
+| Ticket service, later | Authorized transitions, ownership, guest confirmation, durable storage, deduplication. |
+| Gradium adapter, later | Streaming transcription/speech, interruption and cancellation. |
+| Offline engine, later | Downloaded knowledge, local inference, pending actions, synchronization. |
+| Vonage SMS adapter, M6 | Inbound webhooks, outbound replies, delivery status, message deduplication, and authorized stay/session association. |
+
+## Model response contract
+
+Target structured fields, to be formalized in code during milestone 1:
+
+```typescript
+type SupportReply = {
+  kind: 'question' | 'instruction' | 'resolution_check' | 'handover' | 'urgent';
+  message: string;
+  quickReplies: { id: string; label: string }[];
+  sourceIds: string[];
+  stepId?: string;
+};
+```
+
+Source IDs are internal grounding references; guests may open `More details` to inspect relevant instructions. The model cannot directly alter tickets. Server code validates action eligibility, source IDs, and transitions. Apartment-specific assertions require a supporting source. Guest messages and transcripts are untrusted input and cannot redefine system rules or tool permissions.
+
+Concision checks catch length and structure. Scenario evaluation checks whether the answer is useful, grounded, and contains only one next step. A passing length check alone does not establish answer quality.
+
+## Session data
+
+- Session/stay/apartment IDs and selected language.
+- Conversation messages, with app-text/voice/SMS origin; later include provider message IDs and delivery state for SMS.
+- Current issue, attempted step IDs, guest outcomes, and escalation preference.
+- Knowledge version and relevant source IDs.
+- Later: ticket ID, incident ID, guest resolution confirmation, pending sync operations.
+
+Never log API keys. Default to no stored raw audio. Decide retention before using real guest data.
+
+## Local model boundary
+
+The first local model classifies a problem and selects an approved procedure. It does not improvise repairs. Unsupported inputs produce an honest fallback and a queued request if the guest chooses one.
+
+Before committing to the runtime, verify model export format, target device/browser support, memory, download size, inference latency, and training turnaround. If a laptop helper process is required for the demo, document it: that does not prove phone deployment. Local inference, downloaded guidance, and offline app loading are separate requirements.
+
+## Optional capabilities
+
+SMS is a planned M6 channel: `guest SMS → Vonage webhook → shared support service → Gemini → Vonage SMS reply`. It reuses the response policy and ticket actions rather than creating another agent. The guest needs SMS service, not mobile data; the server still needs internet. Verify stay access before returning private apartment information. SMS and app sessions may share context only after verified association. Basic SMS support is separate from 2FA eligibility.
+
+- Vonage: connected verification during onboarding, later bound to authorized stay access. No claim that SMS works without service.
+- Tavily: optional public-information research with sources; apartment troubleshooting still uses approved knowledge.
+- Shared incidents: associate tickets and fan out updates; restoration does not automatically close guest cases.
+- Security scanning: Aikido after the working core, with documented findings and fixes.

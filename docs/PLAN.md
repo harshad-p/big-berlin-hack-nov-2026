@@ -1,0 +1,90 @@
+# Milestone plan
+
+Implement in this order. Each milestone ends with passing automated checks, a manual demo, progress evidence, and user review. Do not bundle later milestones into the first implementation.
+
+## M0 — Definition
+
+- Deliver product scope, workflow diagrams, architecture boundaries, milestones, and contributor instructions.
+- Acceptance: guest concision is explicit; online/offline boundaries and ticket semantics are clear.
+- Tests: documentation review only; no application behavior exists yet.
+
+## M1 — Text support core
+
+- Scaffold the app and unit-test runner.
+- Build the mobile-first chat screen, quick replies, loading/error states, and optional details.
+- Add one fictional apartment and an approved Wi-Fi troubleshooting procedure.
+- Integrate Gemini server-side with structured responses and validated grounding.
+- Track attempted steps; support guest confirmation, exhausted steps, and a human-help request. Until M3, clearly state that support requests are not sent.
+- Acceptance: a guest completes a brief grounded conversation without repeated steps; missing knowledge or provider errors produce an honest fallback; mobile layout is usable.
+- Unit tests: procedure selection/state transitions; attempted-step tracking; grounding/action rejection; response contract and length handling; timeout/error fallback; quick replies and duplicate-send prevention.
+- Manual checks: successful resolution, unresolved issue, unknown question, urgent input, failed API call, narrow viewport.
+- A real Gemini smoke test is required to call the integration verified. Mocked tests alone are insufficient.
+
+## M2 — Voice on the same session
+
+- Add Gradium transcription and speech around the existing Gemini support service.
+- Show microphone state and transcript; allow interruption and switching to text.
+- Acceptance: a guest can troubleshoot by voice, interrupt playback, and continue by text without losing context.
+- Unit tests: transcript finalization/deduplication, stream cancellation, playback interruption, provider error transitions, preservation of session state.
+- Manual check: real Gradium → Gemini → Gradium conversation; permission denied; interrupted reply.
+
+## M3 — Tickets and human handover
+
+- Add persistent tickets and a minimal operator view.
+- Include issue summary, guest need, attempted fixes, and clear ownership/status.
+- Guest confirmation can resolve an open ticket before operator intervention; allow reopening.
+- Acceptance: tickets survive restart, requests are acknowledged only after persistence, and a guest never needs to repeat troubleshooting context.
+- Unit tests: creation/idempotency, allowed transitions, guest confirmation, reopening, persistence failures, session/stay access boundaries, handover completeness.
+- Manual check: unresolved chat → ticket → operator view → guest confirms fixed → operator sees resolved state.
+
+## M4 — Shared outages and follow-through
+
+- Associate affected tickets with a manually seeded incident; external outage detection is not required.
+- Show concise incident updates and ask for confirmation after reported restoration.
+- Acceptance: outage association preserves unresolved guest issues; one guest’s confirmation closes only their issue.
+- Unit tests: association rules, restoration vs. resolution, per-guest confirmation, duplicate updates, stale event handling.
+
+## M5 — Offline text support and trained local model
+
+- Verify the local inference runtime on the actual demo hardware before training.
+- Define a narrow classification/procedure-selection task, training examples, and a separate held-out set.
+- Train with Distil Labs, export the model, and compare trained vs. base performance. Include a cloud-model comparison for the wider brief.
+- Cache the app and apartment guidance after connected onboarding; add explicit download readiness.
+- Add offline text inference and queued requests/updates with idempotent reconnection sync.
+- Acceptance: disconnect the network and reload the prepared app; resolve a supported issue locally; unsupported issues remain honestly pending; reconnect without duplicate tickets.
+- Unit tests: local task output validation, unsupported/urgent routing, cache readiness, queue persistence, ordering/deduplication, retry behavior, stale-version and sync conflicts.
+- Evaluation: held-out accuracy, unsupported-case handling, latency, model size, device/runtime details; report actual measurements.
+- Offline voice is deferred. Online Gradium voice remains available when connected.
+
+## M6 — SMS support
+
+- Add two-way Vonage SMS using the existing Gemini support service, approved apartment guidance, and ticket lifecycle.
+- Support basic phones and guests without Wi-Fi/mobile data. SMS still requires cellular SMS service; our backend needs internet access.
+- Provision an SMS-capable number and inbound webhook; verify country coverage, account restrictions, and credits before the live demo.
+- Bind the conversation to an authorized stay before revealing apartment-specific information. A sender number alone is not proof of stay authorization.
+- Keep replies to one short question or action; replace buttons with numbered choices while accepting natural-language replies.
+- Preserve attempted steps and handover context; connect app and SMS sessions only after verified stay association.
+- Deduplicate inbound webhook retries and track outbound delivery separately from issue status. Provider acceptance is not confirmation of delivery.
+- Acceptance: a guest using only SMS can troubleshoot, request human help, and confirm resolution of their own ticket without opening the app. Failed delivery never silently resolves a case.
+- Unit tests: stay authorization, session isolation/linking, numbered and free-text replies, concise SMS formatting, duplicate/out-of-order messages, delivery failures, and guest-confirmed ticket resolution.
+- Manual check: real inbound SMS → Gemini → outbound SMS on a phone with mobile data disabled; unresolved case → ticket → guest confirms fixed. Record actual delivery results.
+- SMS conversation alone does not satisfy Vonage’s separate 2FA challenge.
+
+## M7 — Optional extensions and submission readiness
+
+Select extensions individually after core review; they are not prerequisites for M1–M6.
+
+- Vonage 2FA: complete trigger/delivery/verification/result flow. Test expiry, incorrect codes, retry limits, and stay authorization.
+- Tavily: public-information answers with sources and explicit separation from apartment guidance. Test retrieval failures and unsupported conclusions.
+- Aikido: inspect and fix findings; prepare the final report image required by its brief.
+- Demo/README: document setup, supported scenarios, model usage, limitations, evaluation, and a fallback recording.
+- Verify exact side-challenge eligibility and submission requirements before claiming entry.
+
+## Testing conventions
+
+- Unit tests run without keys or network access using deterministic provider fakes.
+- Test observable behavior, not implementation details or screenshots of static markup.
+- Include meaningful UI interaction tests where behavior spans components.
+- Run unit tests, type checking, lint, and production build once scripts exist.
+- Real-provider checks are explicit manual/integration checks, never silently part of the unit suite.
+- Record commands and results in PROGRESS.md; never mark unrun checks passed.

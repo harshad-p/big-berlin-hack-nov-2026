@@ -1,0 +1,92 @@
+# Workflow
+
+## Guest flow
+
+This diagram shows the target flow. Offline handling, voice, persistence, and incident management arrive in later milestones; see PLAN.md.
+
+```mermaid
+flowchart TD
+    A[Open support for this stay] --> B[Type a problem or use voice]
+    B --> C{Connection available?}
+    C -->|Yes| D[Gemini uses apartment guidance]
+    C -->|No, offline pack available| E[Local model selects approved guidance]
+    C -->|No pack available| F[Show saved contacts and connectivity status]
+    D --> G{Urgent or needs a human?}
+    E --> G
+    G -->|No| H[One short question or action]
+    H --> I[Guest replies or tries the step]
+    I --> J{Guest confirms fixed?}
+    J -->|Yes| K[Mark issue resolved]
+    J -->|No, steps remain| G
+    J -->|No, steps exhausted| L[Prepare handover]
+    G -->|Yes| L
+    L --> M{Connected?}
+    M -->|Yes| N[Send ticket with context]
+    M -->|No| O[Save request as pending locally]
+    O -->|Connection returns| N
+    N --> P[Confirm support received it]
+    P --> Q[Track updates or related outage]
+    Q --> R{Guest reports fixed?}
+    R -->|Yes| S[Resolve guest ticket]
+    R -->|No| Q
+```
+
+Urgent offline cases also show available emergency/contact guidance immediately. A pending request is never presented as received support. “Resolved” is local until the server acknowledges it when disconnected.
+
+## Online voice path
+
+```mermaid
+flowchart LR
+    A[Guest speech] --> B[Gradium transcription]
+    B --> C[Shared support session]
+    C --> D[Gemini and approved tools]
+    D --> E[Validate short response]
+    E --> F[Visible chat reply]
+    E --> G[Gradium speech]
+```
+
+Speech recognition and generation need connectivity for this path. Offline text is the first offline deliverable; offline speech is a separate deferred feature.
+
+## SMS path (M6)
+
+```mermaid
+flowchart LR
+    A[Guest sends SMS] --> B[Vonage inbound webhook]
+    B --> C[Deduplicate and verify stay access]
+    C --> D[Shared support session and Gemini]
+    D --> E[One short reply with numbered choices]
+    E --> F[Vonage outbound SMS]
+    F --> G[Track delivery or failure]
+```
+
+SMS supports basic phones and guests without mobile data, but requires cellular SMS service. The backend remains online. Use the same troubleshooting and ticket lifecycle; link app/SMS history only after verified stay association. A delivery receipt is not evidence that the issue is resolved, and SMS chat alone is not the Vonage 2FA entry.
+
+## Issue lifecycle
+
+| State | Meaning |
+|---|---|
+| Troubleshooting | Guest is trying approved steps. |
+| Ready for handover | Context is assembled; nothing has been sent yet. |
+| Pending sync | Request or update is saved on this device. |
+| Open | Server confirms the ticket exists. |
+| In progress | A support owner is working on it. |
+| Awaiting guest confirmation | A fix or restoration was reported, but resolution is unconfirmed. |
+| Resolved | Guest confirms the issue is fixed, and the authoritative store records it. |
+
+Connectivity/delivery status is tracked separately from issue status in implementation. Repeated submissions or sync retries must not duplicate tickets. If the problem returns, reopen the existing issue where appropriate.
+
+## Build workflow
+
+```mermaid
+flowchart LR
+    A[Select next milestone] --> B[Confirm scope and acceptance checks]
+    B --> C[Implement one feature]
+    C --> D[Run unit tests and project checks]
+    D --> E[Exercise the guest flow]
+    E --> F[Update progress with evidence]
+    F --> G[Present milestone for user review]
+    G --> H[Incorporate feedback]
+    H --> A
+```
+
+Do not start the next milestone before the current review checkpoint. A milestone is complete only when acceptance checks pass; document unavailable credentials or other unverified integrations explicitly.
