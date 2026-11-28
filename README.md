@@ -35,6 +35,10 @@ Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartm
 
 You can leave Get help and return without losing your draft or conversation. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. Restarting clears temporary chats. Do not overwrite an existing `.env.local` when setting up again.
 
+My stay now opens with an automatic welcome and a clearly simulated key-collection acknowledgement, without asking you to confirm arrival. Suggested topics change with the Berlin stay date: arrival-day help, issues during the stay, departure questions, and after-stay help. Only Wi-Fi offers troubleshooting; other topics show honest contact guidance and send no requests. Damage remains available in every phase. Opening/reloading the page refreshes the date context; there is no location tracking, phone notification or real key-collection integration.
+
+Click **Wi-Fi won’t connect** to start the approved flow in one click when first opening a new chat. Existing conversations resume rather than restart. To demo other phases, adjust `arrivalDate`, `departureDate` and the fictional `keyCollection.collectedAt` in `src/lib/support/apartment.ts`, keep the display dates consistent, and restart the server. The unit tests cover every phase without changing your system clock.
+
 ## Checks
 
 ```sh
@@ -73,7 +77,7 @@ This exercises the real Gemini adapter and support service with fictional conver
 
 ## Current limits
 
-M1's portal redesign is ready for review; see PROGRESS.md for current tests and browser evidence. Earlier combined-toggle, live smoke and full conversation results are preserved there. M2 has not started.
+M1's automatic welcome and stay-based suggestions are ready for review: 81 offline tests plus project checks and focused browser verification pass. See PROGRESS.md for current and earlier portal, combined-toggle and live Gemini evidence. M2 has not started.
 
 Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 

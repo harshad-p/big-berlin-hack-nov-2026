@@ -28,7 +28,7 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat({ active = true }: { active?: boolean }) {
+export function Chat({ active = true, startWifi = false }: { active?: boolean; startWifi?: boolean }) {
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,6 +38,7 @@ export function Chat({ active = true }: { active?: boolean }) {
   const lock = useRef(false);
   const bottom = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const initialWifiRequest = useRef(startWifi);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -50,19 +51,10 @@ export function Chat({ active = true }: { active?: boolean }) {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetchChat(controller.signal).then((next) => {
-      if (!controller.signal.aborted) setView(next);
-    }).catch(() => {
-      if (!controller.signal.aborted) setError("Chat couldn’t open. Please try again.");
-    });
-    return () => controller.abort();
-  }, []);
-  useEffect(() => {
     if (active) bottom.current?.scrollIntoView?.({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
   }, [view, loading, error, active]);
 
-  async function send(payload: SendInput) {
+  const send = useCallback(async (payload: SendInput) => {
     if (lock.current) return;
     lock.current = true;
     setLoading(true); setError(null); setPending(payload);
@@ -85,7 +77,25 @@ export function Chat({ active = true }: { active?: boolean }) {
         ? "Your chat changed or expired. Please refresh it to continue."
         : "Your reply wasn’t confirmed. Please retry.");
     } finally { lock.current = false; setLoading(false); }
-  }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchChat(controller.signal).then(async (next) => {
+      if (controller.signal.aborted) return;
+      setView(next);
+      // A suggestion can start only a new conversation. Never replace an
+      // existing issue or replay a procedure when returning from My stay.
+      const wifi = next.reply.quickReplies.find((reply) => reply.id === "wifi");
+      if (initialWifiRequest.current && next.revision === 0 && wifi) {
+        initialWifiRequest.current = false;
+        await send({ requestId: crypto.randomUUID(), revision: next.revision, message: wifi.label, quickReplyId: "wifi" });
+      }
+    }).catch(() => {
+      if (!controller.signal.aborted) setError("Chat couldn’t open. Please try again.");
+    });
+    return () => controller.abort();
+  }, [send]);
 
   function submit(message: string, quickReplyId?: SendInput["quickReplyId"]) {
     if (!view || !message.trim() || lock.current || pending || needsRefresh) return;

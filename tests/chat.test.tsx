@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Chat } from "../src/components/chat";
 import { initialReply, initialState, providerFallback, replyFor } from "../src/lib/support/procedure";
 import type { ChatView } from "../src/lib/support/types";
+import { StrictMode } from "react";
 
 const initial: ChatView = { revision: 0, reply: initialReply, messages: [{ id: "initial", role: "assistant", text: initialReply.message, reply: initialReply }] };
 const networkReply = replyFor(initialState(), "wifi");
@@ -18,6 +19,13 @@ function transport() {
 }
 
 describe("guest chat interactions", () => {
+  it("starts a suggested Wi-Fi issue only once under Strict Mode", async () => {
+    const fetcher = vi.fn<typeof fetch>(async (_url, options) => Response.json(options?.method === "POST" ? nextView : initial));
+    vi.stubGlobal("fetch", fetcher);
+    render(<StrictMode><Chat startWifi /></StrictMode>);
+    expect(await screen.findByText(networkReply.message)).toBeVisible();
+    expect(fetcher.mock.calls.filter(([, options]) => options?.method === "POST")).toHaveLength(1);
+  });
   it("sends a quick reply once and discloses instructions only on demand", async () => {
     const user = userEvent.setup();
     const fetcher = transport();

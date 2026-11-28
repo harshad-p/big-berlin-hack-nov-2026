@@ -13,6 +13,7 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Scaffold the app and unit-test runner.
 - Build the mobile-first chat screen, quick replies, loading/error states, and optional details.
 - User-approved M1 interface revision: wrap support in an Arbio-inspired guest portal with `My stay`, `Apartment guide`, and `Get help`. Preserve chat, draft and pending replies across navigation; use only fictional stay data and label integration limits.
+- User-approved My stay refinement: automatic welcome from fictional key-collection data and date-based suggestions. No arrival confirmation step, location tracking, push notifications or real key-event integration. Unsupported topics offer honest contact guidance.
 - Add one fictional apartment and an approved Wi-Fi troubleshooting procedure.
 - Integrate Gemini server-side with structured responses and validated grounding.
 - Track attempted steps; support guest confirmation, exhausted steps, and a human-help request. Until M3, clearly state that support requests are not sent.
@@ -20,6 +21,7 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Unit tests: procedure selection/state transitions; attempted-step tracking; grounding/action rejection; response contract and length handling; timeout/error fallback; quick replies and duplicate-send prevention.
 - Manual checks: successful resolution, unresolved issue, unknown question, urgent input, failed API call, narrow viewport.
 - Portal revision checks: default stay screen; password disclosure; shared guide instructions; navigation/draft/in-flight preservation; desktop and narrow layouts. No real booking integration is required or claimed.
+- Welcome/suggestion checks: apartment-timezone phase boundaries and daylight saving, no claim for missing/future collection events, damage guidance throughout the stay, one-click new Wi-Fi flow without duplicate sends, existing-session preservation, and no provider/host calls for unsupported topics.
 - A real Gemini smoke test is required to call the integration verified. Mocked tests alone are insufficient.
 
 ## M2 — Voice on the same session

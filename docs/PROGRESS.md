@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1: Arbio-inspired guest portal redesign ready for review. My stay, Apartment guide and Get help are implemented; 63 offline tests and desktop/mobile browser checks pass. Existing Gemini support remains within M1.
+- M1: automatic welcome and stay-based issue suggestions ready for review. My stay uses explicitly fictional key-collection data and Berlin stay dates; 81 offline tests and focused browser checks pass. Existing Gemini support remains within M1.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Portal redesign verified; awaiting user review | 63 offline tests; typecheck, lint, build; desktop/mobile portal and live browser support checks; earlier focused/full live evidence below |
+| M1 Text support | Welcome/suggestions verified; awaiting user review | 81 offline tests; typecheck, lint, build; focused welcome/issue browser checks; earlier portal and Gemini evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -28,6 +28,7 @@
 - Start with English text support for one fictional apartment’s Wi-Fi issue.
 - One question or action per reply; default 2 sentences / 35 words, with essential safety exceptions.
 - User-approved M1 refinement: switching device Wi-Fi off and back on is one familiar toggle step, followed by one `Done` and a separate resolution question.
+- User-approved My stay welcome: acknowledge a completed fictional key collection without asking for arrival confirmation. Select issue suggestions from stay dates; keep unsupported topics explicit and make no contact/delivery claims. No location tracking or phone notifications in M1.
 - Add features sequentially with unit tests and a user review at each milestone.
 - Local trained model and offline synchronization arrive after the online core.
 - Standalone offline text-to-speech is not prioritized. Revisit Phonon only with reliable offline speech recognition; M5 remains offline text support. Provider resources and eligibility provenance are recorded in REFERENCES.md.
@@ -207,3 +208,34 @@ Date: 2026-11-28, Europe/Berlin. User approved replacing the standalone chat sur
 - Existing development hot reload can retain an older in-memory support service: observed the pre-toggle split step on the user's running server, while a fresh production process served the correct current combined step. **Restart the development server before reviewing support behavior**, then open My stay → Get help. Restarting clears temporary chats. The portal on the existing server is left open for visual review.
 - Public Arbio styling is a reference, not an approved brand system or evidence of its authenticated app. No integration into Arbio's actual app, booking system or account backend exists.
 - Review pending. **M2 remains unstarted.** No commits, publication, deployment or submission performed. The user's existing development server was left running.
+
+## M1 — Automatic welcome and stay-based suggestions
+
+Date: 2026-11-28, Europe/Berlin. User requested automatic welcome, fictional key-collection data, changing issue suggestions, honest unsupported-topic behavior, tests/docs, and a stop before M2.
+
+### Delivered
+
+- My stay immediately displays the welcome and known collection acknowledgement: “You’ve collected your keys. We’re here if you need a hand.” The adjacent note explicitly says key collection is simulated. No arrival question, confirmation button, location permission, provider call or push notification is required to see the welcome.
+- Added fictional ISO stay dates, apartment timezone and a collection timestamp/source to the fixture. Missing, malformed or future collection events do not produce the collection claim; after checkout day the page switches to after-stay wording.
+- Added deterministic `getStayExperience` for before-arrival, arrival-day, during-stay, departure and after-stay suggestions. Dates use Europe/Berlin calendar days, including daylight-saving boundaries. Departure topics begin one day before checkout; arrival takes priority for short stays. Damage is offered throughout; Wi-Fi/internet is one issue.
+- Only Wi-Fi is marked “Step-by-step help.” Access, hot water, heating/cooling, appliance, damage, checkout, luggage and left-behind topics are marked “Contact guidance.” Selecting them shows the honest missing-guidance/contact message on My stay and explicitly says no request has been sent. It does not call Gemini or a host, replace a draft, or start an unapproved procedure.
+- A Wi-Fi suggestion can start the offered Wi-Fi quick reply automatically when first opening a new revision-zero chat. Existing conversations resume without restarting steps. The normal send lock, request ID and retry handling remain in use. Strict Mode regression verifies a single POST.
+- `/` is now rendered per request and supplies the clock to the portal, preventing static-build dates or hydration differences from fixing the wrong phase. A new page load refreshes the phase; no background location or clock service was added.
+
+### Verification
+
+- `npm test`: **81 passed**, 7 test files. New coverage includes all stay phases, Berlin midnight and DST, short stays, missing/invalid/future collection events, automatic no-click welcome, unsupported-topic honesty and no provider calls, one-click Wi-Fi, resumed server sessions, preserved drafts, and duplicate-start prevention under Strict Mode.
+- `npm run typecheck`: passed.
+- `npm run lint`: passed.
+- `npm run build`: passed; `/` is dynamic so its date context is not frozen at build time.
+- `git diff --check`: passed at final checkpoint.
+- Fresh production browser preview: opening My stay showed the welcome, explicit fictional collection note, and during-stay suggestions without an arrival prompt. Selecting No hot water displayed contact guidance and the no-request-sent statement. Selecting Wi-Fi opened Get help and reached the grounded network question with one click. Returning to My stay preserved the session.
+- Narrow browser check at 320 × 740: welcome/suggestion controls readable, buttons usable, document width equaled the 320px viewport. Other calendar phases were verified with deterministic unit tests, not by changing the machine clock.
+- No new live Gemini call was needed for these deterministic welcome/quick-reply changes; earlier real-provider evidence remains recorded above. No full live scenario suite rerun is claimed.
+
+### Files and review boundary
+
+- New helper/tests: `src/lib/stay-experience.ts`, `tests/stay-experience.test.ts`. Updated fixture, portal, chat startup, page rendering, styles, chat/portal tests, README and product/workflow/plan/architecture/progress docs.
+- This is an in-app demo, not real key-event ingestion, arrival detection, phone notification delivery, new repair knowledge, or host messaging. The supported troubleshooting scope is still Wi-Fi. Reload after a calendar day changes; restart the development server after fixture/server changes if it holds older in-memory state.
+- The separate production preview was stopped; the user's existing development server was not interrupted.
+- Ready for user review. **M2 has not started.** No commits, deployment, publication or submission performed.

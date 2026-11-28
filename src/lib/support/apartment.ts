@@ -4,7 +4,11 @@ export const apartment = {
   id: "demo-berlin-01",
   name: "Courtyard apartment",
   location: "Berlin · Apartment 4",
-  stay: { reference: "DEMO-004", arrival: "27 Nov 2026", departure: "30 Nov 2026", guests: 2 },
+  stay: {
+    reference: "DEMO-004", arrival: "27 Nov 2026", departure: "30 Nov 2026", guests: 2,
+    arrivalDate: "2026-11-27", departureDate: "2026-11-30", timeZone: "Europe/Berlin",
+    keyCollection: { collectedAt: "2026-11-27T14:00:00+01:00", source: "fictional-demo" },
+  },
   wifi,
   knowledgeVersion: "demo-wifi-2",
   maxSteps: 7,

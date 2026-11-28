@@ -6,7 +6,7 @@ This diagram shows the target flow. Offline handling, voice, persistence, and in
 
 ```mermaid
 flowchart TD
-    P[My stay or Apartment guide] --> A[Open Get help for this stay]
+    PORTAL[My stay welcome and suggestions or Apartment guide] --> A[Open Get help for this stay]
     A --> B[Type a problem or use voice]
     B --> C{Connection available?}
     C -->|Yes| D[Gemini uses apartment guidance]
@@ -35,6 +35,8 @@ flowchart TD
 Urgent offline cases also show available emergency/contact guidance immediately. A pending request is never presented as received support. “Resolved” is local until the server acknowledges it when disconnected.
 
 M1 portal navigation shares one support session. Opening `Get help` starts loading the chat; switching to `My stay` or `Apartment guide` keeps it mounted but hidden. Drafts and pending replies remain intact, and background replies do not move focus into the hidden chat. The guide and support details read the same fictional apartment fixture.
+
+My stay needs no arrival confirmation. The page uses a server-supplied clock and apartment-timezone stay dates to select suggestions; opening/reloading the page refreshes the phase. Only a completed, nonfuture fictional collection event enables the key-collection message. Selecting Wi-Fi on first opening starts the offered Wi-Fi quick reply only for a new session (revision zero); loaded conversations are resumed. Unsupported suggestions show contact guidance locally, without contacting Gemini or the host or replacing the current chat/draft.
 
 ## Online voice path
 

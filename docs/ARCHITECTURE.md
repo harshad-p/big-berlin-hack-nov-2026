@@ -27,6 +27,10 @@
 
 `GuestPortal` owns section navigation and Wi-Fi password disclosure. It lazily mounts `Chat` when Get help first opens and retains that instance while other sections are visible. `Chat` owns draft/pending/error state and skips scrolling or focusing hidden content. The backend session, Gemini adapter and approved transitions are shared and unchanged by portal navigation. The fixture supplies fictional stay metadata plus shared network/password fields; its versioned instruction sources feed both guide and support details.
 
+`getStayExperience` is a deterministic application helper, not a model prompt. It derives the welcome and suggested topics from ISO stay dates, the apartment timezone, and a nonfuture collection event. Arrival day takes precedence for short stays; departure suggestions start on the day before checkout. The server renders `/` dynamically and passes its clock to the client, so build-time caching and hydration clocks do not freeze or disagree on the phase. There is no background tracking or midnight timer; a new page load refreshes the date context.
+
+A first-open Wi-Fi suggestion uses the existing offered `wifi` quick reply after chat loading. It sends only for revision zero, uses the same locking/idempotency/retry path as manual quick replies, and does not restart an existing session. Unsupported topic selections remain in the portal as honest contact guidance and make no API calls. Fictional key collection is display context only, not a validated real-world event, arrival signal or authentication mechanism.
+
 Implemented in `src/lib/support/types.ts`; M1 adds `resolved` and `fallback` kinds:
 
 ```typescript

@@ -10,13 +10,15 @@ Help the guest resolve a stay problem with minimal reading, minimal repetition, 
 - Secondary: a support operator receiving an unresolved case.
 - M1 is an Arbio-inspired mobile-first guest portal with three sections: `My stay`, `Apartment guide`, and `Get help`. This user-approved revision supersedes the original standalone-chat surface.
 - `My stay` shows one fictional reservation and Wi-Fi details. `Apartment guide` discloses the same approved apartment instructions used by support. `Get help` contains the existing chat with apartment context.
+- My stay automatically welcomes the guest and acknowledges collected keys only when a completed collection event is available. The M1 event is explicitly fictional; it does not establish physical arrival. No arrival question, location permission or notification permission is required.
+- Suggested topics change with the apartment's local stay dates: arrival, during stay, departure and after stay. Damage guidance remains available at every phase. Wi-Fi/internet is one topic; only Wi-Fi has an approved procedure. Other suggestions explicitly offer contact guidance without invented instructions or a delivery claim.
 - Desktop support uses a context column and chat pane; mobile prioritizes the chat with portal navigation available. Moving between sections preserves the conversation, unsent draft and in-flight reply.
 - Use Arbio's observed public guest-app palette: white, light gray, near-black and dark navy controls, with a lime accent inspired by its artwork. See REFERENCES.md. Use system typography rather than importing its licensed font.
 - Clearly label the prototype as independent and fictional. No real Arbio booking, authentication, account or property-management integration exists. No booking/payment flows, native app or unrelated navigation.
 
 ## Core guest experience
 
-The guest opens `Get help` from their stay or apartment guide and types a problem. Gemini selects a relevant next step using fictional apartment instructions. The guest tries it, confirms the result, or asks for help. Voice is added to the same support session later.
+The guest sees the welcome and suggested help immediately on My stay. Selecting Wi-Fi can start a new approved conversation in one click; an existing chat is resumed without restarting steps or replacing a draft. Unsupported topics show honest contact guidance on My stay. Guests can also open `Get help` from their stay or guide and type a problem. Gemini selects a relevant next step using fictional apartment instructions. Voice is added to the same support session later.
 
 ## Non-negotiable communication rules
 

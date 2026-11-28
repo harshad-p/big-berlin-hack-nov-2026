@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apartment } from "../lib/support/apartment";
 import { Chat } from "./chat";
+import { getStayExperience, type Issue } from "../lib/stay-experience";
 
 type Page = "stay" | "guide" | "help";
 
@@ -24,10 +25,19 @@ function ApartmentIllustration() {
   </svg>;
 }
 
-export function GuestPortal() {
+export function GuestPortal({ now }: { now: string }) {
   const [page, setPage] = useState<Page>("stay");
   const [openedHelp, setOpenedHelp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [startWifi, setStartWifi] = useState(false);
+  const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
+  const experience = getStayExperience(apartment.stay, new Date(now));
+  function selectIssue(issue: Issue) {
+    if (issue.supported) {
+      if (!openedHelp) setStartWifi(true);
+      navigate("help");
+    } else setSelectedIssue(issue);
+  }
   function navigate(next: Page) {
     if (next === "help") setOpenedHelp(true);
     setPage(next);
@@ -45,7 +55,12 @@ export function GuestPortal() {
     </header>
     <main id="portal-content" className={`portal-content ${page === "help" ? "help-page" : ""}`}>
       {page === "stay" && <>
-        <div className="page-heading"><span className="eyebrow">YOUR HOME IN BERLIN</span><h1>Make yourself at home.</h1><p>Everything for your stay, in one place.</p></div>
+        <div className="page-heading"><span className="eyebrow">YOUR HOME IN BERLIN</span><h1>{experience.title}</h1><p>{experience.message}</p><span className="welcome-note">Fictional demo stay{experience.keysCollected ? " · Key collection is simulated" : ""}</span></div>
+        <section className="stay-suggestions" aria-label="Suggested help for your stay">
+          <h2>{experience.phase === "arrival" ? "Help as you settle in" : experience.phase === "departure" ? "Before you leave" : experience.phase === "after" ? "After your stay" : "Help for your stay"}</h2>
+          <div className="issue-options">{experience.suggestions.map((issue) => <button key={issue.id} onClick={() => selectIssue(issue)}><span>{issue.label}</span><small>{issue.supported ? "Step-by-step help" : "Contact guidance"}</small></button>)}</div>
+          {selectedIssue && <div className="issue-guidance" role="status"><h3>{selectedIssue.label}</h3><p>I don’t have approved guidance for this issue. Please use the host contact in your booking confirmation; no request has been sent.</p></div>}
+        </section>
         <section className="stay-card" aria-label="Your stay">
           <div className="stay-art"><ApartmentIllustration /><span className="art-caption">Fictional apartment illustration</span></div>
           <div className="stay-card-body"><span className="pill">Your demo reservation</span><h2>{apartment.name}</h2><p className="location">{apartment.location}</p>
@@ -68,7 +83,7 @@ export function GuestPortal() {
       <div hidden={page !== "help"}>
         <div className="page-heading"><span className="eyebrow">HERE TO HELP</span><h1>Let’s get it sorted.</h1><p>Support for your stay, one step at a time.</p></div>
         <div className="help-layout"><aside className="help-context"><span className="pill">Your apartment</span><h2>{apartment.name}</h2><p>{apartment.location}</p><div className="context-divider" /><h3>Wi-Fi help</h3><p>Your apartment guide is already available to this chat.</p><button className="text-button" onClick={() => navigate("guide")}>View apartment guide</button><p className="small-note">This demo cannot send requests to your host.</p></aside>
-          {openedHelp && <Chat active={page === "help"} />}
+          {openedHelp && <Chat active={page === "help"} startWifi={startWifi} />}
         </div>
       </div>
     </main>
