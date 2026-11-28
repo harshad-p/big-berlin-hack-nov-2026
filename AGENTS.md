@@ -8,6 +8,7 @@
 
 ## Development workflow
 - Read `docs/PRODUCT.md`, `docs/WORKFLOW.md`, `docs/PLAN.md`, and `docs/PROGRESS.md` before implementation.
+- Consult `docs/REFERENCES.md` before provider integration work; respect recorded scope decisions and distinguish verified documentation from user-reported event guidance.
 - Work on one milestone at a time. Finish its acceptance checks and tests, update progress, and present it for review before starting the next milestone.
 - Use `docs/PLAN.md` for scope and `docs/PROGRESS.md` for current state, evidence, decisions, and blockers.
 - Keep changes within this project. The current Git root is above this folder; never stage sibling projects or unrelated files.

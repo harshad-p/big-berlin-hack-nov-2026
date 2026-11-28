@@ -11,6 +11,7 @@ A mobile-first guest support app for the Arbio challenge: short, useful help by 
 - [Architecture](docs/ARCHITECTURE.md): modules, state, and provider boundaries.
 - [Milestones and tests](docs/PLAN.md): implementation order and acceptance criteria.
 - [Progress](docs/PROGRESS.md): current milestone, decisions, and verification evidence.
+- [Integration references](docs/REFERENCES.md): Gradium docs, examples, redemption link, and Phonon scope decision.
 - [Contributor instructions](AGENTS.md): rules for future coding work.
 
 The challenge briefs remain in `challenges/` and `side-challenges/`.

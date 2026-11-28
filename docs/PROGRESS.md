@@ -28,6 +28,7 @@
 - One question or action per reply; default 2 sentences / 35 words, with essential safety exceptions.
 - Add features sequentially with unit tests and a user review at each milestone.
 - Local trained model and offline synchronization arrive after the online core.
+- Standalone offline text-to-speech is not prioritized. Revisit Phonon only with reliable offline speech recognition; M5 remains offline text support. Provider resources and eligibility provenance are recorded in REFERENCES.md.
 - Guest confirmation can resolve their ticket; external outage attribution cannot.
 - Add SMS after offline support as M6, reusing Gemini and the ticket workflow. Requires SMS service, but not mobile data; keep replies short with numbered choices.
 
