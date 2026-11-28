@@ -4,14 +4,14 @@
 
 - Date: 2026-11-28, Europe/Berlin.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
-- M1: portal shortcuts and a complete issue picker inside the agent are ready for review. Stay-based suggestions remain on My stay; all issues are also available under Help topics in Get help. Existing Gemini support remains within M1.
+- M1: floating support window ready for review. Get help, the launcher and portal shortcuts open the same chat over My stay or Apartment guide. Closing preserves the current portal page, conversation, topics and draft.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
 - Stop here for user review. M2 has not started.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | M0 Definition | Baseline for M1 | PRODUCT.md, WORKFLOW.md, ARCHITECTURE.md, PLAN.md, AGENTS.md |
-| M1 Text support | Agent topic picker verified; awaiting user review | 83 offline tests; typecheck, lint, build; portal-to-agent and narrow topic-picker browser checks; earlier Gemini evidence below |
+| M1 Text support | Floating chat verified; awaiting user review | 84 offline tests; typecheck, lint, build; desktop/mobile floating-panel, close/reopen and draft browser checks; earlier Gemini evidence below |
 | M2 Voice | Not started | — |
 | M3 Tickets | Not started | — |
 | M4 Outages | Not started | — |
@@ -255,3 +255,17 @@ Date: 2026-11-28, Europe/Berlin. User clarified that issue shortcuts should stay
 - Browser: verified No hot water on My stay opened the agent with its contact guidance; expanded Help topics exposed the full list. At 320 × 740 selected Checkout instructions from the menu; guidance appeared inside the chat and the menu collapsed. Document width equaled viewport width. Subsequent removal of unrelated Wi-Fi reply buttons was verified by the updated interaction test.
 - Updated product/workflow/plan/architecture/README instructions. No provider logic, approved repair steps or M2 functionality changed; no new live Gemini calls or full scenario rerun were required for these local topic controls.
 - Separate local production preview stopped; existing user development server left untouched. Ready for review within M1. **M2 remains unstarted.** No commit, deployment, publication or submission performed.
+
+## M1 — Floating chat over the portal
+
+Date: 2026-11-28, Europe/Berlin. User requested opening the agent as a floating window instead of navigating to a separate Get help page.
+
+- My stay and Apartment guide remain the portal pages. Get help, a bottom-right launcher, and issue shortcuts open the same floating support window without changing the current portal page.
+- Desktop chat is anchored at bottom right. On mobile it nearly fills the viewport with safe-area spacing. The topic picker, unsupported guidance, approved Wi-Fi behavior and provider/service boundaries remain in place.
+- Added an accessible labelled non-modal dialog, 44px close control, Escape handling, opener focus restoration and launcher fallback when an opener is no longer present. The portal remains interactive behind the window.
+- Closing hides the existing mounted Chat rather than clearing it; drafts, selected topic, messages and in-flight replies survive. Reply completion does not steal focus from an unrelated portal control. Reopening does not refetch the session or repeat a request.
+- Updated portal interaction tests for simultaneous portal/chat visibility, popup opening/closing, Escape/focus restoration, launcher reopening, draft preservation across close/navigation and pending replies. Scoped topic queries distinguish portal shortcuts from the same labels in the open picker.
+- `npm test`: **84 passed**, 7 test files; all offline. `npm run typecheck`, `npm run lint`, `npm run build`: **passed**. `git diff --check`: passed at final checkpoint.
+- Browser: at 1280 × 900 verified a floating window over the unchanged My stay page. Typed a draft, closed with Escape, moved to Apartment guide, reopened through the launcher, and confirmed the draft remained. At 320 × 740 the panel bounds were left/top 8px, right 312px, bottom 732px, within the viewport with no horizontal page overflow. Close returned to the same guide page and restored launcher focus.
+- Updated product/workflow/plan/architecture/README docs. No new Gemini calls were necessary for this presentation change; prior provider checks remain historical evidence.
+- Separate preview stopped and existing user development server left untouched. Ready for review in M1. **M2 is unstarted.** No commit, deployment, publication or submission performed.

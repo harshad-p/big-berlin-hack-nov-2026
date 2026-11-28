@@ -15,6 +15,23 @@ function transport() {
 }
 
 describe("guest portal", () => {
+  it("opens over the current page and closes with Escape or the close button", async () => {
+    const user = userEvent.setup();
+    const fetcher = transport();
+    render(<GuestPortal now="2026-11-28T12:00:00Z" />);
+    const trigger = navigation().getByRole("button", { name: "Get help" });
+    await user.click(trigger);
+    expect(screen.getByRole("dialog", { name: "Stay support" })).toHaveFocus();
+    expect(screen.getByRole("region", { name: "Your stay" })).toBeVisible();
+    expect(navigation().getByRole("button", { name: "My stay" })).toHaveAttribute("aria-current", "page");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Open stay support" }));
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
   it("automatically welcomes the guest without arrival confirmation or a provider request", () => {
     const fetcher = transport();
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
@@ -28,12 +45,12 @@ describe("guest portal", () => {
     const reply = replyFor(initialState(), "wifi");
     const fetcher = transport().mockResolvedValueOnce(Response.json({ revision: 1, reply, messages: [...initial.messages, { id: "network", role: "assistant", text: reply.message, reply }] }));
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("main")).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(await screen.findByText(reply.message)).toBeVisible();
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(JSON.parse(fetcher.mock.calls[1][1]?.body as string)).toMatchObject({ revision: 0, quickReplyId: "wifi", message: "Wi-Fi isn’t working" });
     await user.click(navigation().getByRole("button", { name: "My stay" }));
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("main")).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it("keeps unsupported suggestions honest without contacting a provider or host", async () => {
@@ -45,7 +62,7 @@ describe("guest portal", () => {
     expect(screen.getByRole("status")).toHaveTextContent("no request has been sent");
     expect(fetcher).toHaveBeenCalledOnce(); // Loads the chat, sends no issue to a provider.
     expect(fetcher.mock.calls[0][1]?.method).not.toBe("POST");
-    expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-current", "page");
+    expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-expanded", "true");
   });
   it("shows all topics inside the agent, including topics outside the current stay phase", async () => {
     const user = userEvent.setup();
@@ -74,16 +91,16 @@ describe("guest portal", () => {
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "Keep this draft");
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(input).toHaveValue("Keep this draft");
     expect(fetcher).toHaveBeenCalledOnce();
     await user.clear(input);
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(await screen.findByText(reply.message)).toBeVisible();
     expect(fetcher).toHaveBeenCalledTimes(2);
     await user.click(screen.getByText("Help topics", { exact: true }));
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("dialog", { name: "Stay support" })).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it("resumes a previously saved chat instead of starting another Wi-Fi procedure", async () => {
@@ -92,7 +109,7 @@ describe("guest portal", () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ revision: 2, reply, messages: [{ id: "power", role: "assistant", text: reply.message, reply }] }));
     vi.stubGlobal("fetch", fetcher);
     render(<GuestPortal now="2026-11-28T12:00:00Z" />);
-    await user.click(screen.getByRole("button", { name: /Wi-Fi won’t connect/u }));
+    await user.click(within(screen.getByRole("main")).getByRole("button", { name: /Wi-Fi won’t connect/u }));
     expect(await screen.findByText(reply.message)).toBeVisible();
     expect(fetcher).toHaveBeenCalledOnce();
   });
@@ -106,7 +123,7 @@ describe("guest portal", () => {
     expect(fetcher).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Chat with stay support" }));
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Your message" })).toBeEnabled());
-    expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-current", "page");
+    expect(navigation().getByRole("button", { name: "Get help" })).toHaveAttribute("aria-expanded", "true");
     expect(fetcher).toHaveBeenCalledOnce();
   });
   it("discloses the fictional Wi-Fi password and uses the shared apartment guide", async () => {
@@ -133,7 +150,9 @@ describe("guest portal", () => {
     await waitFor(() => expect(input).toBeEnabled());
     await user.type(input, "The Wi-Fi is slow");
     await user.click(navigation().getByRole("button", { name: "Apartment guide" }));
-    expect(screen.queryByRole("textbox", { name: "Your message" })).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Your message" })).toHaveValue("The Wi-Fi is slow");
+    await user.click(screen.getByRole("button", { name: "Close chat" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await user.click(navigation().getByRole("button", { name: "My stay" }));
     await user.click(screen.getByRole("button", { name: /No hot water/u }));
     await user.click(navigation().getByRole("button", { name: "Get help" }));

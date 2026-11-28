@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apartment } from "../lib/support/apartment";
 import { Chat } from "./chat";
 import { allIssues, getStayExperience, type Issue } from "../lib/stay-experience";
 import { IssueChoices } from "./issue-choices";
 
-type Page = "stay" | "guide" | "help";
+type Page = "stay" | "guide";
 
 function ApartmentIllustration() {
   return <svg viewBox="0 0 540 390" role="img" aria-label="Illustration of the fictional courtyard apartment" className="apartment-illustration">
@@ -29,18 +29,43 @@ function ApartmentIllustration() {
 export function GuestPortal({ now }: { now: string }) {
   const [page, setPage] = useState<Page>("stay");
   const [openedHelp, setOpenedHelp] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [startWifi, setStartWifi] = useState(false);
   const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
   const experience = getStayExperience(apartment.stay, new Date(now));
+  const closeHelp = useCallback(() => {
+    setChatOpen(false);
+  }, []);
+  useEffect(() => {
+    if (!chatOpen) {
+      if (openedHelp) {
+        if (opener.current?.isConnected) opener.current.focus();
+        else launcher.current?.focus();
+      }
+      return;
+    }
+    panel.current?.focus();
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") { event.preventDefault(); closeHelp(); }
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [chatOpen, openedHelp, closeHelp]);
   function selectIssue(issue: Issue) {
     setSelectedIssue(issue);
     if (issue.supported && !openedHelp) setStartWifi(true);
     navigate("help");
   }
-  function navigate(next: Page) {
-    if (next === "help") setOpenedHelp(true);
-    setPage(next);
+  function navigate(next: Page | "help") {
+    if (next === "help") {
+      if (!chatOpen && document.activeElement instanceof HTMLElement) opener.current = document.activeElement;
+      setOpenedHelp(true);
+      setChatOpen(true);
+    } else setPage(next);
   }
   return <div className="portal">
     <a className="skip-link" href="#portal-content">Skip to content</a>
@@ -48,12 +73,13 @@ export function GuestPortal({ now }: { now: string }) {
       <div className="portal-header-inner">
         <button className="wordmark" onClick={() => navigate("stay")} aria-label="Arbio-inspired portal home">Arbio<span>guest portal</span></button>
         <nav aria-label="Guest portal">
-          {([ ["stay", "My stay"], ["guide", "Apartment guide"], ["help", "Get help"] ] as const).map(([id, label]) => <button key={id} aria-current={page === id ? "page" : undefined} onClick={() => navigate(id)}>{label}</button>)}
+          {([ ["stay", "My stay"], ["guide", "Apartment guide"] ] as const).map(([id, label]) => <button key={id} aria-current={page === id ? "page" : undefined} onClick={() => navigate(id)}>{label}</button>)}
+          <button aria-expanded={chatOpen} aria-controls="floating-support" onClick={() => navigate("help")}>Get help</button>
         </nav>
         <span className="demo-tag">Demo stay</span>
       </div>
     </header>
-    <main id="portal-content" className={`portal-content ${page === "help" ? "help-page" : ""}`}>
+    <main id="portal-content" className="portal-content">
       {page === "stay" && <>
         <div className="page-heading"><span className="eyebrow">YOUR HOME IN BERLIN</span><h1>{experience.title}</h1><p>{experience.message}</p><span className="welcome-note">Fictional demo stay{experience.keysCollected ? " · Key collection is simulated" : ""}</span></div>
         <section className="stay-suggestions" aria-label="Suggested help for your stay">
@@ -79,15 +105,13 @@ export function GuestPortal({ now }: { now: string }) {
           {Object.entries(apartment.sources).map(([id, source]) => <details key={id} className="guide-topic"><summary>{source.title}</summary><p>{source.text}</p></details>)}
         </section><aside className="guide-aside"><span className="card-symbol" aria-hidden="true">✳</span><h2>Need a hand?</h2><p>Get one clear step at a time, with your apartment details already in the chat.</p><button className="button-dark" onClick={() => navigate("help")}>Chat with stay support</button><p className="small-note">For details not listed here, check your booking confirmation.</p></aside></div>
       </>}
-      <div hidden={page !== "help"}>
-        <div className="page-heading"><span className="eyebrow">HERE TO HELP</span><h1>Let’s get it sorted.</h1><p>Support for your stay, one step at a time.</p></div>
-        <div className="help-layout"><aside className="help-context"><span className="pill">Your apartment</span><h2>{apartment.name}</h2><p>{apartment.location}</p><div className="context-divider" /><h3>Wi-Fi help</h3><p>Your apartment guide is already available to this chat.</p><button className="text-button" onClick={() => navigate("guide")}>View apartment guide</button><p className="small-note">This demo cannot send requests to your host.</p></aside>
-          {openedHelp && <Chat active={page === "help"} startWifi={startWifi}
+    </main>
+    <section id="floating-support" className="floating-support" role="dialog" aria-label="Stay support" aria-modal="false" tabIndex={-1} ref={panel} hidden={!chatOpen}>
+          {openedHelp && <Chat active={chatOpen} startWifi={startWifi} onClose={closeHelp}
             issues={[...experience.suggestions, ...allIssues.filter((issue) => !experience.suggestions.some((suggestion) => suggestion.id === issue.id))]}
             selectedIssue={selectedIssue} onSelectIssue={selectIssue} />}
-        </div>
-      </div>
-    </main>
+    </section>
+    <button ref={launcher} className="chat-launcher" hidden={chatOpen} aria-label="Open stay support" aria-controls="floating-support" aria-expanded={chatOpen} onClick={() => navigate("help")}><span aria-hidden="true">✳</span> Get help</button>
     <footer className="portal-footer"><span>Arbio-inspired independent prototype</span><span>Fictional stay · No connection to Arbio’s booking system</span></footer>
   </div>;
 }

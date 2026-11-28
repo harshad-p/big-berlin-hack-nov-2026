@@ -30,9 +30,9 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue }: {
+export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue, onClose }: {
   active?: boolean; startWifi?: boolean; issues?: Issue[];
-  selectedIssue?: Issue | null; onSelectIssue?: (issue: Issue) => void;
+  selectedIssue?: Issue | null; onSelectIssue?: (issue: Issue) => void; onClose?: () => void;
 }) {
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
@@ -77,7 +77,8 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
         throw new Error("unavailable");
       }
       setView(await response.json()); setDraft(""); setPending(null);
-      if (!input.current?.closest("[hidden]")) input.current?.focus();
+      const shell = input.current?.closest(".chat-shell");
+      if (!input.current?.closest("[hidden]") && (shell?.contains(document.activeElement) || document.activeElement === document.body)) input.current?.focus();
     } catch (failure) {
       setError(failure instanceof Error && failure.message === "refresh"
         ? "Your chat changed or expired. Please refresh it to continue."
@@ -117,7 +118,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
   }
 
   return <section className="chat-shell" aria-label="Stay support chat">
-      <header className="chat-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>Stay support</h2><p>{apartment.name} · English</p></div></header>
+      <header className="chat-heading"><span className="support-icon" aria-hidden="true">✳</span><div><h2>Stay support</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
       {issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh} /></details>}
       <section className="conversation" aria-label="Support conversation">
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">

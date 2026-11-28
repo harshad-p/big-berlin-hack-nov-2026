@@ -6,7 +6,7 @@ This diagram shows the target flow. Offline handling, voice, persistence, and in
 
 ```mermaid
 flowchart TD
-    PORTAL[My stay welcome and suggestions or Apartment guide] --> A[Open Get help for this stay]
+    PORTAL[My stay welcome and suggestions or Apartment guide] --> A[Open floating Get help over the portal]
     A --> B[Type a problem or use voice]
     B --> C{Connection available?}
     C -->|Yes| D[Gemini uses apartment guidance]
@@ -34,7 +34,7 @@ flowchart TD
 
 Urgent offline cases also show available emergency/contact guidance immediately. A pending request is never presented as received support. “Resolved” is local until the server acknowledges it when disconnected.
 
-M1 portal navigation shares one support session. Opening `Get help` starts loading the chat; switching to `My stay` or `Apartment guide` keeps it mounted but hidden. Drafts and pending replies remain intact, and background replies do not move focus into the hidden chat. The guide and support details read the same fictional apartment fixture.
+M1 portal navigation shares one support session. Opening `Get help` starts loading a floating chat over the current page. Switching between My stay and Apartment guide does not close or reset it. Close or Escape hides the mounted chat and returns focus to its opener; reopening through the launcher restores it. Drafts and pending replies remain intact, and replies do not move focus from the portal into a hidden window. The guide and support details read the same fictional apartment fixture.
 
 My stay needs no arrival confirmation. The page uses a server-supplied clock and apartment-timezone stay dates to select suggestions; opening/reloading the page refreshes the phase. Only a completed, nonfuture fictional collection event enables the key-collection message. Every portal issue opens Get help. The agent's `Help topics` picker also offers the complete topic list with stay-relevant issues first. Selecting Wi-Fi can start the offered Wi-Fi quick reply only for a new session (revision zero); loaded conversations and drafts are preserved. Unsupported topics show contact guidance inside the agent, without sending to Gemini or the host. Opening the agent still loads its session through the normal GET endpoint.
 
