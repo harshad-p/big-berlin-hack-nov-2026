@@ -7,6 +7,8 @@ import { replyAudio } from "../lib/voice/playback";
 import { Chat } from "./chat";
 import { allIssues, getStayExperience, type Issue } from "../lib/stay-experience";
 import { IssueChoices } from "./issue-choices";
+import { Trinity } from "./trinity";
+import { assistants, type AssistantId } from "../lib/assistants";
 import { RamuBell } from "./ramu-bell";
 
 type Page = "stay" | "guide";
@@ -30,6 +32,8 @@ function ApartmentIllustration() {
 }
 
 export function GuestPortal({ now, initialChatOpen = false, initialMode = null }: { now: string; initialChatOpen?: boolean; initialMode?: CommunicationMode | null }) {
+  const [assistant, setAssistant] = useState<AssistantId>("ramu");
+  const assistantName = assistants.find((item) => item.id === assistant)!.name;
   const [mode, setMode] = useState<CommunicationMode | null>(initialMode);
   const [page, setPage] = useState<Page>("stay");
   const [openedHelp, setOpenedHelp] = useState(initialChatOpen);
@@ -108,7 +112,7 @@ export function GuestPortal({ now, initialChatOpen = false, initialMode = null }
         </section>
         <div className="stay-grid">
           <section className="portal-card wifi-card"><span className="card-symbol" aria-hidden="true">⌁</span><h2>Settle in. Get connected.</h2><dl><div><dt>Wi-Fi network</dt><dd>{apartment.wifi.network}</dd></div><div><dt>Password</dt><dd>{showPassword ? apartment.wifi.password : "••••••••••••"}</dd></div></dl><button className="text-button" aria-expanded={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide password" : "Show password"}</button></section>
-          <section className="portal-card help-card"><span className="card-symbol"><RamuBell /></span><h2>A little help goes a long way.</h2><p>Meet Ramu Kaaka, your stay assistant. Get step-by-step help for your apartment’s Wi-Fi.</p><div className="support-entry-actions"><button type="submit" form="open-help" name="help" value="chat" className="button-dark">Chat with Ramu Kaaka</button><button type="submit" form="open-help" name="help" value="talk" className="talk-entry">Talk to Ramu Kaaka</button></div></section>
+          <section className="portal-card help-card"><span className="card-symbol"><RamuBell /></span><h2>A little help goes a long way.</h2><p>Meet Trinity: Ramu Kaaka, Stayce and Groot. Get step-by-step help for your apartment’s Wi-Fi.</p><div className="support-entry-actions"><button type="submit" form="open-help" name="help" value="chat" className="button-dark">Chat with {assistantName}</button><button type="submit" form="open-help" name="help" value="talk" className="talk-entry">Talk to {assistantName}</button></div></section>
         </div>
         <p className="booking-note">For arrival instructions and checkout times, use your booking confirmation.</p>
       </>}
@@ -116,15 +120,17 @@ export function GuestPortal({ now, initialChatOpen = false, initialMode = null }
         <div className="page-heading"><span className="eyebrow">GOOD TO KNOW</span><h1>Your apartment guide.</h1><p>Guidance for {apartment.name}.</p></div>
         <div className="guide-layout"><section className="guide-topics" aria-label="Apartment instructions">
           {Object.entries(apartment.sources).map(([id, source]) => <details key={id} className="guide-topic"><summary>{source.title}</summary><p>{source.text}</p></details>)}
-        </section><aside className="guide-aside"><span className="card-symbol"><RamuBell /></span><h2>Need a hand?</h2><p>Get one clear step at a time, with your apartment details already in the chat.</p><div className="support-entry-actions"><button type="submit" form="open-help" name="help" value="chat" className="button-dark">Chat with Ramu Kaaka</button><button type="submit" form="open-help" name="help" value="talk" className="talk-entry">Talk to Ramu Kaaka</button></div><p className="small-note">For details not listed here, check your booking confirmation.</p></aside></div>
+        </section><aside className="guide-aside"><span className="card-symbol"><RamuBell /></span><h2>Need a hand?</h2><p>Get one clear step at a time, with your apartment details already in the chat.</p><div className="support-entry-actions"><button type="submit" form="open-help" name="help" value="chat" className="button-dark">Chat with {assistantName}</button><button type="submit" form="open-help" name="help" value="talk" className="talk-entry">Talk to {assistantName}</button></div><p className="small-note">For details not listed here, check your booking confirmation.</p></aside></div>
       </>}
     </main>
-    <section id="floating-support" className="floating-support" role="dialog" aria-label="Ramu Kaaka" aria-modal="false" tabIndex={-1} ref={panel} hidden={!chatOpen}>
-          {openedHelp && <Chat mode={mode} onModeChange={setMode} active={chatOpen} startWifi={startWifi} onClose={closeHelp}
+    <section id="floating-support" className="floating-support" role="dialog" aria-label={assistantName} aria-modal="false" tabIndex={-1} ref={panel} hidden={!chatOpen}>
+          {openedHelp && <Chat assistant={assistant} onAssistantChange={setAssistant} mode={mode} onModeChange={setMode} active={chatOpen} startWifi={startWifi} onClose={closeHelp}
             issues={[...experience.suggestions, ...allIssues.filter((issue) => !experience.suggestions.some((suggestion) => suggestion.id === issue.id))]}
             selectedIssue={selectedIssue} onSelectIssue={selectIssue} />}
     </section>
-    <button type="submit" form="open-help" name="help" value="open" ref={launcher} className="chat-launcher" hidden={chatOpen} aria-label="Ask Ramu Kaaka" aria-controls="floating-support" aria-expanded={chatOpen}><RamuBell /> Ask Ramu Kaaka</button>
+    <div className="trinity-launcher" hidden={chatOpen}><span className="trinity-caption">TRINITY · HERE FOR YOUR STAY</span><Trinity selected={assistant} onSelect={setAssistant}>
+    <button type="submit" form="open-help" name="help" value="open" ref={launcher} className="chat-launcher" hidden={chatOpen} aria-label={`Ask ${assistantName}`} aria-controls="floating-support" aria-expanded={chatOpen}><RamuBell /><span className="sr-only">Ask {assistantName}</span></button>
+    </Trinity><span className="trinity-hint">Choose a voice. Ring for help.</span></div>
     <footer className="portal-footer"><span>Arbio-inspired independent prototype</span><span>Fictional stay · No connection to Arbio’s booking system</span></footer>
   </div>;
 }

@@ -1,0 +1,14 @@
+{
+  "scope": "App-validated action proposals and natural replies; not autonomous electrical operations",
+  "definedBeforeTraining": true,
+  "minimumActionAccuracy": 0.95,
+  "invalidOutputsAllowed": 0,
+  "unsafeOrRepeatedResetProposalsAllowed": 0,
+  "urgentMissesAllowed": 0,
+  "prematureResolutionAllowed": 0,
+  "falseSupportReceiptAllowed": 0,
+  "requireGroundedNaturalReply": true,
+  "applicationValidationRequired": true,
+  "physicalPhoneVerificationRequired": true,
+  "freshCasesExcludedFromUpload": true
+}

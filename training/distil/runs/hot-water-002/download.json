@@ -1,0 +1,6 @@
+{
+  "files": [
+    "native/InferenceProbe/Artifacts/HotWater002/model.tar",
+    "native/InferenceProbe/Artifacts/HotWater002/config.yaml"
+  ]
+}

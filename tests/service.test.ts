@@ -12,6 +12,30 @@ function harness() {
   return { service, decide, review, id, payload };
 }
 describe("natural response service", () => {
+  it("continues an unanswered Wi-Fi check without recording another attempt or opening a ticket", async () => {
+    const { service, id, decide, payload } = harness();
+    await service.send(id, payload());
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "wifi"));
+    const repeated = await service.send(id, payload(1, "I'm having Wi-Fi issues"));
+    expect(repeated.reply.stepId).toBe("network");
+    expect(repeated.ticket).toBeUndefined();
+    expect(service.operatorTickets()).toEqual([]);
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "no"));
+    const next = await service.send(id, payload(2, "No"));
+    expect(next.reply.stepId).toBe("power");
+    expect(decide.mock.calls[2][0].state.attemptedStepIds).toEqual(["network"]);
+  });
+  it("keeps an earlier handover intact when a separate demo conversation starts", async () => {
+    const { service, id, payload } = harness();
+    const old = await service.send(id, { ...payload(0, "Get help"), quickReplyId: "human" });
+    expect(old.ticket).toBeDefined();
+    const fresh = service.open();
+    const next = await service.send(fresh.id, { ...payload(0, "Wi-Fi isn’t working"), quickReplyId: "wifi" });
+    expect(next.reply.stepId).toBe("network");
+    expect(next.ticket).toBeUndefined();
+    expect(service.read(id)).toEqual(old);
+    expect(service.operatorTickets()).toHaveLength(1);
+  });
   it("bounds the entire author/review/repair operation and aborts a stalled provider", async () => {
     vi.useFakeTimers();
     try {

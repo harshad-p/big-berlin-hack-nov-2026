@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatError } from "../src/lib/support/service";
 
 const { service, cookieStore } = vi.hoisted(() => ({
-  service: { open: vi.fn(), send: vi.fn() },
+  service: { open: vi.fn(), send: vi.fn(), read: vi.fn() },
   cookieStore: { get: vi.fn() },
 }));
 vi.mock("../src/lib/server", () => ({ support: service }));
@@ -17,9 +17,27 @@ beforeEach(() => {
   cookieStore.get.mockReturnValue({ value: "demo-session" });
   service.open.mockReturnValue({ id: "demo-session", view: { revision: 0 } });
   service.send.mockResolvedValue({ revision: 1 });
+  service.read.mockReturnValue({ reply: { kind: "handover" } });
 });
 
 describe("chat HTTP boundary", () => {
+  it("starts a separate demo session instead of resuming the existing ticket", async () => {
+    service.open.mockReturnValueOnce({ id: "fresh-session", view: { revision: 0 } });
+    const response = await POST(request(JSON.stringify({ action: "new_demo_conversation" })));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ revision: 0 });
+    expect(service.open).toHaveBeenCalledWith();
+    expect(service.send).not.toHaveBeenCalled();
+    expect(response.headers.get("set-cookie")).toContain("fresh-session");
+  });
+  it("rejects cross-origin, malformed and urgent-session demo restarts", async () => {
+    const body = JSON.stringify({ action: "new_demo_conversation" });
+    expect((await POST(request(body, "https://unrelated.example"))).status).toBe(403);
+    expect((await POST(request(JSON.stringify({ action: "new_demo_conversation", sessionId: "other" })))).status).toBe(400);
+    service.read.mockReturnValueOnce({ reply: { kind: "urgent" } });
+    expect((await POST(request(body))).status).toBe(400);
+    expect(service.open).not.toHaveBeenCalled();
+  });
   it("creates an HttpOnly SameSite cookie and prohibits caching", async () => {
     const response = await GET(new Request("http://localhost:3000/api/chat"));
     expect(response.status).toBe(200);

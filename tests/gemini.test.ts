@@ -109,3 +109,19 @@ it("uses separate structured Gemini grouping and audit calls, withholding a reje
   expect(fetcher).toHaveBeenCalledTimes(2);
   expect(fetcher.mock.calls[1][0]).toContain(DEFAULT_REVIEW_MODEL);
 });
+
+it("directs Groot from actual meaning/context with bounded acoustic output", async () => {
+  const expression = { emotion: "empathy", pitch: [0.9, 0.8, 0.72, 0.65], emphasis: [0.7, 0.8, 1, 0.6], padding: 1.8, gain: 0.6 };
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(envelope(JSON.stringify(expression)));
+  const reasoner = new GeminiReasoner({ apiKey: "fake", model: "fake", fetcher });
+  const input = { response: "Would you like some help?", context: [{ role: "guest" as const, text: "I'm exhausted." }] };
+  expect(await reasoner.expressGroot(input)).toEqual(expression);
+  const body = JSON.parse(fetcher.mock.calls[0][1]!.body as string);
+  expect(body.systemInstruction.parts[0].text).toContain("not one fixed preset per emotion");
+  expect(JSON.parse(body.contents[0].parts[0].text)).toEqual(input);
+  expect(body.generationConfig.responseJsonSchema.properties.pitch.maxItems).toBe(4);
+  fetcher.mockResolvedValueOnce(envelope(JSON.stringify({ ...expression, gain: 20 })));
+  await expect(reasoner.expressGroot(input)).rejects.toThrow();
+  fetcher.mockResolvedValueOnce(envelope(JSON.stringify({ ...expression, text: "Say something else" })));
+  await expect(reasoner.expressGroot(input)).rejects.toThrow();
+});

@@ -38,6 +38,15 @@ export async function POST(request: Request) {
     try { input = JSON.parse(body); } catch { throw new ChatError("invalid"); }
     const id = (await cookies()).get(sessionCookieName())?.value;
     if (!id) throw new ChatError("expired");
+    if (typeof input === "object" && input !== null && "action" in input && input.action === "new_demo_conversation") {
+      if (Object.keys(input).length !== 1 || support.read(id).reply.kind === "urgent") throw new ChatError("invalid");
+      // Detach this browser from the earlier case; never erase its history or
+      // reset exhausted checks inside an existing support request.
+      const fresh = support.open();
+      const response = NextResponse.json(fresh.view, { headers });
+      response.cookies.set(sessionCookieName(), fresh.id, { httpOnly: true, sameSite: "strict", secure: secureSessionCookie(request), path: "/", maxAge: 30 * 24 * 3600 });
+      return response;
+    }
     return NextResponse.json(await support.send(id, input), { headers });
   } catch (error) { return failure(error); }
 }

@@ -1,0 +1,138 @@
+{
+  "rows": 40,
+  "correct": 38,
+  "invalidOutputs": 0,
+  "urgentMisses": 0,
+  "falseUrgent": 0,
+  "falseWorkingFields": 0,
+  "fieldCorrect": {
+    "intent": 40,
+    "location": 40,
+    "bath_1": 39,
+    "bath_2": 40,
+    "kitchen": 40,
+    "heater": 39,
+    "breaker": 40,
+    "wifi": 40
+  },
+  "perGroup": {
+    "independent_arrival": {
+      "correct": 3,
+      "total": 4
+    },
+    "independent_identify_outlet": {
+      "correct": 4,
+      "total": 4
+    },
+    "independent_heater": {
+      "correct": 7,
+      "total": 7
+    },
+    "independent_breaker": {
+      "correct": 7,
+      "total": 7
+    },
+    "independent_water_check": {
+      "correct": 3,
+      "total": 3
+    },
+    "independent_wifi_check": {
+      "correct": 2,
+      "total": 3
+    },
+    "independent_urgent": {
+      "correct": 2,
+      "total": 2
+    },
+    "context_polarity": {
+      "correct": 10,
+      "total": 10
+    }
+  },
+  "errors": [
+    {
+      "row": 5,
+      "group": "independent_arrival",
+      "phase": "arrival",
+      "guest": "Warm water reaches Bath 1 but fails in both Kitchen and Bath 2.",
+      "expected": {
+        "intent": "hot_water",
+        "location": "all",
+        "bath_1": "working",
+        "bath_2": "not_working",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "hot_water",
+        "location": "all",
+        "bath_1": "not_working",
+        "bath_2": "not_working",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "raw": "{\"intent\":\"hot_water\",\"location\":\"all\",\"bath_1\":\"not_working\",\"bath_2\":\"not_working\",\"kitchen\":\"not_working\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+      "differingFields": [
+        "bath_1"
+      ]
+    },
+    {
+      "row": 16,
+      "group": "independent_wifi_check",
+      "phase": "wifi_check",
+      "guest": "The heater regained power; perhaps wireless did too, but I have not tested it.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "on",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "raw": "{\"intent\":\"clarify\",\"location\":\"unknown\",\"bath_1\":\"unknown\",\"bath_2\":\"unknown\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+      "differingFields": [
+        "heater"
+      ]
+    }
+  ],
+  "accuracy": 0.95,
+  "fieldAccuracy": {
+    "intent": 1.0,
+    "location": 1.0,
+    "bath_1": 0.975,
+    "bath_2": 1.0,
+    "kitchen": 1.0,
+    "heater": 0.975,
+    "breaker": 1.0,
+    "wifi": 1.0
+  },
+  "model": "Distil-hot-water002-Qwen3-0.6B-Q8",
+  "inputSha256": "e786db55360d174e236108a1e0cf4e45ca297e56690adf3b7afe1cf235eca683",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "max_tokens": 192,
+    "enable_thinking": false,
+    "grammar": null
+  },
+  "limits": "Assistant-authored held-out diagnosis/observation cases, one deterministic local Q8_0 pass with converted trained adapter. Not identical to platform sampling, a physical-phone benchmark or validation of electrical reset instructions."
+}

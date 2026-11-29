@@ -1,0 +1,29 @@
+{
+  "revision": "hot-water-policy-1",
+  "model": "Qwen3-0.6B",
+  "task": "select grounded nextAction AND natural reply; no preselected action input",
+  "rows": {
+    "train": 408,
+    "test": 40,
+    "fresh": 40
+  },
+  "authorship": "Assistant-authored scenario snapshots and bounded natural replies, not independently human-validated. Related template-based fresh cases, not independent external ground truth.",
+  "fixture": "Explicit fictional saved guide; not verified equipment instructions for an actual apartment.",
+  "oldHeldOutSetsChanged": false,
+  "freshExcludedFromUpload": true,
+  "sha256": {
+    "input/train.jsonl": "e18cc14e1b0fa4d5ef03328006bb694bd4f31f584ad08e20e1f6eaea73175986",
+    "input/test.jsonl": "a1f27a5da324a92489625326eab08d2f460b95f9214266de8a09c393096a3dd9",
+    "evaluation/fresh.jsonl": "8ef868f973befc967bf2ea5075230c689a319375aed667d0c17c3f755f913b5e",
+    "evaluation/test-cases.json": "bdc5ecd70bf5adcb439990023e431e707d8580a1298a4c5c9bf7e20aa4c0132b",
+    "evaluation/fresh-cases.json": "0bde4d1759095102692364f57dcb6d6ac18f334941058b03d39ee8785782daa9",
+    "guide.json": "313f616d400fee18bcfded28c17a24bbae13734f9ac312c9f8dadcec436bee3c",
+    "input/job_description.json": "7a470ee499b0feb49bc169d6dd8a707d1d421d9785f7cd606b10a4af8b1247ac",
+    "input/config.yaml": "962b912fd594ef95f2590c7f33f895fc02ebd2b13fcf0f27ee8df582fbdcd1bc"
+  },
+  "datasetId": "99fdf503-2c2e-4b53-9e8c-64f1f5f191f2",
+  "slmId": "7c6faf3b-4fc0-4c9f-9e1a-0863ba3ede0e",
+  "status": "JOB_RUNNING",
+  "quoteUsd": 0.1048812,
+  "applicationRuntimeChanged": false
+}

@@ -8,6 +8,8 @@ import type { Issue } from "../lib/stay-experience";
 import { replyAudio } from "../lib/voice/playback";
 import { IssueChoices } from "./issue-choices";
 import { useVoice, type CommunicationMode } from "./use-voice";
+import { assistants, type AssistantId } from "../lib/assistants";
+import { Trinity } from "./trinity";
 import { RamuBell } from "./ramu-bell";
 
 async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
@@ -36,8 +38,8 @@ function supportStatus(view: ChatView) {
 
 function ChatMessage({ message }: { message: Message }) {
   const sources = message.reply?.sourceIds ?? [];
-  return <article className={`message ${message.role}`} aria-label={message.role === "guest" ? "You" : "Ramu Kaaka"}>
-    <span className="speaker">{message.role === "guest" ? "You" : "Ramu Kaaka"}</span>
+  return <article className={`message ${message.role}`} aria-label={message.role === "guest" ? "You" : "Trinity"}>
+    <span className="speaker">{message.role === "guest" ? "You" : "Trinity"}</span>
     <div className="bubble">
       <p>{message.text}</p>
       {sources.length > 0 && <details>
@@ -51,11 +53,15 @@ function ChatMessage({ message }: { message: Message }) {
   </article>;
 }
 
-export function Chat({ active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue, onClose, mode: selectedMode, onModeChange }: {
+export function Chat({ assistant: selectedAssistant, onAssistantChange, active = true, startWifi = false, issues = [], selectedIssue, onSelectIssue, onClose, mode: selectedMode, onModeChange }: {
+  assistant?: AssistantId; onAssistantChange?: (id: AssistantId) => void;
   mode?: CommunicationMode | null; onModeChange?: (mode: CommunicationMode) => void;
   active?: boolean; startWifi?: boolean; issues?: Issue[];
   selectedIssue?: Issue | null; onSelectIssue?: (issue: Issue) => void; onClose?: () => void;
 }) {
+  const [localAssistant, setLocalAssistant] = useState<AssistantId>("ramu");
+  const assistant = selectedAssistant ?? localAssistant;
+  const assistantName = assistants.find((item) => item.id === assistant)!.name;
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
@@ -72,7 +78,11 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
   const mode = selectedMode === undefined ? localMode : selectedMode;
   const finalHandler = useRef<(text: string) => void>(() => {});
   const voice = useVoice({ active, ready: !!view, busy: loading || !!pending || needsRefresh,
-    mode, farewellId: view?.reply.kind === "farewell" ? view.messages.at(-1)?.id : undefined, draft, setDraft, onFinal: (text) => finalHandler.current(text) });
+    mode, assistant, farewellId: view?.reply.kind === "farewell" ? view.messages.at(-1)?.id : undefined, draft, setDraft, onFinal: (text) => finalHandler.current(text) });
+  function chooseAssistant(id: AssistantId) {
+    voice.pause();
+    if (onAssistantChange) onAssistantChange(id); else setLocalAssistant(id);
+  }
   const recording = ["connecting", "listening", "finishing"].includes(voice.state);
   const speak = voice.speak;
   function chooseMode(next: CommunicationMode) {
@@ -166,12 +176,40 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
     if (issue.supported && view?.revision === 0 && !draft.trim() && wifi) submit(wifi.label, "wifi");
   }
 
-  return <section className="chat-shell" aria-label="Ramu Kaaka chat">
-      <header className="chat-heading"><span className="support-icon"><RamuBell animate={active && !!view && view.reply.kind !== "urgent"} /></span><div><h2>Ramu Kaaka</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
+  async function newDemoConversation() {
+    if (lock.current || pending || recording) return;
+    lock.current = true;
+    voice.pause();
+    setLoading(true); setError(null);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "new_demo_conversation" }), signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) throw new Error("unavailable");
+      const fresh: ChatView = await response.json();
+      initialWifiRequest.current = false;
+      setView(fresh); setDraft(""); setPending(null); setNeedsRefresh(false); setSafetyReply(null);
+      // Leave unsupported-topic guidance before showing the new Wi-Fi entry.
+      const wifiIssue = issues.find((issue) => issue.supported);
+      if (wifiIssue) onSelectIssue?.(wifiIssue);
+    } catch { setError("A new conversation couldn’t open. Please retry."); }
+    finally { lock.current = false; setLoading(false); }
+  }
+
+  return <section className="chat-shell" aria-label={`${assistantName} chat`}>
+      <header className="chat-heading"><span className="support-icon"><RamuBell animate={active && !!view && view.reply.kind !== "urgent"} /></span><div><h2>{assistantName}</h2><p>{apartment.name} · English</p></div>{onClose && <button className="chat-close" onClick={onClose} aria-label="Close chat">×</button>}</header>
+      <Trinity compact selected={assistant} onSelect={chooseAssistant} still={view?.reply.kind === "urgent"} disabled={loading || recording} />
+      {assistant === "groot" && <p className="voice-hint">Groot speaks in tones. Read the answer below. Safety replies use normal words.</p>}
       {mode && issues.length > 0 && <details className="chat-topics" ref={topicPicker}><summary>Help topics</summary><IssueChoices issues={issues} onSelect={chooseIssue} disabled={!view || loading || !!pending || needsRefresh || recording} /></details>}
+      {!!view?.revision && view.reply.kind !== "urgent" && <details className="chat-topics"><summary>Demo controls</summary><p>Earlier cases stay in the support inbox.</p><button type="button" disabled={loading || !!pending || recording} onClick={() => void newDemoConversation()}>New demo conversation</button></details>}
       <section className="conversation" aria-label="Support conversation">
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
+          {mode === "voice" && draft && !pending && <article className="message guest live-transcript" aria-label="Your transcript">
+            <span className="speaker">You · {recording ? "speaking" : "draft"}</span>
+            <div className="bubble"><p>{draft}</p></div>
+          </article>}
         </div>
         {view?.ticket && <aside className="handover-status" aria-label="Support request">
           <p role="status">{supportStatus(view)}</p>
@@ -192,8 +230,8 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
       </section>
       <footer className="composer-area">
         {!mode ? <div className="mode-choice" role="group" aria-label="Choose how to communicate">
-          <button type="button" aria-label="Chat with Ramu Kaaka" onClick={() => chooseMode("text")}><strong>Chat with Ramu Kaaka</strong>{" "}<span>Type your messages</span></button>
-          <button type="button" aria-label="Talk to Ramu Kaaka" onClick={() => chooseMode("voice")}><strong>Talk to Ramu Kaaka</strong>{" "}<span>Speak and hear replies</span></button>
+          <button type="button" aria-label={`Chat with ${assistantName}`} onClick={() => chooseMode("text")}><strong>Chat with {assistantName}</strong>{" "}<span>Type your messages</span></button>
+          <button type="button" aria-label={`Talk to ${assistantName}`} onClick={() => chooseMode("voice")}><strong>Talk to {assistantName}</strong>{" "}<span>Speak and hear replies</span></button>
         </div> : <>
           <div className="communication-bar">
             <span className="mode-label">{mode === "voice" ? "Voice conversation" : "Chat conversation"}</span>
@@ -205,14 +243,19 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
           {mode === "voice" && <div className="voice-session">
             <div className="voice-indicator" data-state={voice.paused ? "paused" : voice.state}>
               <span className="voice-dot" aria-hidden="true" />
-              <p role="status">{{ idle: voice.paused ? voice.ended ? "Talk finished" : "Paused" : loading ? "Thinking…" : "Getting ready…", connecting: "Connecting microphone…", listening: "Listening", finishing: "Got it…", preparing: "Preparing reply…", speaking: "Ramu Kaaka is speaking" }[voice.state]}</p>
+              <p role="status">{{ idle: voice.paused ? voice.ended ? "Talk finished" : "Paused" : loading ? "Thinking…" : "Getting ready…", connecting: "Connecting microphone…", listening: "Listening", finishing: "Got it…", preparing: "Preparing reply…", speaking: `${assistantName} is speaking` }[voice.state]}</p>
             </div>
             <button type="button" className="voice-pause" onClick={voice.paused ? voice.resume : voice.pause}>{voice.paused ? voice.ended ? "Talk again" : "Resume talking" : ["preparing", "speaking"].includes(voice.state) ? "Stop audio" : "Pause voice"}</button>
           </div>}
-          {mode === "voice" && voice.state === "listening" && <details className="voice-options"><summary>Voice controls</summary><button type="button" onClick={voice.finish}>Done speaking</button></details>}
+
         </>}
-        {voice.error && mode === "voice" && <div role="alert" className="voice-notice"><p>{voice.error}</p>{!voice.paused && <button type="button" onClick={voice.enableAudio}>Enable audio</button>}</div>}
-        {mode === "voice" && draft && <p className="voice-transcript" aria-label="Your transcript">{draft}</p>}
+        {view && mode && <details className="voice-options"><summary>{mode === "voice" ? "Voice controls" : "Audio controls"}</summary><div className="voice-actions">
+          {mode === "voice" && voice.state === "listening" && <button type="button" onClick={voice.finish}>Done speaking</button>}
+          <button type="button" className="voice-pause" disabled={loading || !!pending || needsRefresh || ["preparing", "speaking"].includes(voice.state)} onClick={() => {
+          const latest = view.messages.findLast((message) => message.role === "assistant");
+          if (latest) void voice.replay(latest.id);
+        }}>Hear reply</button></div></details>}
+        {voice.error && <div role="alert" className="voice-notice"><p>{voice.error}</p><button type="button" onClick={voice.enableAudio}>Enable audio</button></div>}
         <form className="composer" hidden={mode !== "text"} onSubmit={(event) => { event.preventDefault(); submit(draft); }}>
           <label className="sr-only" htmlFor="message">Your message</label>
           <input ref={input} id="message" name="message" value={draft} onChange={(event) => { if (!mode) chooseMode("text"); setDraft(event.target.value); }} placeholder="Tell us what’s happening…" maxLength={1000} autoComplete="off" disabled={!view || loading || !!pending || needsRefresh || recording} />

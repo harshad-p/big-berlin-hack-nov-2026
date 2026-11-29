@@ -19,6 +19,8 @@ describe("Gradium server adapter", () => {
     const transport = vi.fn<typeof fetch>().mockResolvedValue(new Response(new Uint8Array([0, 64]), { headers: { "Content-Type": "application/octet-stream" } }));
     const response = await new Gradium({ apiKey: "fake" }, transport).speak("Hello", undefined, "pcm_48000");
     expect(response.body).toBeTruthy();
+    await new Gradium({ apiKey: "fake" }, transport).speak("I am Groot?", undefined, "pcm_48000", { temp: 0, padding_bonus: 0.4 });
+    expect(JSON.parse(transport.mock.calls[1][1]!.body as string)).toMatchObject({ text: "I am Groot?", json_config: { temp: 0, padding_bonus: 0.4 } });
     expect(JSON.parse(transport.mock.calls[0][1]!.body as string)).toMatchObject({ output_format: "pcm_48000", only_audio: true });
   });
   it("rejects WAV returned for PCM instead of playing header bytes as samples", async () => {

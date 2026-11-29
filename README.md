@@ -1,6 +1,6 @@
 # Guest support copilot
 
-A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. M2 adds online Gradium voice; M3 adds persistent local tickets and a demo operator inbox. Offline support and SMS arrive later.
+A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Trinity**—Ramu Kaaka, Stayce and Groot—around a central reception bell, opening one shared floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. M2 adds online Gradium voice; M3 adds persistent local tickets and a demo operator inbox. A separate native offline demo is included; SMS is cancelled.
 
 **Core rule: one question or one action at a time.**
 
@@ -45,7 +45,7 @@ Click **Wi-Fi won’t connect** to start the approved flow in one click when fir
 
 ## M2 voice
 
-Set `GRADIUM_API_KEY` in `.env.local`; optionally set `GRADIUM_VOICE_ID` to a voice available in your Gradium account. The default is the English voice `Bla6SbVMczYnOhfK` from the official REST example, not a custom Ramu Kaaka voice. Restart the server. Keys stay on the server; the browser receives a fresh single-use token per transcription connection.
+Set `GRADIUM_API_KEY` in `.env.local`, then fill `GRADIUM_VOICE_ID_RAMU_KAAKA`, `GRADIUM_VOICE_ID_STAYCE` and `GRADIUM_VOICE_ID_GROOT` with voices available in your Gradium account. Choose a voice in the Trinity triangle and ring the bell. All three use the same conversation and approved support logic. Unconfigured Stayce/Groot audio shows the existing honest playback notice; text remains usable. Ramu retains `GRADIUM_VOICE_ID` as a legacy fallback. The default is the English voice `Bla6SbVMczYnOhfK` from the official REST example, not a custom Ramu Kaaka voice. Restart the server. Keys stay on the server; the browser receives a fresh single-use token per transcription connection.
 
 Choose **Chat with Ramu Kaaka** or **Talk to Ramu Kaaka** on My stay or in the apartment guide. Ask Ramu Kaaka/Get help also offers both choices on first opening. The selected mode remains active through replies, portal navigation and closing/reopening the panel. A fresh page load offers the choice again unless opened through a direct Chat/Talk fallback URL.
 

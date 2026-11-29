@@ -1,0 +1,68 @@
+{
+  "version": "demo-hot-water-resolution-1",
+  "fictional": true,
+  "realPropertyVerified": false,
+  "topology": {
+    "outlets": [
+      "bath_1",
+      "bath_2",
+      "kitchen"
+    ],
+    "sharedHotWater": [
+      "kitchen",
+      "bath_2"
+    ],
+    "bath1Equipment": "unknown"
+  },
+  "heater": {
+    "serves": [
+      "kitchen",
+      "bath_2"
+    ],
+    "type": "fictional electric heater",
+    "location": "not supplied",
+    "indicator": "on/off/unclear; observe only"
+  },
+  "reset": {
+    "id": "demo-breaker-reset-1",
+    "label": "HOT WATER - KITCHEN + BATH 2",
+    "equipment": "modern covered breaker with accessible external insulated handle, labelled OFF and ON",
+    "preconditions": [
+      "Kitchen and Bath2 both confirmed cold",
+      "heater confirmed off",
+      "relevant breaker confirmed off or tripped",
+      "explicit exact equipment/label match",
+      "safe dry access",
+      "no water, damage, burning smell, sparks, exposed wiring or suspected appliance fault",
+      "no prior or repeated trip/reset",
+      "explicit current safety confirmation"
+    ],
+    "instruction": "Move only the matched breaker external handle fully to OFF, then to ON once. Stop if it will not stay on or trips again; do not retry.",
+    "maximumAttempts": 1,
+    "never": [
+      "open covers",
+      "touch wiring",
+      "replace a fuse",
+      "force a handle",
+      "bypass protection",
+      "retry after another trip",
+      "apply to unknown or real unverified equipment"
+    ]
+  },
+  "wifi": {
+    "sharesHeaterPower": "unknown",
+    "successRequires": "guest confirms a new webpage loads using apartment Wi-Fi"
+  },
+  "support": {
+    "deliveryAvailable": false,
+    "localSaveIsNotReceipt": true
+  },
+  "sources": [
+    "demo-topology-1",
+    "demo-heater-observation-1",
+    "demo-breaker-reset-1",
+    "demo-service-verification-1",
+    "demo-support-1",
+    "demo-emergency-1"
+  ]
+}

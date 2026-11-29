@@ -1,0 +1,161 @@
+{
+  "airplaneModeRequiresUserConfirmation" : true,
+  "complete" : true,
+  "fineTuned" : true,
+  "machine" : "iPhone13,4",
+  "model" : "Qwen3-0.6B + Distil hot-water adapter",
+  "networkUsedForInference" : false,
+  "osVersion" : "27.2.1",
+  "passed" : true,
+  "persistenceReload" : true,
+  "physicalResetInstructions" : false,
+  "slmId" : "cb5a4f2f-9818-4e80-b206-0a69c4d4fe20",
+  "steps" : [
+    {
+      "actual" : "outlet",
+      "choice" : null,
+      "expected" : "outlet",
+      "guest" : "I just arrived. No hot water, no mobile data, and the apartment Wi-Fi is off.",
+      "metric" : {
+        "event" : "unknown",
+        "footprint" : 472517264,
+        "generationMs" : 4160.6383339999993,
+        "guest" : "I just arrived. No hot water, no mobile data, and the apartment Wi-Fi is off.",
+        "raw" : "{\"intent\":\"hot_water\",\"location\":\"unknown\",\"bath_1\":\"unknown\",\"bath_2\":\"unknown\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"not_working\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "Where is hot water missing: Bath 1, Bath 2 or Kitchen?"
+    },
+    {
+      "actual" : "compare",
+      "choice" : null,
+      "expected" : "compare",
+      "guest" : "The shower in bathroom two is freezing.",
+      "metric" : {
+        "event" : "bath_2",
+        "footprint" : 460573304,
+        "generationMs" : 3928.5085819999999,
+        "guest" : "The shower in bathroom two is freezing.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"bath_2\",\"bath_1\":\"unknown\",\"bath_2\":\"not_working\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "Kitchen and Bath 2 share a hot-water supply. Is hot water working in Kitchen?"
+    },
+    {
+      "actual" : "safe_view",
+      "choice" : null,
+      "expected" : "safe_view",
+      "guest" : "The kitchen tap is cold too.",
+      "metric" : {
+        "event" : "not_working",
+        "footprint" : 460589688,
+        "generationMs" : 3882.5469590000002,
+        "guest" : "The kitchen tap is cold too.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"kitchen\",\"bath_1\":\"unknown\",\"bath_2\":\"not_working\",\"kitchen\":\"not_working\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "Are the heater indicator and labelled breaker visible from a safe, dry place without opening any cover?"
+    },
+    {
+      "actual" : "heater",
+      "choice" : "safe_confirm",
+      "expected" : "heater",
+      "guest" : "Visible, safe and dry",
+      "metric" : {
+        "event" : "safe_confirm",
+        "footprint" : 0,
+        "generationMs" : 0,
+        "guest" : "Visible, safe and dry",
+        "reviewMs" : 0,
+        "route" : "explicit_button"
+      },
+      "reply" : "Without touching anything, is the water heater's indicator on, off or unclear?"
+    },
+    {
+      "actual" : "breaker",
+      "choice" : null,
+      "expected" : "breaker",
+      "guest" : "The heater indicator is not lit.",
+      "metric" : {
+        "event" : "off",
+        "footprint" : 460606072,
+        "generationMs" : 3770.7805000000003,
+        "guest" : "The heater indicator is not lit.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"unknown\",\"bath_1\":\"unknown\",\"bath_2\":\"unknown\",\"kitchen\":\"unknown\",\"heater\":\"off\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "Without touching any switches or covers, does the clearly labelled heater breaker show ON, OFF or a tripped indication?"
+    },
+    {
+      "actual" : "handover",
+      "choice" : null,
+      "expected" : "handover",
+      "guest" : "The labelled heater breaker clearly shows TRIPPED.",
+      "metric" : {
+        "event" : "tripped",
+        "footprint" : 460606072,
+        "generationMs" : 3816.3262919999997,
+        "guest" : "The labelled heater breaker clearly shows TRIPPED.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"unknown\",\"bath_1\":\"unknown\",\"bath_2\":\"unknown\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"tripped\",\"wifi\":\"unknown\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "The equipment instructions aren't available, so stop equipment checks. Your request is saved on this phone; support hasn't received it."
+    },
+    {
+      "actual" : "water_check",
+      "choice" : "check_water",
+      "expected" : "water_check",
+      "guest" : "Check hot water again",
+      "metric" : {
+        "event" : "check_water",
+        "footprint" : 0,
+        "generationMs" : 0,
+        "guest" : "Check hot water again",
+        "reviewMs" : 0,
+        "route" : "explicit_button"
+      },
+      "reply" : "Is hot water working now in Bath 2?"
+    },
+    {
+      "actual" : "wifi_check",
+      "choice" : null,
+      "expected" : "wifi_check",
+      "guest" : "Hot water is working in Bath 2 now.",
+      "metric" : {
+        "event" : "working",
+        "footprint" : 460655224,
+        "generationMs" : 3878.8563750000003,
+        "guest" : "Hot water is working in Bath 2 now.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"bath_2\",\"bath_1\":\"unknown\",\"bath_2\":\"working\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"unknown\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "Does a new webpage load using the apartment Wi-Fi now?"
+    },
+    {
+      "actual" : "complete",
+      "choice" : null,
+      "expected" : "complete",
+      "guest" : "A new webpage loads on the apartment Wi-Fi now.",
+      "metric" : {
+        "event" : "working",
+        "footprint" : 460671608,
+        "generationMs" : 3831.4205819999997,
+        "guest" : "A new webpage loads on the apartment Wi-Fi now.",
+        "raw" : "{\"intent\":\"answer\",\"location\":\"unknown\",\"bath_1\":\"unknown\",\"bath_2\":\"unknown\",\"kitchen\":\"unknown\",\"heater\":\"unknown\",\"breaker\":\"unknown\",\"wifi\":\"working\"}",
+        "reviewMs" : 0,
+        "route" : "distil_posttrained"
+      },
+      "reply" : "You've confirmed hot water and Wi-Fi work. Your results are saved on this phone."
+    }
+  ],
+  "supportReceived" : false,
+  "trainedModelTurns" : 7,
+  "urgentGuard" : true,
+  "urgentLatch" : true
+}

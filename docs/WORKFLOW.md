@@ -58,19 +58,11 @@ M2 begins with Chat or Talk. In Talk mode: speech → Gradium pause detection �
 
 Conversational controls do not advance the issue lifecycle. A repeated instruction asks whether it was tried; a repeat request replays approved guidance without another attempt. An acknowledgment gives the guest time. Goodbye produces a short sign-off, then stops automatic listening. Talk again resumes the same unresolved issue. Earlier guidance quoted after handover does not resume exhausted equipment checks.
 
-## SMS path (M6)
+## Trinity refinement
 
-```mermaid
-flowchart LR
-    A[Guest sends SMS] --> B[Vonage inbound webhook]
-    B --> C[Deduplicate and verify stay access]
-    C --> D[Shared support session and Gemini]
-    D --> E[One short reply with numbered choices]
-    E --> F[Vonage outbound SMS]
-    F --> G[Track delivery or failure]
-```
+Choose Ramu Kaaka, Stayce or Groot → ring the central bell → use the existing shared Chat/Talk flow. Selection before opening does not request microphone access. In-panel voice changes stop audio and require Resume talking; history and drafts remain intact. The three glows animate briefly, then settle; reduced motion suppresses animation. Native offline selection is visual and does not enable speech.
 
-SMS supports basic phones and guests without mobile data, but requires cellular SMS service. The backend remains online. Use the same troubleshooting and ticket lifecycle; link app/SMS history only after verified stay association. A delivery receipt is not evidence that the issue is resolved, and SMS chat alone is not the Vonage 2FA entry.
+M6 SMS was cancelled by the user on 2026-11-29.
 
 ## Issue lifecycle
 
@@ -132,3 +124,5 @@ Open installed Ramu Kaaka → verify bundled model/adapter → load saved chat/g
 ## Current native flooding demo
 
 Free-text water report → local classifier → application safety question → explicit clear/dry confirmation → saved fictional valve reference → local interpretation of found valve → explicit exact-match confirmation → one canonical fictional shutoff instruction → action-completion interpretation → separate flow check → guest-confirmed stopped water → Contained plus local pending report. Wet electrics, uncertain/unsafe access or mismatch stop physical instructions. Support receipt remains absent. A model label alone never authorizes equipment identity or safe access.
+
+Trinity glow update (2026-11-29): user explicitly requested live animated glow, superseding the finite attention animation. Bell and assistant halos now pulse continuously; reduced-motion mode retains a steady glow.

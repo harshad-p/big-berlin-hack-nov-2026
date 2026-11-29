@@ -19,6 +19,8 @@ Help the guest resolve a stay problem with minimal reading, minimal repetition, 
 
 ## Core guest experience
 
+Restating a Wi-Fi problem while a check is unanswered retains that check and its controls without adding an attempt. Resolved cases that return still reopen their original request. For separate recordings, **Demo controls → New demo conversation** explicitly starts a fresh session while retaining earlier cases/history in the local inbox. It stops voice and clears the current draft after success; it does not reset an existing case or bypass an urgent session.
+
 The guest sees the welcome and suggested help immediately on My stay. Every portal issue shortcut opens the agent under `Get help` with that issue selected. The agent also has a collapsible `Help topics` picker containing all issues, with stay-relevant topics first. Selecting Wi-Fi can start a new approved conversation; an existing chat or draft is preserved. Unsupported topics show honest contact guidance inside the agent. Guests can also type a problem. Gemini understands the conversation and writes natural wording while application code validates the next action and runtime apartment facts. M2 offers Chat with Ramu Kaaka or Talk to Ramu Kaaka. The chosen mode stays active through the conversation, navigation and panel close/reopen. Talk automatically sends finalized speech when the guest pauses, plays the validated reply, then listens for the next turn. Switching to chat stops audio/capture, preserves context and keeps text mode until explicitly changed.
 
 ## Non-negotiable communication rules
@@ -72,7 +74,7 @@ Buttons: `Fixed` / `Still broken` / `Get help`
 - Persistent tickets, human handover, and guest-confirmed resolution.
 - Shared outage association and restoration follow-up.
 - Downloaded guidance, a narrowly trained local model, and reconnection sync.
-- Two-way SMS through Vonage, using the same support logic and tickets, for basic phones or guests without mobile data. Requires cellular SMS service.
+- M6 SMS cancelled by the user on 2026-11-29; focus on wrapping up and refining the app.
 - Optional Vonage 2FA, Tavily research, and Aikido submission preparation.
 
 An external outage report does not establish guest-confirmed resolution. Under the user-authorized M4 extension, trusted recovery can administratively close an eligible case after a grace period; it is labelled Automatically closed, separately from guest-confirmed Resolved. A guest reporting “fixed” updates their own case, not every case linked to the outage.
@@ -172,3 +174,33 @@ User authorized the current trained model for a time-limited native iPhone demo,
 ## M5 selected emergency scenario
 
 User rejected Wi-Fi/access/hot-water examples and approved an arrival-time flooding story: no mobile data, water leaking under a sink, saved fictional emergency guide, safety assessment, exact reference match, one approved containment action, and guest-confirmed stopped flow. Current native default is this controlled fictional water-leak flow; previous Wi-Fi history is preserved. Contained never means plumbing repaired, and the local report is never presented as received. Real property valve instructions have not been supplied/verified.
+
+## Trinity refinement — 2026-11-29
+
+The assistant entry now presents **Trinity**: Ramu Kaaka, Stayce and Groot as three glowing voice choices in a triangle, with the reception bell in the middle. These share the same validated support service and conversation. Voice selection changes online synthesis, not troubleshooting rules. Glows settle after a brief greeting and respect reduced motion. The native offline demo has the matching triangle and selected assistant name; speech remains unavailable there. This supersedes the single-bell launcher/no-avatar visual scope above. M6 SMS is cancelled; M5's recorded unfinished work remains unfinished.
+
+Trinity glow update (2026-11-29): user explicitly requested live animated glow, superseding the finite attention animation. Bell and assistant halos now pulse continuously; reduced-motion mode retains a steady glow.
+
+## Groot expressive speech refinement
+
+Selecting Groot in the web app speaks only “I am Groot” for ordinary replies. The validated support reply remains visible in full; support state, reasoning and actions are unchanged. Questions/resolution checks use a rising pattern, instructions a firm falling pattern, resolved cases a bright faster pattern, handover/fallback a quieter slower reassurance pattern, and farewell a long falling pattern. Welcome and uncertainty have separate patterns. Urgent safety replies speak their actual approved words even with Groot selected. A short notice explains the mode.
+
+These are designed sound conventions, not a language that conveys exact repair instructions. Gradium uses the configured server-only `GRADIUM_VOICE_ID_GROOT`, punctuation, deterministic sampling and documented speed guidance. Application PCM resampling adds pronounced multi-point pitch movement, time-varying emphasis and changes duration with pitch; audible speech is isolated from leading/trailing silence before shaping. gain and fades shape loudness. No independent pitch/duration precision or listener comprehension is claimed. Only Groot audio buffers the short phrase before shaping; other voices retain streaming playback. Native offline speech remains absent.
+
+### Per-response Groot meaning and emotion
+
+Supersedes reply-kind selection as the normal delivery path: the voice route asks Gemini to direct each already-approved response using its actual words and up to four earlier conversation turns. It infers the assistant’s appropriate emotional stance, not merely the guest’s mood or sentence syntax, and returns a bounded emotion, four-point pitch/emphasis curves, speed guidance and gain. Two questions can therefore have different performances; even the same emotion can have different continuous contours.
+
+This additional call never authors support text or actions and has a four-second timeout. On analysis failure, use the previous deterministic category pattern; urgent safety replies bypass analysis and retain normal words. Output is strictly schema-validated before synthesis/processing. Acoustic recognizability and semantic interpretation remain fallible, and there is additional voice latency. No universal meaning translation, exact independent pitch/time control or offline speech is claimed.
+
+## Voice chat decluttering — 2026-11-29
+
+Show live recognized speech as one guest bubble inside the existing conversation, not a separate transcript area in the footer. Replace it with the normal confirmed guest message after sending; never display both a transcript and pending duplicate. Preserve the draft when switching to text. Keep only voice status and Pause/Resume prominent. Group Hear reply and available Done speaking under collapsed Voice controls (Audio controls in text mode), with wrapping, 12px gaps and separation from the composer. No change to voice providers or support actions.
+
+## Trinity edge trails — 2026-11-29
+
+The web launcher adds three colored light trails following the triangle perimeter, one starting from each assistant vertex (lime Ramu, purple Stayce, green Groot). Continuous 3-second loops with broad colored halos, bright cores and white moving heads draw attention without blocking assistant/bell clicks. Compact chat selection stays unchanged. Reduced-motion and still mode show a static subdued edge instead. Native triangle behavior is unchanged by this web refinement.
+
+### Solid traveling triangle lines for Safari
+
+Superseding the glow/dash versions, move three solid 5px colored line segments with 9px white borders directly along the physical triangle edges on a 3.6-second circuit. JavaScript animation frames update path coordinates; no normalized pathLength, dash-offset animation, blur or filter is required for the lines. Render above existing halos, masking assistant circles/name so controls remain legible and clickable. Reduced-motion/still mode shows stationary segments; hidden documents pause animation. Native UI unchanged.

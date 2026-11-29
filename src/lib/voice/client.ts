@@ -1,3 +1,4 @@
+import type { AssistantId } from "../assistants";
 import { replyAudio, type ReplyAudio } from "./playback";
 export type VoiceState = "idle" | "connecting" | "listening" | "finishing" | "preparing" | "speaking";
 type Events = { state: (state: VoiceState) => void; transcript: (text: string) => void; error: (text: string) => void; final?: (text: string) => void; warning?: (text: string) => void };
@@ -134,7 +135,7 @@ export class VoiceClient {
     this.capture.port.postMessage("flush");
     this.timer = setTimeout(() => this.fail(this.generation, "Voice stopped. Check your transcript before sending."), 10_000);
   };
-  speak = async (messageId: string) => {
+  speak = async (messageId: string, assistant?: AssistantId) => {
     this.stop();
     const generation = this.generation;
     this.controller = new AbortController();
@@ -144,7 +145,7 @@ export class VoiceClient {
       this.stop(); this.events.warning?.("Sound is unavailable. You can read the reply above.");
     }, 25_000);
     try {
-      const response = await this.request({ action: "speech", messageId }, this.controller.signal);
+      const response = await this.request({ action: "speech", messageId, ...(assistant ? { assistant } : {}) }, this.controller.signal);
       if (generation !== this.generation) return;
       if (response.headers.get("content-type")?.startsWith("audio/pcm")) {
         if (!response.body || !this.playback.playStream) throw new Error("Audio unavailable");

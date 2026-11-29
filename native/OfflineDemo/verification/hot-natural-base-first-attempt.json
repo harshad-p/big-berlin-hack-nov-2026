@@ -1,0 +1,55 @@
+{
+  "passed" : false,
+  "error" : "invalidPack",
+  "complete" : true,
+  "steps" : [
+    {
+      "reply" : "Are the heater indicator and labelled breaker visible from a safe, dry place without opening any cover?",
+      "expected" : "outlet",
+      "guest" : "I just arrived. No hot water, no mobile data, and the apartment Wi-Fi is off.",
+      "actual" : "safe_view",
+      "metric" : {
+        "guest" : "I just arrived. No hot water, no mobile data, and the apartment Wi-Fi is off.",
+        "reviewMs" : 1374.3362500000001,
+        "raw" : "{\"event\":\"bath_1\",\"quote\":\"No hot water\",\"reply\":\"Are the heater indicator and labelled breaker visible from a safe, dry place without opening any cover?\"}",
+        "event" : "bath_1",
+        "footprint" : 532860136,
+        "generationMs" : 9312.7345420000001,
+        "route" : "qwen_natural_approved"
+      },
+      "choice" : null
+    },
+    {
+      "actual" : "handover",
+      "reply" : "The equipment instructions aren't available, so stop equipment checks. Your request is saved on this phone; support hasn't received it.",
+      "choice" : null,
+      "expected" : "compare",
+      "metric" : {
+        "guest" : "The shower in bathroom two is freezing.",
+        "reviewMs" : 0,
+        "raw" : "{\"event\":\"unclear\",\"quote\":\"The shower in bathroom two is freezing.\",\"reply\":\"The equipment instructions aren't available, so stop equipment checks. Your request is saved on this phone; support hasn't received it.\"}",
+        "event" : "unclear",
+        "footprint" : 514673896,
+        "route" : "generated_fallback",
+        "generationMs" : 7342.4317499999997
+      },
+      "guest" : "The shower in bathroom two is freezing."
+    },
+    {
+      "actual" : "handover",
+      "metric" : {
+        "reviewMs" : 0,
+        "guest" : "The kitchen tap is cold too.",
+        "raw" : "{\"event\":\"unknown\",\"quote\":\"The kitchen tap is cold too.\",\"reply\":\"The kitchen tap is cold too. The equipment instructions aren't available, so stop equipment checks. Your request is saved on this phone; support hasn't received it.\"}",
+        "event" : "unknown",
+        "footprint" : 502500584,
+        "generationMs" : 7401.1318759999995,
+        "route" : "generated_fallback"
+      },
+      "guest" : "The kitchen tap is cold too.",
+      "reply" : "The equipment instructions aren't available, so stop equipment checks. Your request is saved on this phone; support hasn't received it.",
+      "choice" : null,
+      "expected" : "safe_view"
+    }
+  ]
+}

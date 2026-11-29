@@ -2,7 +2,7 @@ import SwiftUI
 import Network
 
 @main
-struct OfflineDemoApp: App { var body: some Scene { WindowGroup { DemoRoot() } } }
+struct OfflineDemoApp: App { var body: some Scene { WindowGroup { HotWaterRoot() } } }
 
 @MainActor final class DemoStore: ObservableObject {
     @Published var pack: Pack?
@@ -170,9 +170,60 @@ struct OfflineDemoApp: App { var body: some Scene { WindowGroup { DemoRoot() } }
 private let ink = Color(red: 0, green: 0.035, blue: 0.114)
 private let lime = Color(red: 0.863, green: 0.922, blue: 0.522)
 
+struct TrinityAssistants: View {
+    @Binding var selected: String
+    var open: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var glowing = false
+    private let voices: [(String, String, Color, CGFloat, CGFloat)] = [
+        ("Ramu Kaaka", "R", lime, 120, 34),
+        ("Stayce", "S", Color(red: 0.816, green: 0.765, blue: 1), 40, 166),
+        ("Groot", "G", Color(red: 0.624, green: 0.867, blue: 0.78), 200, 166)
+    ]
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("TRINITY · HERE FOR YOUR STAY").font(.system(size: 10, weight: .semibold)).tracking(1.2).foregroundStyle(.secondary)
+            ZStack {
+                Path { path in
+                    path.move(to: CGPoint(x: 120, y: 34)); path.addLine(to: CGPoint(x: 40, y: 166))
+                    path.addLine(to: CGPoint(x: 200, y: 166)); path.closeSubpath()
+                }.stroke(ink.opacity(0.15), style: StrokeStyle(lineWidth: 1, dash: [4, 5])).accessibilityHidden(true)
+                ForEach(voices, id: \.0) { voice in
+                    Button { selected = voice.0 } label: {
+                        VStack(spacing: 6) {
+                            Text(voice.1).font(.headline).foregroundStyle(ink).frame(width: 44, height: 44)
+                                .background(LinearGradient(colors: [.white, voice.2], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+                                .overlay(Circle().stroke(selected == voice.0 ? ink : .clear, lineWidth: 2).padding(-4))
+                                .shadow(color: voice.2.opacity(glowing ? 1 : 0.65), radius: glowing ? 22 : 10)
+                                .shadow(color: voice.2.opacity(glowing ? 0.7 : 0.35), radius: glowing ? 10 : 5)
+                                .offset(y: glowing ? -3 : 0)
+                            Text(voice.0).font(.system(size: 11, weight: .semibold)).foregroundStyle(ink)
+                        }.frame(width: 80, height: 72)
+                    }.buttonStyle(.plain).position(x: voice.3, y: voice.4)
+                        .accessibilityLabel("Choose \(voice.0)").accessibilityAddTraits(selected == voice.0 ? .isSelected : [])
+                }
+                Button(action: open) {
+                    Image(systemName: "bell.fill").font(.system(size: 30)).foregroundStyle(lime)
+                        .frame(width: 72, height: 72).background(ink, in: Circle())
+                        .overlay(Circle().stroke(lime, lineWidth: 1))
+                        .shadow(color: lime.opacity(glowing ? 1 : 0.6), radius: glowing ? 28 : 12)
+                        .shadow(color: lime.opacity(glowing ? 0.8 : 0.4), radius: glowing ? 12 : 6)
+                }.buttonStyle(.plain).position(x: 120, y: 108).accessibilityLabel("Get help with \(selected)")
+            }.frame(width: 240, height: 212)
+            Text("Choose an assistant. Ring for help.").font(.caption2).foregroundStyle(.secondary)
+        }.frame(maxWidth: .infinity).padding(.vertical, 12)
+            .task {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { glowing = true }
+            }
+            .onChange(of: reduceMotion) { reduced in if reduced { glowing = false } }
+    }
+}
+
 struct DemoRoot: View {
     @StateObject private var store = DemoStore()
     @AppStorage("offline-water-draft") private var draft = ""
+    @AppStorage("trinity-assistant") private var assistant = "Ramu Kaaka"
     @State private var tab = 0
     @FocusState private var typing: Bool
     var body: some View {
@@ -211,9 +262,7 @@ struct DemoRoot: View {
                         Text(pack.network).font(.headline)
                         DisclosureGroup("Show password") { Text(pack.password).font(.system(.body, design: .monospaced)).textSelection(.enabled).padding(.top, 8) }
                     }
-                    Button { tab = 2 } label: {
-                        HStack { Image(systemName: "bell.fill"); Text("Ask Ramu Kaaka").fontWeight(.semibold); Spacer(); Image(systemName: "arrow.right") }.padding()
-                    }.background(ink, in: RoundedRectangle(cornerRadius: 18)).foregroundStyle(.white).disabled(!store.ready || store.busy)
+                    TrinityAssistants(selected: $assistant) { tab = 2 }.disabled(!store.ready || store.busy)
                 }
                 if let notice = store.notice { Text(notice).foregroundStyle(.red) }
             }.padding(22)
@@ -248,7 +297,7 @@ struct DemoRoot: View {
                             HStack {
                                 if message.role == "guest" { Spacer(minLength: 35) }
                                 VStack(alignment: .leading, spacing: 5) {
-                                    Text(message.role == "guest" ? "You" : "Ramu Kaaka").font(.caption.bold()).foregroundStyle(.secondary)
+                                    Text(message.role == "guest" ? "You" : "Trinity").font(.caption.bold()).foregroundStyle(.secondary)
                                     Text(message.text).textSelection(.enabled)
                                 }.padding(15).background(message.role == "guest" ? lime.opacity(0.6) : Color(red: 0.953, green: 0.953, blue: 0.953), in: RoundedRectangle(cornerRadius: 19))
                                 if message.role != "guest" { Spacer(minLength: 20) }
@@ -278,7 +327,7 @@ struct DemoRoot: View {
                 TextField("Tell me what's happening", text: $draft, axis: .vertical).lineLimit(1...4).focused($typing).padding(12).background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
                 Button { let text = draft; typing = false; Task { if await store.send(text), draft == text { draft = "" } } } label: { Image(systemName: "arrow.up.circle.fill").font(.system(size: 36)) }.accessibilityLabel("Send").disabled(store.busy || !store.ready || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }.padding(12)
-        }.navigationTitle("Ramu Kaaka").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle(assistant).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) { Image(systemName: "bell.fill").foregroundStyle(ink) }
                 ToolbarItem(placement: .navigationBarTrailing) { Menu {

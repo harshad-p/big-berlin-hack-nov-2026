@@ -1,21 +1,23 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const { service, cookieStore, provider } = vi.hoisted(() => ({
-  service: { read: vi.fn() }, cookieStore: { get: vi.fn() }, provider: { token: vi.fn(), speak: vi.fn() },
+const { service, cookieStore, provider, meaning } = vi.hoisted(() => ({
+  meaning: vi.fn(),
+  service: { read: vi.fn() }, cookieStore: { get: vi.fn() }, provider: { token: vi.fn(), speak: vi.fn(), config: vi.fn() },
 }));
+vi.mock("../src/lib/providers/gemini", () => ({ DEFAULT_GEMINI_MODEL: "fake", GeminiReasoner: class { expressGroot = meaning; } }));
 vi.mock("../src/lib/server", () => ({ support: service }));
 vi.mock("next/headers", () => ({ cookies: async () => cookieStore }));
-vi.mock("../src/lib/providers/gradium", () => ({ Gradium: class { token = provider.token; speak = provider.speak; } }));
+vi.mock("../src/lib/providers/gradium", () => ({ Gradium: class { constructor(config: unknown) { provider.config(config); } token = provider.token; speak = provider.speak; } }));
 import { POST } from "../src/app/api/voice/route";
 import { ChatError } from "../src/lib/support/service";
 function request(body: object = { action: "token" }, host = "localhost:3000", origin = `http://${host}`) {
   return new Request(`http://${host}/api/voice`, { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 beforeEach(() => {
-  vi.clearAllMocks(); cookieStore.get.mockReturnValue({ value: crypto.randomUUID() });
+  vi.clearAllMocks(); meaning.mockRejectedValue(new Error("Analysis unavailable")); cookieStore.get.mockReturnValue({ value: crypto.randomUUID() });
   service.read.mockReturnValue({ messages: [{ id: "reply", role: "assistant", text: "Is it working?" }, { id: "guest", role: "guest", text: "untrusted" }] });
   provider.token.mockResolvedValue({ token: "temporary", expires_at: "2099-01-01" });
-  provider.speak.mockImplementation(async () => new Response("wav", { headers: { "Content-Type": "audio/wav" } }));
+  provider.speak.mockImplementation(async () => new Response(new Uint8Array([0, 64, 0, 64]), { headers: { "Content-Type": "audio/wav" } }));
 });
 describe("voice HTTP boundary", () => {
   it("uses the existing cookie and never caches tokens", async () => {
@@ -70,5 +72,56 @@ it("uses the same configured demo cookie name as chat", async () => {
   try {
     expect((await POST(request())).status).toBe(200);
     expect(cookieStore.get).toHaveBeenLastCalledWith("guest-support-m4-isolated");
+  } finally { vi.unstubAllEnvs(); }
+});
+
+ it("selects only server-configured Trinity voices and rejects arbitrary voice IDs", async () => {
+  vi.stubEnv("GRADIUM_VOICE_ID_STAYCE", "stayce-test");
+  vi.stubEnv("GRADIUM_VOICE_ID_GROOT", "groot-test");
+  vi.stubEnv("GRADIUM_VOICE_ID_RAMU_KAAKA", "ramu-test");
+  try {
+    for (const [assistant, voiceId] of [["ramu", "ramu-test"], ["stayce", "stayce-test"], ["groot", "groot-test"]]) {
+      expect((await POST(request({ action: "speech", messageId: "reply", assistant }))).status).toBe(200);
+      expect(provider.config).toHaveBeenLastCalledWith(expect.objectContaining({ voiceId }));
+    }
+    expect((await POST(request({ action: "speech", messageId: "reply", assistant: "arbitrary-id" }))).status).toBe(400);
+    vi.stubEnv("GRADIUM_VOICE_ID_STAYCE", "");
+    expect((await POST(request({ action: "speech", messageId: "reply", assistant: "stayce" }))).status).toBe(503);
+    expect(provider.speak).toHaveBeenCalledTimes(3);
+  } finally { vi.unstubAllEnvs(); }
+});
+
+ it("maps Groot meaning to expressive speech while preserving normal safety wording", async () => {
+  vi.stubEnv("GRADIUM_VOICE_ID_GROOT", "groot-test");
+  try {
+    service.read.mockReturnValue({ messages: [{ id: "q", role: "assistant", text: "Is Wi-Fi working?", reply: { kind: "question" } }] });
+    const response = await POST(request({ action: "speech", messageId: "q", assistant: "groot" }));
+    expect(response.status).toBe(200);
+    expect(provider.speak).toHaveBeenLastCalledWith("I am Groot?", expect.any(AbortSignal), "pcm_48000", { temp: 0, padding_bonus: 0.4 });
+    expect((await response.arrayBuffer()).byteLength).toBeGreaterThan(0);
+    service.read.mockReturnValue({ messages: [{ id: "urgent", role: "assistant", text: "Move away from the sparks.", reply: { kind: "urgent" } }] });
+    expect((await POST(request({ action: "speech", messageId: "urgent", assistant: "groot" }))).status).toBe(200);
+    expect(provider.speak).toHaveBeenLastCalledWith("Move away from the sparks.", expect.any(AbortSignal), "pcm_48000");
+  } finally { vi.unstubAllEnvs(); }
+});
+
+it("uses each approved message meaning and only earlier session context for Groot", async () => {
+  vi.stubEnv("GRADIUM_VOICE_ID_GROOT", "groot-test");
+  const expression = { emotion: "empathy", pitch: [0.9, 0.8, 0.7, 0.6], emphasis: [0.7, 0.8, 1, 0.5], padding: 1.7, gain: 0.6 };
+  meaning.mockResolvedValue(expression);
+  service.read.mockReturnValue({ messages: [
+    { id: "guest", role: "guest", text: "I'm tired of trying." },
+    { id: "reply", role: "assistant", text: "Would you like me to get help?", reply: { kind: "question" } },
+    { id: "future", role: "guest", text: "Later message" },
+  ] });
+  try {
+    expect((await POST(request({ action: "speech", messageId: "reply", assistant: "groot" }))).status).toBe(200);
+    expect(meaning).toHaveBeenCalledWith({ response: "Would you like me to get help?", context: [{ role: "guest", text: "I'm tired of trying." }] }, expect.any(AbortSignal));
+    expect(provider.speak).toHaveBeenCalledWith("I... am Groot.", expect.any(AbortSignal), "pcm_48000", { temp: 0, padding_bonus: 1.7 });
+    meaning.mockClear();
+    service.read.mockReturnValue({ messages: [{ id: "urgent", role: "assistant", text: "Move away.", reply: { kind: "urgent" } }] });
+    await POST(request({ action: "speech", messageId: "urgent", assistant: "groot" }));
+    await POST(request({ action: "speech", messageId: "urgent", assistant: "ramu" }));
+    expect(meaning).not.toHaveBeenCalled();
   } finally { vi.unstubAllEnvs(); }
 });

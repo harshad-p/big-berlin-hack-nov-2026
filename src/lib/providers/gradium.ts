@@ -11,10 +11,10 @@ export class Gradium {
     return { token: value.token, expires_at: value.expires_at };
   }
 
-  async speak(text: string, signal?: AbortSignal, format: "wav" | "pcm_48000" = "wav"): Promise<Response> {
+  async speak(text: string, signal?: AbortSignal, format: "wav" | "pcm_48000" = "wav", settings?: { temp: number; padding_bonus: number }): Promise<Response> {
     const response = await this.transport("https://api.gradium.ai/api/speech/tts", {
       method: "POST", headers: { ...this.headers(), "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice_id: this.config.voiceId || "Bla6SbVMczYnOhfK", output_format: format, only_audio: true }),
+      body: JSON.stringify({ text, voice_id: this.config.voiceId || "Bla6SbVMczYnOhfK", output_format: format, only_audio: true, ...(settings ? { json_config: settings } : {}) }),
       signal: this.signal(signal), cache: "no-store",
     });
     const contentType = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();

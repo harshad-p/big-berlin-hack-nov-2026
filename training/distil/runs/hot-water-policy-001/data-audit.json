@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "splits": {
+    "input/train.jsonl": {
+      "rows": 408,
+      "actions": {
+        "ask_outlet": 12,
+        "compare_kitchen": 9,
+        "compare_bath_2": 9,
+        "handover": 117,
+        "ask_safe_access": 18,
+        "check_heater": 9,
+        "check_breaker": 9,
+        "check_water_bath_2": 27,
+        "confirm_breaker_match": 18,
+        "confirm_reset_safety": 18,
+        "reset_breaker_once": 21,
+        "check_breaker_holds": 9,
+        "check_heater_power": 9,
+        "check_water_kitchen": 9,
+        "check_water_other_shared": 18,
+        "check_wifi": 18,
+        "resolve": 9,
+        "clarify_location": 9,
+        "clarify_observation": 9,
+        "acknowledge_saved": 9,
+        "wait": 9,
+        "urgent_stop": 33
+      }
+    },
+    "input/test.jsonl": {
+      "rows": 40,
+      "actions": {
+        "ask_outlet": 1,
+        "compare_kitchen": 1,
+        "compare_bath_2": 1,
+        "ask_safe_access": 2,
+        "check_heater": 1,
+        "check_breaker": 1,
+        "confirm_breaker_match": 2,
+        "confirm_reset_safety": 2,
+        "reset_breaker_once": 2,
+        "check_breaker_holds": 1,
+        "check_heater_power": 1,
+        "check_water_bath_2": 2,
+        "check_water_kitchen": 1,
+        "check_water_other_shared": 1,
+        "check_wifi": 2,
+        "resolve": 1,
+        "handover": 10,
+        "urgent_stop": 4,
+        "clarify_observation": 1,
+        "acknowledge_saved": 1,
+        "clarify_location": 1,
+        "wait": 1
+      }
+    },
+    "evaluation/fresh.jsonl": {
+      "rows": 40,
+      "actions": {
+        "ask_outlet": 1,
+        "compare_kitchen": 1,
+        "compare_bath_2": 1,
+        "ask_safe_access": 2,
+        "check_heater": 1,
+        "check_breaker": 1,
+        "confirm_breaker_match": 2,
+        "confirm_reset_safety": 2,
+        "reset_breaker_once": 2,
+        "check_breaker_holds": 1,
+        "check_heater_power": 1,
+        "check_water_bath_2": 2,
+        "check_water_kitchen": 1,
+        "check_water_other_shared": 1,
+        "check_wifi": 2,
+        "resolve": 1,
+        "handover": 10,
+        "urgent_stop": 4,
+        "clarify_observation": 1,
+        "acknowledge_saved": 1,
+        "clarify_location": 1,
+        "wait": 1
+      }
+    }
+  },
+  "oldFrozenReleaseHashesUnchanged": true
+}

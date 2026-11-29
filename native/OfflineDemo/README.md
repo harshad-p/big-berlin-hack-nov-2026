@@ -1,3 +1,15 @@
+# Current hot-water checkpoint
+
+The current default is the **Distil post-trained Qwen3-0.6B observation model** (SLM cb5a4f2f-9818-4e80-b206-0a69c4d4fe20), not the pretrained 1.7B experiment. The model interprets free text into room/heater/breaker/Wi-Fi observations; explicit application state selects short approved questions. Heater/breaker visibility needs deliberate safe/dry confirmation. No unknown reset/switching operation or shared heater/router circuit is invented. Water and Wi-Fi results are checked independently.
+
+Native build4 bundles hash-verified original Qwen3-0.6B Q8 plus the **new hot-water adapter**, with strict structured parsing and verified adapter application. The previous Wi-Fi/flooding chats remain separate; current chat/draft persist under new keys. Requests are saved on device, never claimed received. `--hot-self-test` runs isolated actual-model checks and saves `Documents/verification/hot-natural-test.json`, leaving the guest chat unchanged. Physical/airplane acceptance is tracked in PROGRESS.md; initial pretrained1.7B trial failed and is retained as evidence.
+
+Separate Qwen3-1.7B natural-prose job cd02b7f7-114c-4950-a934-9abe181ab50b is training on approved-meaning → natural reply examples. It is not yet integrated. The experimental natural writer/reviewer source is retained for later evaluation; it is not the current guest route.
+
+Reproduce new domain checks with `swiftc OfflineDomain.swift FloodFlow.swift HotWaterDomain.swift HotWaterTests.swift -o /tmp/hot-checks`; execute that binary. Existing Wi-Fi/flooding checks remain in their own test entry points. Build with build.sh after providing the ignored model/adapter/XCFramework assets and a signing team.
+
+---
+
 # Native offline flooding demo
 
 Current scenario: a guest arrives in an unfamiliar country, has no mobile data, and discovers water leaking in the fictional apartment. The installed **Ramu Kaaka** app uses the unchanged student002 adapter with a new classification prompt and application-owned emergency guide. **No flooding retraining was performed.** This is a controlled fictional demo, not a verified real-property emergency guide or general emergency assistant.

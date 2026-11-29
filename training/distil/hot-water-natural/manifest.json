@@ -1,0 +1,18 @@
+{
+  "model": "Qwen3-1.7B",
+  "scope": "Natural wording of application-approved hot-water questions/messages; not autonomous electrical repair",
+  "rows": {
+    "train": 312,
+    "test": 39,
+    "fresh": 39
+  },
+  "labels": "Assistant-authored bounded paraphrases, not independently human-validated. Template-related splits, limited evidence of generalization.",
+  "oldObservationDataChanged": false,
+  "sha256": {
+    "input/train.jsonl": "0e22b294d0b73fccc26e4ebe4f6765deeddb81f66abe62e2a54e482d6b202776",
+    "input/test.jsonl": "c69810295b93dd358d74fad94f7a38782265242031ad7848658310b3a9a34fa1",
+    "input/job_description.json": "a2df074f42967065fade46dfbc3bae7ed4dcc7e9b576c67bffb1e6e31224df2e",
+    "input/config.yaml": "431834a029afea757445e13b7c896254b8af58b6700679ef3a137879c423246b",
+    "evaluation/fresh.jsonl": "3ae425d50d681e07f719125be0edc534ec71f48a534409e8e3928b7a56c1c2c0"
+  }
+}

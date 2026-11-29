@@ -7,7 +7,7 @@ const buttons = (...items: string[]) => [...items.map((item) => {
   return { id, label };
 }), help];
 const replies: Record<Phase, SupportReply> = {
-  start: { kind: "question", message: "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?", quickReplies: buttons("wifi:Wi-Fi isn’t working"), sourceIds: [] },
+  start: { kind: "question", message: "Hi, we’re Trinity, your stay assistants. What can we help you with?", quickReplies: buttons("wifi:Wi-Fi isn’t working"), sourceIds: [] },
   network: { kind: "question", message: "Can you see Courtyard-Guest in your device’s Wi-Fi settings?", quickReplies: buttons("yes:Yes", "no:No"), sourceIds: ["wifi.network"], stepId: "network" },
   connect: { kind: "instruction", message: "Please connect to Courtyard-Guest using the password in More details.", quickReplies: buttons("fixed:Fixed", "still_broken:Still broken"), sourceIds: ["wifi.network"], stepId: "connect" },
   power: { kind: "question", message: "Does the router beside the TV have a power light on?", quickReplies: buttons("yes:Light on", "no:Light off"), sourceIds: ["wifi.router"], stepId: "power" },
@@ -63,6 +63,11 @@ function reminder(reply: SupportReply): SupportReply {
   return structuredClone(content);
 }
 export function replyFor(state: SupportState, intent: Intent, context: ConversationContext = {}): SupportReply {
+  // Restating the problem is not another attempt or an answer to the pending
+  // check. Keep its controls without re-recording the same step.
+  if (intent === "wifi" && Object.hasOwn(replies, state.phase) && replies[state.phase].stepId) {
+    return structuredClone(context.lastGuidance?.stepId === state.phase ? context.lastGuidance : replies[state.phase]);
+  }
   if (state.phase !== "urgent") {
     const guidance = context.lastGuidance?.stepId === state.phase ? context.lastGuidance : replies[state.phase];
     if (intent === "answer") return { kind: "question", message: "What would you like to know about the apartment?", quickReplies: replies[state.phase].quickReplies, sourceIds: [] };
@@ -125,6 +130,7 @@ export function validateDecision(value: unknown, state: SupportState, context: C
 }
 
 export function advance(state: SupportState, decision: Decision): SupportState {
+  if (decision.intent === "wifi" && replies[state.phase].stepId) return structuredClone(state);
   if (conversationOnly.includes(decision.intent) && state.phase !== "urgent") return structuredClone(state);
   const reply = decision.reply;
   const phase = reply.kind === "handover" ? "handover" : target(state, decision.intent) ?? state.phase;

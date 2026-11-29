@@ -10,6 +10,15 @@ function turn(state: SupportState, intent: Intent) {
   return advance(state, decision);
 }
 describe("approved Wi-Fi procedure", () => {
+  it("keeps the unanswered check when the guest restates their Wi-Fi problem", () => {
+    for (const phase of ["network", "connect", "power", "switch", "wifi_toggle", "check"] as const) {
+      const state: SupportState = { phase, attemptedStepIds: [phase], outcomes: [] };
+      const decision = { intent: "wifi" as const, reply: replyFor(state, "wifi") };
+      expect(decision.reply.stepId).toBe(phase);
+      expect(decision.reply.kind).not.toBe("handover");
+      expect(advance(state, decision)).toEqual(state);
+    }
+  });
   it("checks a completed connection without prematurely exhausting remaining power checks", () => {
     let state = turn(turn(initialState(), "wifi"), "yes");
     state = turn(state, "done");

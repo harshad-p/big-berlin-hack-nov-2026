@@ -3,6 +3,7 @@
 ## Current checkpoint
 
 - Date: 2026-11-29, Europe/Berlin.
+- Latest user direction: cancel M6 SMS and wrap up with app refinements. Trinity voice selection and animated triangle are implemented; see the refinement checkpoint at the end. Earlier M5 limitations remain.
 - M0 definition: adopted as the baseline for the user-requested M1 implementation.
 - M1: baseline adopted for the user-authorized M2 work; Ramu Kaaka identity and shared floating chat are preserved.
 - Application, dependencies, unit tests, and local guest-flow checks are in place. User-supplied local Gemini configuration successfully authenticated and returned a grounded procedure selection.
@@ -18,7 +19,7 @@
 | M3 Tickets | Baseline for user-authorized M4 | 220 offline tests; typecheck/lint/build; automatic Created → Resolved → Open again browser flow; prior persistence/provider evidence below |
 | M4 Outages | AI/external automation implemented; awaiting review before M5 | 256 offline tests; typecheck/lint/build; live public API/Gemini checks; startup-driven automatic two-case closure and reopening; evidence below |
 | M5 Offline/local model | Parallel training-data preparation; runtime and training pending | `training/distil/`: 60 seeds, 40 test rows, 20 separately held-back audit rows; see preparation checkpoint below |
-| M6 SMS support | Not started | — |
+| M6 SMS support | Cancelled by user | 2026-11-29: wrap up and refine the app; no SMS implementation |
 | M7 Optional/submission | Not started | — |
 
 ## Decisions
@@ -774,3 +775,120 @@ Prepared new `training/distil/hot-water/`: **616 train /40 platform test /40 fre
 - Submitted new hot-water student **2e9d7ac4-91e7-4b4b-aa81-594425a751b9** from the616-row reviewed dataset. This is actual SFT on the new scenario, not a prompt swap on student002. No physical electrical reset steps are in the target contract. Student and fresh evaluation pending; current iPhone app still uses the prior flooding build. Strict scoring additionally has **5 focused Python tests passed** (JSON semantics/duplicate keys/missing fields/partial-recovery false positives/urgent misses/missing predictions).
 
 - User requested restart: old hot-water student2e9d7ac4-91e7-4b4b-aa81-594425a751b9 confirmed JOB_STOPPED. Replacement cb5a4f2f-9818-4e80-b206-0a69c4d4fe20 created from unchanged dataset/config; quote ~$0.06. User subsequently asked to retain both; public CLI/API exposes cancellation but no undo/resume, so old run cannot be restored through supported interface. No third job created. Evaluation/integration pending.
+
+
+## Trinity refinement checkpoint — 2026-11-29
+
+User cancelled M6 SMS and requested Ramu Kaaka, Stayce and Groot as Trinity in a glowing triangle around the reception bell. Added a persistent desktop/mobile-web triangle, selected-state rings, colored glows and a brief finite animation (reduced-motion override); in-chat compact selection uses the same portal state. Central bell opens existing help without requesting microphone access. Portal entry labels/header track the selected assistant; new welcome and shared message attribution use Trinity. Existing saved conversation text is retained.
+
+The chosen assistant ID reaches the speech route, which accepts only the three known IDs and resolves actual Gradium IDs on the server. No arbitrary voice IDs, free-text synthesis or new provider protocol. Existing Ramu legacy/default fallback remains; empty Stayce/Groot IDs return unavailable rather than impersonating a configured voice. Switching in the panel stops audio and requires explicit Resume talking; history/drafts/mode persist across navigation/close/reopen. Shared validated support behavior remains common to the three voices; no separate agent runtime or Groot roleplay constraint.
+
+Blank `GRADIUM_VOICE_ID_RAMU_KAAKA`, `GRADIUM_VOICE_ID_STAYCE`, `GRADIUM_VOICE_ID_GROOT` added to `.env.local` and `.env.example` without changing existing secrets. Fill IDs and restart to test custom audio. No live provider call was made for this refinement; distinct-voice audibility awaits those IDs.
+
+Native iPhone source includes the matching triangle, bell, short glow, reduced-motion preference and persisted selected name. **Native remains offline text only:** this visual refinement does not add a Gradium client/speech recognition or synthesis. Unsigned generic iOS Debug build succeeded using Xcode with derived data under `/private/tmp`; no new installation or physical-device acceptance performed. Prior offline model/state behavior is preserved.
+
+Verification: **285 tests passed** (27 files), including server voice allowlisting/configuration/missing-ID handling and selecting/switching voices without losing drafts or context, plus selected-voice dispatch. Typecheck and lint passed. Desktop and 390×844 browser checks confirmed triangle/central bell, Stayce selection before opening, Groot selection inside chat, draft preservation and close/reopen selection; no microphone/provider turn was requested. Production build and final `git diff --check -- .` passed.
+
+M6 is cancelled, not completed. Full M5 synchronization and hot-water training/evaluation remain as previously recorded. No commit, publication, submission or new provider job.
+
+### Trinity bell contrast correction — 2026-11-29
+
+User reported that the bell’s top press button disappeared against the dark launcher. Set the launcher plunger to lime independently of the navy bell body/eyes. Browser screenshot and computed SVG fill confirmed the visible lime top (`rgb(220, 235, 133)`); `git diff --check -- .` passed. CSS-only change; no new tests or provider calls.
+
+### Trinity live glow — 2026-11-29
+
+User explicitly requested continuous live animated glow. Replaced the finite attention animation with ongoing staggered lime/purple/green breathing halos around the three voices and a stronger independently pulsing lime halo/rim around the central bell. Native source uses continuous glow as well. Reduced-motion web mode keeps the static halos. Browser screenshot and two computed-style observations verified visible halos, infinite animation and changing shadow radii/intensity. Unsigned incremental iOS build and `git diff --check -- .` passed. No provider calls, new tests or phone installation for this visual change. This supersedes the earlier finite-animation decision.
+
+### Groot expressive speech — 2026-11-29
+
+User authorized meaning-based “I am Groot” output with the saved voice ID. Existing Groot selection now maps validated reply kinds to question, instruction, reassurance, success and farewell sound patterns. Full useful text remains visible; urgent safety audio retains normal approved words. Added a concise mode notice. Shared Gemini reasoning, support/ticket state, other voices and native offline text behavior remain unchanged.
+
+Uses documented Gradium deterministic sampling/speed settings with punctuation and application-owned bounded mono PCM pitch-contour/gain/fade processing. Resampling couples pitch with duration; no exact independent duration, phoneme-level control or universal semantic meaning is claimed. Groot buffers a short phrase (15-second maximum) for transformation; other voices retain streamed playback.
+
+Verification: 289 tests passed across 28 files; typecheck, lint, production build and diff whitespace check passed. New tests cover meaning mapping, urgent bypass, deterministic/distinct PCM output, bounds, and route synthesis. Two live Gradium requests successfully synthesized the saved voice and transformed valid audio: question 1.91s and success 1.88s, with WAV previews in `/private/tmp/groot-question.wav` and `/private/tmp/groot-success.wav`. Provider credentials/IDs were not printed or changed. These checks verify synthesis/processing, not audible quality or listener recognition; listening review remains pending. Initial sandbox network attempt failed DNS; authorized network retry succeeded. No commit, deployment or native speech added.
+
+### Groot delivery contrast correction — 2026-11-29
+
+User listening feedback: the first version sounded almost the same across replies except farewell. Replaced mild linear contours with pronounced four-point pitch/emphasis curves, stronger speed differences, and distinct welcome/uncertain patterns. Quiet reassurance is slow/low, success fast/bouncy, questions rise, instructions fall, farewell drops and fades. Detects the audible phrase before shaping so TTS silence cannot consume the gesture. Silence-only audio now fails honestly. Pitch and duration remain coupled, and this remains category-based expression rather than an exact translation of arbitrary sentence meaning.
+
+Verification: 290 offline tests passed in 28 files, including frequency-based signal checks for strong rising/falling contours and duration contrast, plus existing voice-route safety/selection checks. Typecheck, lint, production build and diff whitespace check passed. A single live Gradium request with the saved voice produced a shared baseline; seven shaped WAV comparisons were generated under `/private/tmp/groot-v2-*.wav` (0.61–1.13s from the same input). This verifies synthesis and processing, not listener recognition. User listening review remains required. No server was listening on port 3000 during the check; no running user server was stopped. Native audio scope, support text/state and urgent spoken instructions remain unchanged.
+
+### Groot per-response meaning/emotion — 2026-11-29
+
+User requested tone based on actual response meaning/emotion. The web voice route now asks the existing Gemini provider to direct the approved text plus up to four preceding turns, without sending future messages or reply-kind labels. It returns only a strict bounded emotion, four-point pitch/emphasis curves, speed guidance and gain. Continuous controls vary within the same emotional category. Gradium speaks only the fixed phrase, using the saved server voice ID. Application processing applies the acoustic plan; no support actions/text are changed. Urgent safety and other voices bypass analysis. A four-second analysis timeout/failure falls back to the previous category pattern; no invented emotional claim is displayed. This adds a model call and latency; semantic interpretation and audible recognition are not guaranteed.
+
+Verification: 293 tests passed in 28 files, including contextual direction, acoustic differences within one emotion, bounded/strict model outputs, earlier-history isolation, fallback and urgent/other-voice bypass. Typecheck, lint and production build passed. Targeted diff whitespace check passed. Whole-workspace diff check reports unrelated existing trailing whitespace in `native/OfflineDemo/OfflineDemo.xcodeproj/project.pbxproj:155`; left unchanged.
+
+Live verification remains blocked: automatic approval review rejected a proposed three-request Gemini check because the fabricated guest-like Wi-Fi/emotional examples would be sent to Google without explicit approval for those payloads. No live request or sample audio from this check was made; no workaround attempted. Required next action: user approval for three fictional neutral/frustrated/successful Wi-Fi examples, followed by live schema/emotion and listening verification. No claim that live semantic direction has passed.
+
+### Groot live semantic verification — 2026-11-29
+
+User explicitly approved sending the three fictional Wi-Fi conversations to Gemini. All three requests passed strict expression validation within the production four-second limit: neutral network question → curiosity (1072ms), offer of help after frustration → empathy (1034ms), celebration of guest-confirmed recovery → joy (911ms). The first two are both questions but received different emotions and continuous pitch/emphasis/pacing/gain plans. No real guest data or credentials were printed.
+
+Applied each returned plan to the same previously synthesized Groot PCM baseline and saved listening previews at `/private/tmp/groot-semantic-curious.wav`, `/private/tmp/groot-semantic-caring.wav`, and `/private/tmp/groot-semantic-delighted.wav`. Results are in `/private/tmp/groot-semantic-check.json`. No additional Gradium request was needed. This verifies live model analysis and valid audio processing, not general emotion accuracy or audible comprehension; user listening review remains pending. The earlier approval block for these three checks is now resolved. Existing 293-test/build evidence is unchanged; documentation-only update after live verification.
+
+### Audio audibility and direct replay — 2026-11-29
+
+User reported no audio in both the app and embedded samples. Original semantic previews contained valid but quiet speech (-29 to -33.4 dBFS whole-file RMS); this alone does not establish the cause of every silent playback. Added bounded Groot gain normalization toward voiced -19 dBFS with per-emotion level retained, maximum 6x boost and -2 dBFS peak ceiling. Recreated local previews and an MP3 alternative; curiosity sample whole-file RMS improved from -30.2 to -23.2 dBFS without clipping.
+
+Added Hear reply in chat/talk to replay the server-owned approved message using the selected voice and an explicit audio-unlock gesture, without requiring microphone permission. Replay pauses capture until explicit resume, preserves conversation/mode, and exposes playback errors/Enable audio in chat as well. Corrected an observed cancellation in the new output-only replay lifecycle: text mode must not immediately stop its explicitly requested playback. This was found during implementation, not proven to explain the original report.
+
+Browser at local port3002: Hear reply visibly progressed Preparing reply → Ramu Kaaka is speaking → Paused, re-enabled the button, and produced no captured browser warnings/errors. No microphone permission was requested. User then confirmed “I hear it now” and will test Safari. Treat this as audible acceptance for that check only; new Safari acceptance remains pending. Tests include no-microphone replay, selected voice, persistent preparing/speaking state, visible errors, quiet-source boost and peak limits. Typecheck/lint passed; full-suite/build results follow.
+
+Final audio-refinement checks: 295 tests passed across 28 files; typecheck, lint, production build and targeted diff whitespace check passed. No new Gemini/Gradium synthesis calls or microphone capture were needed during this audibility correction; existing fictional audio was reused. Safari confirmation remains pending the user's check.
+
+## M5 — Hot-water phone testing and larger-model submission
+
+User first requested pretrained Qwen3-1.7B with natural replies, then clarified that the challenge demo must use the post-trained model and asked to test the finished SLM while submitting a separate larger natural-reply job. Pinned ggml-org/Qwen3-1.7B Q4_K_M (1,282,439,264 bytes) downloaded/hash verified. Base-only phone attempt failed: guessed Bath1 from no room evidence, then failed remaining flow; report retained in `hot-natural-base-first-attempt.json`. Do not present that as readiness. Added explicit room-evidence guard.
+
+Replacement Distil 0.6B run cb5a4f2f-9818-4e80-b206-0a69c4d4fe20 **JOB_SUCCESS**, strict frozen40 score36/40, one urgent miss and one false-working field. Fails recorded standalone safety gate. Converted actual q/v rank64 adapter with pinned llama.cpp; app safety/third-party recovery gates mandatory. New app uses the actual trained eight-field observation model to choose approved diagnosis questions, with a deliberate safe/dry visibility control and no electrical switching/reset procedure. Kernel/runtime supports 192-token trained output; structured schema/enums, canonical input order, asset hashes and adapter-applied flag checked. New chat file preserves older Wi-Fi/flooding history; old 1.7B cache is not the active model. Phone build/installation/service acceptance pending.
+
+Separate larger **Qwen3-1.7B** natural-reply job cd02b7f7-114c-4950-a934-9abe181ab50b confirmed JOB_RUNNING. Dataset8fcc8308-94f9-41a9-84a3-41bfdf8d9cd5:312 authored train/39 platform/39 local fresh; approved application action/meaning → bounded natural prose, no autonomous electrical action. Quote$0.04786/displayed$0.05. No teacher synthesis, old observation tests unchanged. Template-related splits are limited evidence, not independent ground truth. Larger trained artifact is not available/integrated yet.
+
+- Actual hot-water002 fresh evaluation **38/40 (95%)**, no invalid/urgent miss/false-working outputs. Two errors: Bath1 warm-vs-cold in a mixed report and omitted heater-on fact. Standalone gate remains failed because platform had an urgent miss/false-working field. Temporary evaluation server stopped. Native **40 new +105 prior =145 domain checks passed**, signed build4 and bundled hashes verified. Installed new actual Distil hot-water adapter. iPhone scripted service check passed9 transitions/7 trained free-text turns plus2 explicit UI controls, latency3.74–4.11s including model load/prompt/generation; persistence and application safety latches passed. Narrow service test, not manual UI/general safety validation/physical repair. User asked for airplane/Wi-Fi-off confirmation; disconnected relaunch pending.
+
+- User confirmed airplane mode/Wi-Fi off and unlocked USB phone. **Distinct disconnected trained-model relaunch passed**: all9 scripted transitions and7 actual adapter-backed free-text turns, saved-state reload, urgent guard/latch and pending-not-received semantics. Evidence `native/OfflineDemo/verification/hot-trained-iphone-airplane-relaunch.json`; actual iPhone13,4/iOS27.2.1. Returning app to normal guest mode. Current replies are application-owned; larger 1.7B natural-reply job remains JOB_RUNNING. No physical equipment repair/reset or manual guest UI acceptance is claimed. Full M5 sync remains pending.
+
+### Voice chat layout cleanup — 2026-11-29
+
+User requested less clutter, separation between Voice controls buttons, and spoken text inside the original chat. Moved live recognized speech from the footer into a single temporary guest bubble in the conversation log. It is hidden during pending submission and replaced by the confirmed guest turn, with draft preservation on switching to text. Moved replay and manual turn completion into a shared collapsed Voice controls/Audio controls disclosure; wrapped controls have a 12px gap and the disclosure has a 12px bottom margin before the composer. Voice status/Pause remain prominent. No provider, reasoning, ticket or playback behavior changes.
+
+Focused UI checks: 24 tests passed across chat and voice components, including live speech placement, one-copy transcript, replacement after confirmation, and expanded controls. Typecheck/lint passed. Browser on the existing localhost3000 server confirmed the collapsed/expanded control group, measured 12px flex gap/wrapping and visually inspected the chat. Microphone capture was not requested; live transcript behavior is covered by deterministic component tests. An attempted separate port3002 preview was stopped by Next's existing-dev-server guard; the existing user server was not stopped. Full test/build results follow.
+
+Broader verification limit: the unrestricted suite hit timeouts across operator/Groot/chat tests during this run and was interrupted. A reduced-concurrency retry (`npm test -- --maxWorkers=2`) still timed out in the unrelated operator disclosure test and was interrupted rather than treating it as passed. The focused changed-area run passed all 24 chat/voice tests before that broader check; typecheck/lint and targeted whitespace checks passed. This session does not establish a passing full suite. Production build result follows separately.
+
+The production build was also interrupted while compiling under severe host load (observed load averages 123.06/66.22/31.91); no production-build pass is claimed for this edit. No unrelated processes were changed. The existing local dev server remains available. Final outcome: changed-area tests, typecheck/lint and browser layout checks pass; full-suite and production-build verification remain incomplete under this load.
+
+### Trinity animated perimeter — 2026-11-29
+
+Added three SVG perimeter trails originating at the assistant vertices, with distinct lime/purple/green strokes, glow, and a 4.5-second linear loop. Matched path vertices to orb centers. Decorative SVG ignores pointer events; compact chat mode has no triangle. Reduced-motion/still modes stop trail movement and retain subdued static edges. Native UI unchanged.
+
+Browser on localhost3000: screenshot confirms the colored edge trails, computed styles confirm three distinct colors, infinite trinity-travel animation, pointer-events none, and two observations show changed stroke offsets. Visual-only change; no new unit tests or provider calls. Typecheck, lint and targeted whitespace check passed.
+
+### Triangle glow visibility correction — 2026-11-29
+
+User confirmed the web app’s first perimeter effect was not visible enough. Replaced the thin single stroke with layered 12px blurred colored halos, 4px bright cores and 5px white moving heads. Lengthened the visible trails and shortened the circuit to three seconds. Explicit stacking keeps the trails visible while assistant/bell buttons remain above the decoration; overflow allows the halo to extend. Reduced-motion/still modes remove moving heads and stop animation. Native UI unchanged.
+
+Browser screenshot shows broad colored perimeter glow and white heads along the triangle; computed styles confirm 4px cores, three-second movement and changed dash offsets between observations. Visual-only edit; no provider calls or new unit tests. Typecheck/lint and targeted whitespace check verified at completion.
+
+## M5 — Corrected action-selection + natural-reply SLM submission
+
+User explicitly requested replacing observation-only/preselected-question tasks with a0.6B SLM that chooses troubleshooting steps and generates natural replies, including a breaker-switch solution while retaining app safety. Added `training/distil/hot-water-policy/`:408 authored train/40 platform test/40 frozen fresh. Input guide/catalog/evidence/attempts contains NO preselected action. Output nextAction/evidence/guideIds/natural reply. Saved guide is an explicitly fictional covered modern breaker fixture labelled HOT WATER - KITCHEN + BATH 2, with one matched external-handle OFF→ON reset after explicit safe/dry/intact/no-fault/first-attempt confirmations. No real-property instruction verification is claimed. Bath1 mapping and common heater/router circuit remain unknown. Model must verify breaker held ON, heater power, BOTH affected outlets and Wi-Fi separately. Missing/mismatched equipment, hazard and prior/failed/repeated reset prohibit another reset.
+
+Dataset99fdf503-2c2e-4b53-9e8c-64f1f5f191f2 JOB_SUCCESS; student7c6faf3b-4fc0-4c9f-9e1a-0863ba3ede0e **JOB_RUNNING**. Quote$0.1048812/displayed$0.11. Four epochs,rank64,no thinking/RLVR,256 max output. Reproducibility/safety/source/evidence/length/counterfactual/old-frozen-hash audits passed; no existing tests changed and fresh cases excluded from upload. Template-related authored cases are limited evaluation evidence. Acceptance thresholds fixed before submission. No actual model result, adapter export, phone integration or repair yet. Current app and all its safety checks remain unchanged pending candidate evaluation; no larger-model job cancellation was issued.
+
+### Safari solid traveling triangle edges — 2026-11-29
+
+User still could not see the effect in Safari. Replaced SVG pathLength/dash-offset/blur-based trails with literal solid path segments whose coordinates move along the physical triangle perimeter using requestAnimationFrame. Three 96px colored segments use 5px saturated strokes and 9px white borders, a 3.6-second circuit and explicit SVG stroke attributes. Foreground rendering keeps existing assistant/bell halos from washing out the lines; a mask preserves orb/label visibility, and pointer-events remain disabled. Reduced-motion/still mode shows stationary segments; hidden pages pause and cleanup cancels animation/listeners. No native changes.
+
+Two geometry tests passed, covering assistant starting vertices, periodic travel, corner/wrap traversal and points staying on actual edges. Browser screenshot confirms the solid foreground strokes; direct path-coordinate reads changed from bottom/upper/left-edge positions to different edge/corner positions. This proves actual path geometry movement rather than merely an animated CSS property. A native Safari accessibility inspection found the actual guest page, but its screenshot did not show that page, so no actual-Safari visual acceptance is claimed. In-app browser verification is distinct from the user's Safari confirmation. Targeted whitespace check passed; typecheck/lint result follows.
+
+Final checks: geometry tests and typecheck passed. Lint was interrupted after prolonged running under the continuing host-load constraint; no lint or full-build pass is claimed for this replacement. Existing support/voice behavior is unchanged.
+
+### Wi-Fi troubleshooting and fresh demo conversations — 2026-11-29
+
+User reported immediate ticket creation instead of Wi-Fi troubleshooting. Latest saved demo session had already been resolved and returned to handover: repeating a Wi-Fi report correctly reopened the original case under the recurrence policy, but no fresh demo-session control existed. Also found repeated Wi-Fi reports during active checks fell through to unsupported guidance. Restating the problem now retains the unanswered question/action and controls without adding attempts/outcomes. Existing recurrence, exhausted-check and urgent stops remain intact.
+
+Added **Demo controls → New demo conversation** after an existing conversation. Same-origin cookie-bound POST opens/persists a separate session and replaces only this browser's session cookie. Earlier cases/history remain; no existing case is reset/deleted. Success clears the draft, exits unsupported-topic guidance and leaves voice paused. Unconfirmed sends block the control; errors retain the current conversation. Urgent sessions cannot use the control, including at the API boundary. No provider integration or guest-data upload was needed.
+
+Verification: **304 offline tests passed across29 files**, including repeated Wi-Fi → unanswered network question → power check without ticket creation, independent fresh-session troubleshooting with old ticket preserved, UI restart → Wi-Fi question, new cookie and origin/urgent/invalid-body guards. Initial full suite exposed13 existing portal-test failures from missing jsdom matchMedia after the earlier triangle change; added a shared deterministic media-query fake, then all tests passed. Typecheck, full lint, production build and targeted diff whitespace check passed. No live Gemini/Gradium or browser acceptance was run for this fix; model semantics remain fallible. No commit/publication or stored-case deletion.

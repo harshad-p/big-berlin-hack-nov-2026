@@ -86,19 +86,17 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Evaluation: held-out accuracy, unsupported-case handling, latency, model size, device/runtime details; report actual measurements.
 - Offline voice is deferred. Online Gradium voice remains available when connected.
 
-## M6 — SMS support
+## M6 — SMS support — cancelled
 
-- Add two-way Vonage SMS using the existing Gemini support service, approved apartment guidance, and ticket lifecycle.
-- Support basic phones and guests without Wi-Fi/mobile data. SMS still requires cellular SMS service; our backend needs internet access.
-- Provision an SMS-capable number and inbound webhook; verify country coverage, account restrictions, and credits before the live demo.
-- Bind the conversation to an authorized stay before revealing apartment-specific information. A sender number alone is not proof of stay authorization.
-- Keep replies to one short question or action; replace buttons with numbered choices while accepting natural-language replies.
-- Preserve attempted steps and handover context; connect app and SMS sessions only after verified stay association.
-- Deduplicate inbound webhook retries and track outbound delivery separately from issue status. Provider acceptance is not confirmation of delivery.
-- Acceptance: a guest using only SMS can troubleshoot, request human help, and confirm resolution of their own ticket without opening the app. Failed delivery never silently resolves a case.
-- Unit tests: stay authorization, session isolation/linking, numbered and free-text replies, concise SMS formatting, duplicate/out-of-order messages, delivery failures, and guest-confirmed ticket resolution.
-- Manual check: real inbound SMS → Gemini → outbound SMS on a phone with mobile data disabled; unresolved case → ticket → guest confirms fixed. Record actual delivery results.
-- SMS conversation alone does not satisfy Vonage’s separate 2FA challenge.
+User removed SMS from scope on 2026-11-29. Do not implement Vonage SMS or provision a number/webhook. Wrap up through targeted app refinements; outstanding M5 work is not implicitly complete.
+
+## Trinity refinement — 2026-11-29
+
+- Three selectable assistant voices: Ramu Kaaka, Stayce and Groot, arranged around a central reception bell. Shared conversation, guidance and support state; no separate agent runtime. Groot expressive speech now transforms ordinary audio only; full support wording stays visible and urgent speech stays normal.
+- Subtle colored glows and a short attention animation; reduced-motion support. Mobile web and native iPhone triangle design.
+- Server-only blank Gradium voice IDs for all three in `.env.local` and `.env.example`. Preserve the existing Ramu fallback; unconfigured new voices fail honestly and retain text.
+- Native offline app receives the visual/selection refinement only; it has no Gradium network client or offline speech capability.
+- Verify selection/context preservation, server voice-ID allowlist, existing checks, responsive UI and native compilation. Custom audio acceptance waits for the user's IDs.
 
 ## M7 — Optional extensions and submission readiness
 
@@ -126,3 +124,17 @@ Prioritize the native offline Wi-Fi demo with student002 and application safety 
 ### M5 scenario change — flooding
 
 User approved replacing the Wi-Fi demonstration with fictional leak containment after first arrival without mobile data. Retain current weights and defer retraining. Test prompt transfer explicitly; require application-controlled dry-route/electrical checks and deliberate exact-valve confirmation before instruction. Preserve pending report/history; label containment separately from repair. Real property instructions and full backend sync remain outside the controlled demo.
+
+Trinity glow update (2026-11-29): user explicitly requested live animated glow, superseding the finite attention animation. Bell and assistant halos now pulse continuously; reduced-motion mode retains a steady glow.
+
+### Groot expressive speech — 2026-11-29
+
+User authorized meaning-based Groot output using their saved voice ID. Reuse validated reply kinds for explicit sound patterns, including separate welcome and uncertainty patterns; preserve support text, reasoning, actions and urgent safety speech. Verify semantic mapping, PCM transformation bounds, voice-route isolation and existing checks. Listener recognition/audibility is a separate acceptance check; do not claim precise semantic translation from acoustic variation.
+
+### Groot semantic delivery refinement — 2026-11-29
+
+User requested actual meaning/emotion rather than reply kind. Add bounded Gemini delivery analysis over the approved response and earlier context, using per-response continuous sound controls. Keep urgent bypass, deterministic fallback, shared text/state and other voices. Unit tests cover schema/control limits, contextual analysis, varied contours within one emotion, fallback and urgent/other-voice bypass. Live semantic checks require separate recorded evidence.
+
+### M5 corrected policy training — 2026-11-29
+
+User authorized a0.6B model that chooses grounded troubleshooting actions and writes natural replies, including one appropriate breaker reset in the fictional saved guide. Train/evaluate action selection plus prose rather than only extracting labels or rephrasing an app-selected question. Keep hard application prerequisites, exact equipment confirmation, persisted one-attempt limit, hazard stops, failed/repeated-trip stop and independent service verification. Do not change the current app before the candidate is evaluated; preserve earlier held-out sets. Submission is not model or full-M5 acceptance.

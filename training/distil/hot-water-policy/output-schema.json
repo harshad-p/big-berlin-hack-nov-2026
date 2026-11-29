@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nextAction",
+    "evidence",
+    "guideIds",
+    "reply"
+  ],
+  "properties": {
+    "nextAction": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guideIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reply": {
+      "type": "string"
+    }
+  },
+  "applicationRequirements": [
+    "Validate nextAction against constant catalog",
+    "Validate all equipment/safety/attempt prerequisites independently",
+    "Validate full generated prose against action and guide",
+    "Persist reset attempt before displaying instruction",
+    "Never infer repair or support receipt from proposal alone"
+  ]
+}

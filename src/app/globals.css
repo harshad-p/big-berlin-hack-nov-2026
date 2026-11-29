@@ -89,6 +89,7 @@ dd { margin: 0; }
 .ramu-bell { display: block; width: 40px; height: 40px; flex-shrink: 0; color: var(--navy); overflow: visible; }
 .chat-launcher .ramu-bell { width: 36px; height: 36px; color: var(--lime); }
 .chat-launcher .ramu-bell .bell-body { color: var(--navy); }
+.chat-launcher .ramu-bell .bell-plunger { color: var(--lime); }
 .chat-launcher:active .bell-plunger { transform: translateY(3px); }
 .chat-launcher:active .bell-body { transform: translateY(1px); }
 .bell-body { transform-origin: 32px 48px; }
@@ -183,13 +184,13 @@ dd { margin: 0; }
 .voice-dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #a3a3a3; }
 .voice-indicator[data-state="listening"] .voice-dot { background: #47732d; box-shadow: 0 0 0 5px #dceb8570; }
 .voice-pause { flex-shrink: 0; padding: 8px 12px; font-size: .8125rem; }
-.voice-options { margin: 8px 0 0; font-size: .75rem; color: var(--muted); }
+.voice-options { margin: 8px 0 12px; font-size: .75rem; color: var(--muted); }
 .voice-options summary { min-height: 32px; display: list-item; cursor: pointer; padding: 6px 0; }
-.voice-options button { margin-top: 6px; font-size: .8125rem; }
+.voice-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0 4px; }
+.voice-actions button { margin: 0; min-height: 40px; font-size: .8125rem; }
 .voice-notice { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff4e2; }
 .voice-notice p { margin: 0; font-size: .8125rem; }
 .voice-notice button { margin-top: 8px; font-size: .8125rem; }
-.voice-transcript { padding: 12px; background: var(--canvas); border-radius: 12px; margin: 8px 0; max-height: 100px; overflow-y: auto; overflow-wrap: anywhere; }
 .support-entry-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
 .support-entry-actions button { margin: 0; padding: 12px; border-radius: 14px; font-size: .875rem; }
 .guide-aside .support-entry-actions { grid-template-columns: 1fr; }
@@ -261,3 +262,38 @@ dd { margin: 0; }
 .individual-requests > h2 { margin: 6px 0 0; font-size: 1.15rem; }
 .individual-count { color: var(--muted); font-weight: 400; }
 @media (max-width: 480px) { .incident-group-header { padding: 18px; } .incident-members { padding: 10px; gap: 12px; border-left-width: 3px; } .incident-members .operator-ticket { padding: 16px; } }
+
+/* Trinity: three voices, one shared stay conversation. */
+.trinity-launcher { position: fixed; right: 24px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; width: 240px; padding: 14px 0 10px; border: 1px solid #ffffffd9; border-radius: 28px; background: #fffffff2; box-shadow: 0 8px 40px #00091d18; backdrop-filter: blur(16px); text-align: center; }
+.trinity-caption { font-size: .58rem; letter-spacing: .14em; font-weight: 700; color: var(--muted); }
+.trinity-hint { display: block; font-size: .68rem; color: var(--muted); padding: 0 8px; }
+.trinity { position: relative; height: 210px; width: 240px; isolation: isolate; }
+.trinity-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
+.trinity-links .trinity-outline { fill: none; stroke: #c0c5cb; stroke-width: 2; }
+.trinity-assistant { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 5px 0; border: 0; background: transparent; color: var(--navy); font-size: .7rem; font-weight: 600; }
+.trinity-assistant:hover:not(:disabled) { background: transparent; }
+.trinity-ramu { --glow-color: #bbd63c; top: 0; left: 74px; }
+.trinity-stayce { --glow-color: #ad88ff; top: 136px; left: 0; }
+.trinity-groot { --glow-color: #47c99a; top: 136px; right: 0; }
+.trinity-orb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ffffff, var(--voice-color) 65%); color: var(--navy); border: 2px solid white; box-shadow: 0 0 9px 3px var(--glow-color), 0 0 24px 7px color-mix(in srgb, var(--glow-color) 45%, transparent), inset 0 -3px 6px #00091d12; font-size: 1rem; transition: box-shadow .2s, transform .2s; animation: trinity-glow 2.8s ease-in-out infinite; }
+.trinity-stayce .trinity-orb { animation-delay: -.9s; }
+.trinity-groot .trinity-orb { animation-delay: -1.8s; }
+.trinity-assistant[aria-pressed="true"] .trinity-orb { outline: 2px solid var(--navy); outline-offset: 3px; }
+.trinity-assistant:hover .trinity-orb { transform: translateY(-3px); }
+.trinity-center { position: absolute; z-index: 2; top: 84px; left: 84px; }
+.trinity .chat-launcher { position: static; width: 72px; height: 72px; display: grid; place-items: center; padding: 12px; border-radius: 50%; background: var(--navy); border: 1px solid var(--lime); box-shadow: 0 0 9px 3px #dceb85, 0 0 26px 10px #bbd74280, 0 0 46px 16px #dceb8540; animation: trinity-bell-glow 3.2s ease-in-out infinite; }
+.trinity .chat-launcher .ramu-bell { width: 44px; height: 44px; filter: drop-shadow(0 0 3px #dceb85a0); }
+.trinity-compact { width: auto; height: auto; display: flex; justify-content: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+.trinity-compact .trinity-assistant { position: static; width: auto; flex: 1; flex-direction: row; justify-content: center; gap: 7px; font-size: .68rem; min-height: 44px; border-radius: 12px; }
+.trinity-compact .trinity-orb { width: 26px; height: 26px; font-size: .7rem; animation: none; flex-shrink: 0; }
+.trinity-compact .trinity-assistant[aria-pressed="true"] { background: #f3f3f3; }
+.trinity-still .trinity-orb { animation: none; transition: none; }
+@keyframes trinity-glow { 50% { box-shadow: 0 0 13px 5px var(--glow-color), 0 0 36px 13px color-mix(in srgb, var(--glow-color) 65%, transparent), inset 0 -3px 6px #00091d12; } }
+@keyframes trinity-bell-glow { 50% { box-shadow: 0 0 15px 6px #dceb85, 0 0 38px 17px #bbd742a0, 0 0 60px 23px #dceb8550; } }
+@media (max-width: 760px) {
+  .trinity-launcher { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); transform: scale(.82); transform-origin: bottom right; }
+  .portal-footer { padding-bottom: 235px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trinity *, .trinity *::before, .trinity *::after { animation: none !important; transition: none !important; transform: none !important; }
+}

@@ -19,12 +19,26 @@ function transport() {
 }
 
 describe("guest chat interactions", () => {
+  it("opens a fresh demo conversation from an old case and restores Wi-Fi checks", async () => {
+    const user = userEvent.setup();
+    const oldReply = replyFor({ ...initialState(), phase: "handover" }, "human");
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ ...nextView, reply: oldReply }))
+      .mockResolvedValueOnce(Response.json(initial)).mockResolvedValueOnce(Response.json(nextView));
+    vi.stubGlobal("fetch", fetcher);
+    render(<Chat mode="text" />);
+    await user.click(await screen.findByText("Demo controls"));
+    await user.click(screen.getByRole("button", { name: "New demo conversation" }));
+    await user.click(await screen.findByRole("button", { name: "Wi-Fi isn’t working" }));
+    expect(await screen.findByRole("button", { name: "Yes" })).toBeEnabled();
+    expect(JSON.parse(fetcher.mock.calls[1][1]?.body as string)).toEqual({ action: "new_demo_conversation" });
+    expect(JSON.parse(fetcher.mock.calls[2][1]?.body as string)).toMatchObject({ revision: 0, quickReplyId: "wifi" });
+  });
   it("introduces Ramu Kaaka once and preserves the chat when its greeting is stopped", async () => {
     const fetcher = transport();
     const { rerender } = render(<Chat mode="text" />);
-    expect(await screen.findByText("Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?")).toBeVisible();
+    expect(await screen.findByText("Hi, we’re Trinity, your stay assistants. What can we help you with?")).toBeVisible();
     expect(screen.getByRole("heading", { name: "Ramu Kaaka" })).toBeVisible();
-    expect(screen.getByRole("article", { name: "Ramu Kaaka" })).toBeVisible();
+    expect(screen.getByRole("article", { name: "Trinity" })).toBeVisible();
     rerender(<Chat mode="text" active={false} />);
     expect(document.querySelector(".ramu-bell.is-greeting")).not.toBeInTheDocument();
     rerender(<Chat mode="text" active />);

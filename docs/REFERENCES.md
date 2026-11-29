@@ -122,3 +122,19 @@ Reviewed [London Fire Brigade flood guidance](https://www.london-fire.gov.uk/saf
 ### Hot-water task retraining — 2026-11-29
 
 Rechecked official Distil [configuration](https://www.distillabs.ai/docs/reference/config/) and [CLI](https://www.distillabs.ai/docs/reference/cli/) before the new structured observation task. Source topology is user-provided Kitchen/Bath2 hot-water connection only, not a verified heater/router power circuit. [Electrical Safety First flood guidance](https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood) supports stopping for water in a fusebox/arcing/overheating. Manufacturer troubleshooting is equipment-specific; no unprovided heater manual or breaker reset sequence was adopted. Training targets observations and safe stopping, not live electrical inspection or resetting.
+
+### Groot expressive speech — 2026-11-29
+
+Rechecked [Gradium Voice Settings](https://docs.gradium.ai/guides/voice-settings): `temp` and `padding_bonus` are documented synthesis controls; lower padding is faster, higher padding is slower. Arbitrary numeric pitch contours and exact duration are not documented controls. The application applies its own bounded PCM resampling/gain after synthesis, coupled pitch/time changes, using existing validated reply types. This is unrelated to offline Phonon scope.
+
+### Groot per-response semantic direction — 2026-11-29
+
+Rechecked [Gemini structured output](https://aistudio.google.com/docs/structured-output) and [Gradium Voice Settings](https://docs.gradium.ai/guides/voice-settings). Reuse the existing server Gemini REST transport for bounded acoustic data; local schema validation is still required and does not prove the inferred emotion is correct. Gradium receives only I am Groot punctuation and documented sampling/speed controls, while application PCM processing implements the model’s bounded pitch/emphasis/gain plan. Conversation context is sent to Gemini only through the server; no new provider or voice ID is introduced.
+
+### Hot-water natural reply trial — 2026-11-29
+
+[Qwen3-1.7B model card](https://huggingface.co/Qwen/Qwen3-1.7B), [runtime publisher GGUF](https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF) and [Distil catalog](https://www.distillabs.ai/docs/reference/supported-models/) inspected. Qwen supports non-thinking conversational generation; this does not establish grounded appliance troubleshooting. Pinned GGUF and official Apache license recorded in native verification manifest. Distil lists Qwen3-1.7B as supported; separate authored natural-reply dataset/job submitted at user's request. Phone base trial and actual trained-model integration are distinct; see progress.
+
+### Corrected policy/reset fixture — 2026-11-29
+
+Rechecked [Distil configuration](https://www.distillabs.ai/docs/reference/config/) for the direct authored-reference Qwen3-0.6B run. [UCL trip-switch guidance](https://www.ucl.ac.uk/study/sites/study/files/how_to_guide_-_trip_switches.pdf) illustrates equipment-specific reset procedures and checking for obvious faults first; it does not verify the apartment equipment. The new guide's label/covered breaker/OFF→ON sequence are explicitly staged fictional facts, not manufacturer/host certification for an actual property. Previously inspected Electrical Safety First wet-electrical/overheating stop guidance remains applicable.

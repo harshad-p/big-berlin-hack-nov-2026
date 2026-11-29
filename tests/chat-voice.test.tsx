@@ -31,7 +31,7 @@ describe("persistent communication modes", () => {
     await user.click(await screen.findByRole("button", { name: "Talk to Ramu Kaaka" }));
     finishTurn("okay bye");
     await screen.findByText(farewell.message);
-    expect(fake.speak).toHaveBeenCalledWith("bye");
+    expect(fake.speak).toHaveBeenCalledWith("bye", "ramu");
     act(() => fake.events!.state("idle"));
     expect(fake.start).toHaveBeenCalledOnce();
     expect(screen.getByRole("status")).toHaveTextContent("Talk finished");
@@ -73,7 +73,7 @@ describe("persistent communication modes", () => {
     await screen.findByText(reply.message);
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(JSON.parse(fetcher.mock.calls[1][1].body)).toMatchObject({ message: "Wi-Fi failed", channel: "voice", revision: 0 });
-    expect(fake.speak).toHaveBeenCalledWith("reply");
+    expect(fake.speak).toHaveBeenCalledWith("reply", "ramu");
     expect(fake.start).toHaveBeenCalledOnce();
     act(() => fake.events!.state("speaking"));
     expect(fake.start).toHaveBeenCalledOnce();
@@ -141,4 +141,67 @@ describe("persistent communication modes", () => {
     expect(screen.getByRole("button", { name: "Resume talking" })).toBeVisible();
     expect(screen.getByText("Voice conversation")).toBeVisible();
   });
+});
+
+it("changes the voice without losing a draft or conversation and requires explicit resume", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(initial)).mockResolvedValueOnce(Response.json(next)));
+  const user = userEvent.setup(); const { rerender } = render(<Chat />);
+  await user.click(await screen.findByRole("button", { name: "Chat with Ramu Kaaka" }));
+  await user.type(screen.getByRole("textbox"), "My Wi-Fi");
+  await user.click(screen.getByRole("button", { name: "Choose Stayce" }));
+  expect(screen.getByRole("heading", { name: "Stayce" })).toBeVisible();
+  expect(screen.getByRole("textbox")).toHaveValue("My Wi-Fi");
+  expect(fetch).toHaveBeenCalledOnce();
+  await user.click(screen.getByRole("button", { name: "Switch to voice" }));
+  act(() => fake.events!.state("speaking"));
+  await user.click(screen.getByRole("button", { name: "Choose Groot" }));
+  expect(screen.getByRole("button", { name: "Resume talking" })).toBeVisible();
+  rerender(<Chat active={false} />); rerender(<Chat active />);
+  expect(screen.getByRole("button", { name: "Choose Groot" })).toHaveAttribute("aria-pressed", "true");
+  await user.click(screen.getByRole("button", { name: "Resume talking" }));
+  expect(screen.getByRole("heading", { name: "Groot" })).toBeVisible();
+  expect(screen.getByText("Groot speaks in tones. Read the answer below. Safety replies use normal words.")).toBeVisible();
+  finishTurn("Wi-Fi failed");
+  await screen.findByText(reply.message);
+  expect(fake.speak).toHaveBeenCalledWith("reply", "groot");
+});
+
+it("replays the approved reply in chat using the selected voice without opening the microphone", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(initial)));
+  const unlock = vi.spyOn(replyAudio, "unlock").mockResolvedValue(true);
+  const user = userEvent.setup(); render(<Chat />);
+  await user.click(await screen.findByRole("button", { name: "Chat with Ramu Kaaka" }));
+  await user.click(screen.getByRole("button", { name: "Choose Groot" }));
+  await user.click(screen.getByText("Audio controls"));
+  await user.click(screen.getByRole("button", { name: "Hear reply" }));
+  await waitFor(() => expect(fake.speak).toHaveBeenCalledWith("intro", "groot"));
+  expect(unlock).toHaveBeenCalledOnce();
+  expect(screen.getByRole("button", { name: "Hear reply" })).toBeDisabled();
+  act(() => fake.events!.state("speaking"));
+  expect(screen.getByRole("button", { name: "Hear reply" })).toBeDisabled();
+  expect(fake.start).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Chat mode" })).toHaveAttribute("aria-pressed", "true");
+  act(() => { fake.events!.state("idle"); fake.events!.warning("Sound is unavailable. You can read the reply above."); });
+  expect(screen.getByRole("alert")).toHaveTextContent("Sound is unavailable");
+  expect(screen.getByRole("button", { name: "Enable audio" })).toBeVisible();
+  unlock.mockRestore();
+});
+
+ it("shows live speech once in the conversation and replaces it with the confirmed message", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json(initial)).mockResolvedValueOnce(Response.json(next)));
+  const user = userEvent.setup(); render(<Chat />);
+  await user.click(await screen.findByRole("button", { name: "Talk to Ramu Kaaka" }));
+  act(() => { fake.events!.state("listening"); fake.events!.transcript("Wi-Fi failed"); });
+  const transcript = screen.getByRole("article", { name: "Your transcript" });
+  expect(screen.getByRole("log", { name: "Chat messages" })).toContainElement(transcript);
+  expect(transcript).toHaveTextContent("Wi-Fi failed");
+  expect(screen.getAllByText("Wi-Fi failed")).toHaveLength(1);
+  expect(screen.getByRole("button", { name: "Hear reply" })).not.toBeVisible();
+  await user.click(screen.getByText("Voice controls"));
+  expect(screen.getByRole("button", { name: "Done speaking" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Hear reply" })).toBeVisible();
+  finishTurn("Wi-Fi failed");
+  await screen.findByText(reply.message);
+  expect(screen.queryByRole("article", { name: "Your transcript" })).not.toBeInTheDocument();
+  expect(screen.getAllByText("Wi-Fi failed")).toHaveLength(1);
 });
