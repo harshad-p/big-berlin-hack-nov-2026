@@ -115,7 +115,7 @@ Run `npm run check:conversation` for the separate live Gemini semantic regressio
 5. Optional **Operator controls** contain the owner name, **Take ownership** and **Ask for confirmation**. These move to In progress / Awaiting guest; only guest confirmation resolves the issue. The guest uses **Check update** to retrieve operator status. Conversation/attempted fixes remain available in a disclosure.
 6. Restart using the same data path and browser cookie: ticket, transcript, attempts and retry receipts survive. `node --import tsx scripts/check-tickets.ts` repeats the production HTTP acceptance flow using temporary fictional data with providers disabled (build first; uses port 3213).
 
-Storage is atomic local JSON for one Node process on a local disk, not serverless/cluster storage. Do not run two servers against the same file. Back up that file for demos; deleting it removes saved history. The operator secret protects the localhost demo inbox, not a real support login. Session IDs are demo access capabilities, not verified booking/stay authentication. Guest updates use explicit refresh; the support view polls every two seconds while visible, retains the last confirmed status on failure and retries automatically; no notifications, real staff messaging, offline queue or outage work is included. Browser drafts/mode remain in memory. Urgent sessions keep safety guidance and remain stopped; operator status updates cannot clear an emergency.
+Storage is atomic local JSON for one Node process on a local disk, not serverless/cluster storage. Do not run two servers against the same file. Back up that file for demos; deleting it removes saved history. The operator secret protects the localhost demo inbox, not a real support login. Session IDs are demo access capabilities, not verified booking/stay authentication. Guest updates use explicit refresh; the support view polls every two seconds while visible, retains the last confirmed status on failure and retries automatically; no notifications, real staff messaging or offline queue is included. Browser drafts/mode remain in memory. Urgent sessions keep safety guidance and remain stopped; operator status updates cannot clear an emergency.
 
 ## Current limits
 
@@ -123,7 +123,7 @@ M2 implementation is ready for review with automated checks. Live Gradium two-tu
 
 Sessions and tickets persist together in `.data/support.json` (override with server-only `SUPPORT_DATA_PATH`). Ticket-linked sessions are retained; other sessions expire after an hour idle. The HttpOnly session capability cookie lasts 30 days after opening the chat; losing it creates a separate session and does not grant access to an existing request. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 
-Requests are saved to a **local demo inbox**, acknowledged only after persistence; no host is contacted or help dispatched. There is no outage tracking, offline support or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
+Requests are saved to a **local demo inbox**, acknowledged only after persistence; no host is contacted or help dispatched. M4 tracks a manually seeded fictional Wi-Fi outage; there is no external outage detection, offline support or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
 
 ## Gemini API reference
 
@@ -142,3 +142,13 @@ M2 safety/latency regression: `node --env-file-if-exists=.env.local --import tsx
 Voice latency: `/api/voice` streams signed little-endian mono PCM at 48 kHz from Gradium for an already approved assistant message. The browser queues chunks in the gesture-unlocked Web Audio context without waiting for the entire file. It resumes listening only after both stream completion and queued playback completion. Stop/Switch to chat cancels the reader and all scheduled audio.
 
 Run `npm run check:voice -- --vad --natural --latency` for generated fictional speech → Gradium STT → validated Gemini → streamed PCM, followed by text in the same session. `m2-voice-latency.json` reports final-transcript-to-first-audio and full-generation times separately. These measurements exclude microphone capture/turn detection and are not a phone audibility check. Rejected drafts still require repair/review and can take longer; model/network latency is not guaranteed.
+
+## M4 shared outage review
+
+1. Restart the server to load M4 with the same data path. Use two separate browser profiles for two fictional guest sessions. In each, choose Wi-Fi and then Get help.
+2. Connect `/operator`. Choose **Link Wi-Fi outage** on each eligible ticket. Only unresolved nonurgent cases with recorded Wi-Fi checks in the Courtyard apartment qualify; a generic Get help alone does not.
+3. Guest **Check update** shows a concise investigation update. Operator **Report restoration** changes affected unresolved cases to Awaiting guest, without resolving any case.
+4. Each guest selects **Check update**, then **It’s fixed now** or **Still broken**. Confirmation resolves only their own case. Still broken keeps that case active; attempted checks and conversation remain intact. **Report outage again** can resume investigation without reopening resolved cases.
+5. `node --import tsx scripts/check-outages.ts` repeats the production HTTP acceptance flow with two isolated fictional sessions and providers disabled (build first; port 3214). Evidence: `docs/verification/m4-outages-http.json`.
+
+Incident reports are manual demo claims, not independent detection or verified repairs. Guests retrieve updates explicitly; there is no push notification or automatic voice announcement. Existing M3 files upgrade additively on the next save. M4 stops for review before M5; offline and training work is unchanged.

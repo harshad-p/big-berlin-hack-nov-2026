@@ -62,6 +62,8 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 
 ## M4 — Shared outages and follow-through
 
+- User authorized implementation on 2026-11-29. One manually seeded fictional Courtyard Wi-Fi incident, explicit operator association, versioned reports and guest Check update. No external detection or push delivery. Stop for review before M5.
+
 - Associate affected tickets with a manually seeded incident; external outage detection is not required.
 - Show concise incident updates and ask for confirmation after reported restoration.
 - Acceptance: outage association preserves unresolved guest issues; one guest’s confirmation closes only their issue.

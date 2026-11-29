@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-29",
+  "mode": "Isolated production browser; fictional data; external providers disabled",
+  "result": "passed",
+  "guest": {
+    "viewport": 1280,
+    "flow": [
+      "Wi-Fi \u2192 Get help \u2192 saved case",
+      "Operator links case; Check update shows investigation",
+      "Report restoration \u2192 Check update asks whether Wi-Fi works",
+      "Still broken \u2192 same case active",
+      "New investigation/restoration \u2192 guest confirms fixed"
+    ],
+    "controls": {
+      "height": 44,
+      "horizontalGap": 8,
+      "intersection": false
+    }
+  },
+  "operator": {
+    "narrowViewport": 320,
+    "documentWidth": 320,
+    "horizontalOverflow": false,
+    "observed": "One case Resolved after its guest confirmation; two other cases remained Awaiting guest"
+  },
+  "limits": [
+    "No live Gemini or voice check in this milestone",
+    "Guest narrow layout not rechecked in this browser pass"
+  ],
+  "cleanup": "Temporary tabs closed; viewport override reset; isolated server and data removed"
+}

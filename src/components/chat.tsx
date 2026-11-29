@@ -16,6 +16,22 @@ async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
   return response.json();
 }
 
+function supportStatus(view: ChatView) {
+  const ticket = view.ticket!;
+  if (ticket.incident && ticket.status !== "resolved" && view.reply.kind !== "urgent") {
+    if (ticket.incident.status === "restored" && ticket.status !== "awaiting_guest") {
+      return "The shared Wi-Fi service was reported restored. Your request remains open.";
+    }
+    return ticket.incident.message;
+  }
+  return {
+    open: "Saved in the demo support inbox. No host has been contacted.",
+    in_progress: "Demo support is reviewing your request.",
+    awaiting_guest: "Demo support reported a fix. Is it working now?",
+    resolved: "You confirmed it’s fixed. Your request is resolved.",
+  }[ticket.status];
+}
+
 function ChatMessage({ message }: { message: Message }) {
   const sources = message.reply?.sourceIds ?? [];
   return <article className={`message ${message.role}`} aria-label={message.role === "guest" ? "You" : "Ramu Kaaka"}>
@@ -156,7 +172,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
         </div>
         {view?.ticket && <aside className="handover-status" aria-label="Support request">
-          <p role="status">{{ open: "Saved in the demo support inbox. No host has been contacted.", in_progress: "Demo support is reviewing your request.", awaiting_guest: "Demo support reported a fix. Is it working now?", resolved: "You confirmed it’s fixed. Your request is resolved." }[view.ticket.status]}</p>
+          <p role="status">{supportStatus(view)}</p>
         </aside>}
         {selectedIssue && !selectedIssue.supported && <div className="issue-guidance" role="status"><h3>{selectedIssue.label}</h3><p>I don’t have approved guidance for this issue. Please use the host contact in your booking confirmation; no request has been sent.</p></div>}
         {!view && !error && <p role="status" className="loading">Opening your chat…</p>}

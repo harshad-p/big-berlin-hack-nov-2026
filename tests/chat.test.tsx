@@ -147,3 +147,19 @@ it("keeps emergency guidance visible when saving the support request fails", asy
   expect(await screen.findByText(/112.*request wasn’t saved/u)).toBeVisible();
   expect(screen.getByText("Your reply wasn’t confirmed. Please retry.")).toBeVisible();
 });
+
+it("refreshes a shared restoration, asks for confirmation, and sends only this guest’s reply", async () => {
+  const user = userEvent.setup();
+  const handover = replyFor({ phase: "handover", attemptedStepIds: ["network"], outcomes: [] }, "human");
+  const incident = { id: "outage", version: 1, status: "investigating", message: "Demo support is investigating a shared Wi-Fi outage affecting your apartment. Your request remains open." };
+  const view = { revision: 2, reply: handover, messages: [], ticket: { id: "ticket", status: "open", owner: null, incident } };
+  const restored = { ...view, reply: { ...handover, quickReplies: [{ id: "fixed", label: "It’s fixed now" }, { id: "still_broken", label: "Still broken" }] }, ticket: { ...view.ticket, status: "awaiting_guest", incident: { ...incident, version: 2, status: "restored", message: "Demo support reports the shared Wi-Fi service is restored. Is your Wi-Fi working now?" } } };
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json(view)).mockResolvedValueOnce(Response.json(restored)).mockResolvedValueOnce(Response.json({ ...restored, ticket: { ...restored.ticket, status: "open" } }));
+  vi.stubGlobal("fetch", fetcher); render(<Chat mode="text" />);
+  expect(await screen.findByText(incident.message)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Check update" }));
+  expect(await screen.findByText(restored.ticket.incident.message)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Still broken" }));
+  expect(JSON.parse(fetcher.mock.calls[2][1].body)).toMatchObject({ message: "Still broken", quickReplyId: "still_broken", revision: 2 });
+  expect(await screen.findByText("The shared Wi-Fi service was reported restored. Your request remains open.")).toBeVisible();
+});

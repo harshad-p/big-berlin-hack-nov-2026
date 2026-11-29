@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "mode": "Isolated production HTTP; fictional guests; providers disabled",
+  "result": "passed",
+  "association": {
+    "preservedOpen": true,
+    "incident": "demo-courtyard-wifi"
+  },
+  "restoration": {
+    "status": "awaiting_guest",
+    "message": "Demo support reports the shared Wi-Fi service is restored. Is your Wi-Fi working now?",
+    "historyPreserved": true
+  },
+  "perGuest": {
+    "confirmingGuest": "resolved",
+    "otherGuestBeforeReply": "awaiting_guest",
+    "otherGuestAfterStillBroken": "open",
+    "sameCaseReopened": true
+  },
+  "duplicateAndStaleEvents": "passed including restart",
+  "authorization": "guest incident mutation rejected",
+  "restart": "both guest views, associations and incident retained"
+}

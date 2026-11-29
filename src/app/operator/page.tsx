@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Ticket } from "../../lib/support/store";
 import type { Message } from "../../lib/support/types";
+import { canAssociate, type Incident } from "../../lib/support/incidents";
 type OperatorTicket = Ticket & { messages: Message[] };
 function statusLabel(ticket: Ticket) {
   if (ticket.status === "open") return ticket.events.some((event) => event.status === "resolved") ? "Open again" : "Created";
@@ -17,6 +18,7 @@ export default function OperatorPage() {
   const [accessToken, setAccessToken] = useState("");
   const [owner, setOwner] = useState("");
   const [tickets, setTickets] = useState<OperatorTicket[]>([]);
+  const [incidents, setIncidents] = useState<Incident[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const busyRef = useRef(false);
@@ -29,11 +31,11 @@ export default function OperatorPage() {
     const controller = new AbortController();
     readAbort.current = controller;
     try {
-      const response = await fetch("/api/operator", { cache: "no-store", headers: { Authorization: `Bearer ${secret}` }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]) });
+      const response = await fetch("/api/operator?board=1", { cache: "no-store", headers: { Authorization: `Bearer ${secret}` }, signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]) });
       if (!response.ok) throw new Error("Tickets unavailable. Check the local operator token and retry.");
-      const next: OperatorTicket[] = await response.json();
+      const next: { tickets: OperatorTicket[]; incidents: Incident[] } = await response.json();
       if (generation.current === requestGeneration && !controller.signal.aborted) {
-        setTickets(next); setError(""); return true;
+        setTickets(next.tickets); setIncidents(next.incidents); setError(""); return true;
       }
       return false;
     } catch (failure) {
@@ -56,15 +58,15 @@ export default function OperatorPage() {
     return () => { stopped = true; clearInterval(timer); };
   }, [accessToken, refresh]);
 
-  async function act(ticket?: OperatorTicket, status?: "in_progress" | "awaiting_guest") {
+  async function act(ticket?: OperatorTicket, status?: "in_progress" | "awaiting_guest", mutation?: object) {
     if (busyRef.current) return;
     busyRef.current = true;
     generation.current++; readAbort.current?.abort();
     setBusy(true); setError("");
     const secret = accessToken || token;
     try {
-      if (ticket) {
-        const response = await fetch("/api/operator", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${secret}` }, body: JSON.stringify({ id: ticket.id, version: ticket.version, owner, status }), signal: AbortSignal.timeout(8000) });
+      if (ticket || mutation) {
+        const response = await fetch("/api/operator", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${secret}` }, body: JSON.stringify(mutation ?? { id: ticket!.id, version: ticket!.version, owner, status }), signal: AbortSignal.timeout(8000) });
         if (!response.ok) throw new Error(response.status === 409 ? "This request changed. Refresh before trying again." : "Update wasn’t confirmed. Refresh and retry.");
       }
       if (await refresh(secret)) setAccessToken(secret);
@@ -82,12 +84,19 @@ export default function OperatorPage() {
     </form>}
     <p className="ticket-demo-note">Fictional demo · No host contact or dispatch is connected.</p>
     {error && <p role="alert" className="ticket-update-error">{error}</p>}
+    {accessToken && incidents.map((incident) => <section className="operator-ticket" key={incident.id} aria-label="Shared Wi-Fi incident">
+      <h2>Shared Wi-Fi outage</h2><p>Fictional Courtyard apartment · {incident.status === "restored" ? "Restoration reported" : "Investigating"}</p>
+      <p>Restoration asks affected guests to check; their requests stay unresolved until they confirm.</p>
+      <button disabled={busy} onClick={() => void act(undefined, undefined, { action: "incident", id: incident.id, version: incident.version, eventId: crypto.randomUUID(), status: incident.status === "restored" ? "investigating" : "restored" })}>{incident.status === "restored" ? "Report outage again" : "Report restoration"}</button>
+    </section>)}
     {accessToken && tickets.length === 0 && <section className="ticket-empty"><h2>Waiting for a request</h2><p>Choose Get help in guest chat. The new ticket will appear here automatically.</p></section>}
     <section className="ticket-list" aria-label="Support tickets">
       {tickets.map((ticket) => <article key={ticket.id} className="operator-ticket">
         <header className="ticket-card-heading"><div><p className="ticket-reference">{ticket.apartmentId === "demo-apartment-courtyard" ? "Courtyard apartment" : ticket.apartmentId} · {ticket.id.slice(0, 8)}</p><h2>{ticket.guestNeed}</h2></div><span role="status" className="ticket-status" data-status={ticket.status}>{ticket.urgent ? "Urgent · " : ""}{statusLabel(ticket)}</span></header>
         <p className="ticket-owner">Owner: {ticket.owner ?? "Unassigned"}</p>
-        <ol className="ticket-timeline" aria-label="Ticket status history">{ticket.events.map((event, index) => <li key={index} data-current={index === ticket.events.length - 1}><span className="ticket-event-dot" aria-hidden="true" /><strong>{eventLabel(event, index)}</strong><time dateTime={new Date(event.at).toISOString()}>{new Date(event.at).toLocaleTimeString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time><span>{event.actor === "guest" ? index === 0 ? "Guest requested help" : event.status === "resolved" ? "Guest confirmed it’s fixed" : "Guest reported a change" : event.owner ?? "Support"}</span></li>)}</ol>
+        {ticket.incidentId && <p>Linked to shared Wi-Fi outage · {incidents.find((incident) => incident.id === ticket.incidentId)?.status === "restored" ? "Restoration reported" : "Investigating"}</p>}
+        {incidents.filter((incident) => canAssociate(ticket, incident)).map((incident) => <button key={incident.id} disabled={busy} onClick={() => void act(undefined, undefined, { action: "associate", id: ticket.id, version: ticket.version, incidentId: incident.id })}>Link Wi-Fi outage</button>)}
+        <ol className="ticket-timeline" aria-label="Ticket status history">{ticket.events.map((event, index) => <li key={index} data-current={index === ticket.events.length - 1}><span className="ticket-event-dot" aria-hidden="true" /><strong>{eventLabel(event, index)}</strong><time dateTime={new Date(event.at).toISOString()}>{new Date(event.at).toLocaleTimeString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time><span>{event.actor === "incident" ? event.incidentStatus === "investigating" ? "Shared outage reported again" : "Shared service restoration reported" : event.actor === "guest" ? index === 0 ? "Guest requested help" : event.status === "resolved" ? "Guest confirmed it’s fixed" : "Guest reported a change" : event.owner ?? "Support"}</span></li>)}</ol>
         <details><summary>Conversation and attempted fixes</summary>
           <p>Attempted checks: {ticket.attemptedStepIds.join(", ") || "None"}</p>
           <ul>{ticket.outcomes.map((outcome, index) => <li key={index}>{outcome.stepId}: {outcome.outcome}</li>)}</ul>

@@ -16,6 +16,12 @@ export const facts = {
   "safety.emergency": { value: apartment.sources["safety.urgent"].text, source: "safety.urgent" },
 } satisfies Record<string, { value: string; source: SourceId | undefined }>;
 export type FactId = keyof typeof facts;
+function runtimeFacts(input: ProviderInput): Record<string, { value: string; source: SourceId | undefined }> {
+  const incident = input.ticket?.incident;
+  return { ...facts, ...(incident ? { "support.incident": {
+    value: `Local demo support manually reports this apartment's shared Wi-Fi incident as ${incident.status}. This report does not confirm that the guest's Wi-Fi works.`, source: undefined,
+  } } : {}) };
+}
 export const actionDescriptions = {
   network: "Ask whether the guest can see the approved apartment Wi-Fi network in device settings.",
   connect: "Ask the guest to connect to the approved network with its approved password; details are available in More details.",
@@ -70,7 +76,7 @@ export function authoringContext(input: ProviderInput) {
       return plan;
     }),
     actions: actionDescriptions,
-    facts: Object.entries(facts).map(([id, fact]) => ({ id, value: fact.value })),
+    facts: Object.entries(runtimeFacts(input)).map(([id, fact]) => ({ id, value: fact.value })),
     repair: input.repair,
   };
 }
@@ -78,6 +84,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
   const parsed = proposalSchema.safeParse(raw);
   if (!parsed.success) return { issues: ["invalid_schema"] };
   const proposal = parsed.data;
+  const availableFacts = runtimeFacts(input);
   const decision = input.choices.find((choice) => choice.intent === proposal.intent);
   if (!decision || !outcomeEligible(input.state, proposal.intent)) return { issues: ["ineligible_intent"] };
   const plan = planFor(input, decision);
@@ -87,7 +94,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
   if (input.forcedIntent && proposal.intent !== input.forcedIntent) issues.push("intent_does_not_match_explicit_action");
   if (proposal.actionId !== plan.actionId) issues.push("unapproved_action");
   if (proposal.message.split(/\s+/u).length > 35 || (proposal.message.match(/[.!?](?:\s|$)/gu) ?? []).length > 2) issues.push("too_long_or_multiple_sentences");
-  if (new Set(proposal.factIds).size !== proposal.factIds.length || proposal.factIds.some((id) => !Object.hasOwn(facts, id))) issues.push("unknown_fact");
+  if (new Set(proposal.factIds).size !== proposal.factIds.length || proposal.factIds.some((id) => !Object.hasOwn(availableFacts, id))) issues.push("unknown_fact");
   if (proposal.guestEvidence !== null && (!proposal.guestEvidence.trim() || !input.message.toLocaleLowerCase().includes(proposal.guestEvidence.toLocaleLowerCase()))) issues.push("fabricated_guest_evidence");
   if (["yes", "no", "done", "still_broken", "fixed"].includes(proposal.intent) && !proposal.guestEvidence) issues.push("missing_guest_evidence");
   for (const id of ["wifi.network", "wifi.password"] as const) {
@@ -98,7 +105,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
   const quickReplies = conversational && input.state.phase !== "start"
     ? [{ id: "repeat", label: "Repeat step" }, { id: "human", label: "Get help" }] : decision.reply.quickReplies;
   const sourceIds = [...new Set([...(conversational ? [] : decision.reply.sourceIds), ...proposal.factIds.flatMap((id) => {
-    const fact = facts[id as FactId]; return fact?.source ? [fact.source] : [];
+    const fact = availableFacts[id]; return fact?.source ? [fact.source] : [];
   })])];
   if (sourceIds.length > 4) issues.push("too_many_sources");
   return {
@@ -106,7 +113,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
     decision: { intent: proposal.intent, reply: { ...decision.reply, message: proposal.message, sourceIds, quickReplies } },
     review: {
       ticket: input.ticket, guestMessage: input.message, state: input.state, history: input.history, proposal, plan,
-      facts: proposal.factIds.filter((id) => Object.hasOwn(facts, id)).map((id) => ({ id, value: facts[id as FactId].value })),
+      facts: proposal.factIds.filter((id) => Object.hasOwn(availableFacts, id)).map((id) => ({ id, value: availableFacts[id].value })),
     },
   };
 }

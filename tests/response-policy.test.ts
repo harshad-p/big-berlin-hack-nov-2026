@@ -60,3 +60,14 @@ describe("natural wording versus validated actions/facts", () => {
     expect(reviewIssues({ ...approval, actionSupported: false, claimsSupported: false })).toEqual(["actionSupported", "claimsSupported"]);
   });
 });
+
+it("grounds shared outage answers in the linked runtime incident only", () => {
+  const context: ProviderInput = { ...input, ticket: { id: "own-ticket", owner: null, status: "awaiting_guest", incident: { id: "outage", version: 2, status: "restored", message: "Restoration reported" } } };
+  const proposal = { ...proposalFor(context, "answer", "Demo support reports the shared Wi-Fi service is restored."), factIds: ["support.incident"] };
+  expect(authoringContext(input).facts.some((fact) => fact.id === "support.incident")).toBe(false);
+  expect(inspectProposal(proposal, input).issues).toContain("unknown_fact");
+  const result = inspectProposal(proposal, context);
+  expect(result.issues).toEqual([]);
+  expect(result.review?.facts).toEqual([{ id: "support.incident", value: expect.stringContaining("does not confirm") }]);
+  expect(result.decision?.reply.stepId).toBeUndefined();
+});

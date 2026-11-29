@@ -19,7 +19,8 @@ function authorized(request: Request, mutation = false) {
 }
 export async function GET(request: Request) {
   if (!authorized(request)) return Response.json({ code: "forbidden" }, { status: 403, headers });
-  try { return Response.json(support.operatorTickets(), { headers }); }
+  try { return Response.json(new URL(request.url).searchParams.get("board") === "1"
+    ? { tickets: support.operatorTickets(), incidents: support.operatorIncidents() } : support.operatorTickets(), { headers }); }
   catch { return Response.json({ code: "unavailable" }, { status: 503, headers }); }
 }
 export async function POST(request: Request) {
@@ -30,7 +31,9 @@ export async function POST(request: Request) {
     if (body.length > 1024) throw new ChatError("invalid");
     let input: unknown;
     try { input = JSON.parse(body); } catch { throw new ChatError("invalid"); }
-    return Response.json(support.updateTicket(input), { headers });
+    const action = (input as { action?: unknown } | null)?.action;
+    return Response.json(action === "incident" ? support.updateIncident(input)
+      : action === "associate" ? support.associateIncident(input) : support.updateTicket(input), { headers });
   } catch (error) {
     const code = error instanceof ChatError ? error.code : "unavailable";
     return Response.json({ code }, { status: code === "stale" ? 409 : code === "invalid" ? 400 : 503, headers });

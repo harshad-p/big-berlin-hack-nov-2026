@@ -138,3 +138,11 @@ This inbox represents local demo receipt, not contact with a real host or emerge
 ### M3 side-by-side demo refinement
 
 Keep guest chat and the operator **Live tickets** view visible beside each other. After token entry, the support view hides connection setup and automatically checks for saved changes every two seconds while visible. A prominent status and visible timeline show **Created → Resolved → Open again** on the same ticket. These are display labels for existing persisted states/events, not a new issue lifecycle. Conversation/attempted fixes and optional operator controls remain in disclosures. Read failures retain the last confirmed status and show interrupted updates; no optimistic resolution or reopening is inferred.
+
+## M4 delivered scope
+
+The local demo includes one manually seeded Courtyard Wi-Fi outage. An operator explicitly links unresolved, nonurgent tickets with recorded Wi-Fi troubleshooting in that apartment. Generic help requests and other apartments are excluded. Linking preserves the individual issue, conversation and attempts.
+
+Operators report investigation or restoration. Restoration changes affected unresolved cases to Awaiting guest; it never resolves them. Guests use **Check update** to see a short update and, after restoration, **It’s fixed now** or **Still broken**. Confirmation closes only that guest’s case. Still broken keeps their case active without restarting checks. Resolved and urgent cases are excluded from incident-driven transitions. A returning problem reopens the same case.
+
+Reports are manual claims in the demo inbox, not independently verified repairs. There is no external detection, push notification, host contact or automatic guest voice announcement. Shared text/voice turns receive current incident metadata; ordinary speech still requires validated prose. M5 offline support remains separate.

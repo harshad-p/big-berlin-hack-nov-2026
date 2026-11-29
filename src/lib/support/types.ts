@@ -34,7 +34,8 @@ export interface Reasoner {
   review(input: ReviewInput, signal?: AbortSignal): Promise<unknown>;
 }
 export type ChatView = {
-  ticket?: { id: string; status: import("./store").TicketStatus; owner: string | null };
+  ticket?: { id: string; status: import("./store").TicketStatus; owner: string | null;
+    incident?: { id: string; status: import("./incidents").Incident["status"]; version: number; message: string } };
   messages: Message[];
   revision: number;
   reply: SupportReply;

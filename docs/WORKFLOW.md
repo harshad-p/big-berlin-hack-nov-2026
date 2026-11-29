@@ -2,7 +2,7 @@
 
 ## Guest flow
 
-This diagram shows the target flow. M2 adds online voice; M3 now adds persistent local demo tickets; offline handling and incident management arrive later; see PLAN.md.
+This diagram shows the target flow. M2 adds online voice; M3 now adds persistent local demo tickets; M4 adds manual shared incidents; offline handling arrives later; see PLAN.md.
 
 ```mermaid
 flowchart TD
@@ -107,3 +107,9 @@ Do not start the next milestone before the current review checkpoint. A mileston
 Unresolved Wi-Fi → persist ticket plus history → acknowledge local demo inbox receipt → `/operator` reads context → guest confirms fixed → persist Resolved → operator refresh sees resolution. No external host contact is implied. Guest confirmation is allowed before assignment. Recurrence reopens the same issue; attempted checks remain recorded. Operator ownership requires a name; Open must become In progress before Awaiting guest. Reported fixes never close the case.
 
 Guest updates are retrieved on explicit refresh. The operator Live tickets view checks every two seconds while visible, displaying saved Created → Resolved → Open again transitions for a side-by-side demo; failed reads retain the last confirmed status with an interruption notice. A failed save leaves the previous authoritative state intact and the request unconfirmed. Retry reuses its request ID; restart preserves the receipt. Urgent failures still show emergency guidance and explicitly say the request was not saved. Offline storage/sync and outage association are not implemented in M3.
+
+## M4 review flow
+
+Two separate fictional guest sessions → each reports Wi-Fi and requests help → operator links each eligible case to Shared Wi-Fi outage → guest Check update shows investigation → operator Report restoration → each unresolved case becomes Awaiting guest → guest Check update asks whether Wi-Fi works. One guest confirms fixed; only their case resolves. The other guest can select Still broken and stays active with the same history and attempts. A new investigation/reactivation does not reopen resolved cases; only the guest can reopen their own case.
+
+Incident reports and all affected ticket updates commit together. Version checks reject stale/out-of-order reports; an event ID deduplicates retries across restart. Failed persistence acknowledges nothing. Guest updates remain manual pulls and operator reads retain the existing visible-tab polling. No notification/delivery integration or M5 queue is implied.

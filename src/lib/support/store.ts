@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { ChatView, SupportState } from "./types";
+import type { Incident } from "./incidents";
 
 export type TicketStatus = "open" | "in_progress" | "awaiting_guest" | "resolved";
 export type Ticket = {
@@ -9,15 +10,16 @@ export type Ticket = {
   summary: string; guestNeed: string; urgent: boolean;
   attemptedStepIds: string[]; outcomes: SupportState["outcomes"];
   status: TicketStatus; owner: string | null; version: number;
+  incidentId?: string;
   createdAt: number; updatedAt: number;
-  events: { at: number; actor: "guest" | "operator"; status: TicketStatus; owner: string | null }[];
+  events: { at: number; actor: "guest" | "operator" | "incident"; status: TicketStatus; owner: string | null; incidentStatus?: Incident["status"] }[];
 };
 export type SavedSession = {
   state: SupportState; messages: ChatView["messages"]; reply: ChatView["reply"];
   revision: number; lastMessage: string; touched: number; stayId: string; apartmentId: string;
   receipts: Record<string, { fingerprint: string; view: ChatView }>;
 };
-export type SupportData = { schema: 1; sessions: Record<string, SavedSession>; tickets: Record<string, Ticket> };
+export type SupportData = { schema: 1; sessions: Record<string, SavedSession>; tickets: Record<string, Ticket>; incidents?: Record<string, Incident> };
 export interface SupportStore { load(): SupportData; save(data: SupportData): void }
 const empty = (): SupportData => ({ schema: 1, sessions: {}, tickets: {} });
 export class MemorySupportStore implements SupportStore {

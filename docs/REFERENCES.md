@@ -87,3 +87,7 @@ Rechecked official [CLI](https://www.distillabs.ai/docs/reference/cli/), [config
 ### M3 ticket context — 2026-11-29
 
 No new provider protocol or service is integrated. The existing Gemini author/reviewer receive authoritative existing local-ticket metadata; new save/update claims stay forbidden until application persistence succeeds. Local inbox receipt is distinct from actual host delivery/dispatch. File storage and operator authorization are application-owned; provider credentials remain unchanged and server-only.
+
+### M4 shared outage context — 2026-11-29
+
+User authorized M4 implementation. No new provider protocol or external outage service is integrated. Incident investigation/restoration is manually reported against a fictional seed in the existing local operator inbox. Gemini receives authoritative incident metadata alongside ticket context; restoration alone cannot justify guest resolution. Runtime HTTP/browser checks disable external providers and do not establish new live Gemini or voice acceptance.

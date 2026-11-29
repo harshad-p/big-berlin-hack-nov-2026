@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { ChatError } from "../src/lib/support/service";
-const service = vi.hoisted(() => ({ operatorTickets: vi.fn(), updateTicket: vi.fn() }));
+const service = vi.hoisted(() => ({ operatorTickets: vi.fn(), operatorIncidents: vi.fn(), updateIncident: vi.fn(), associateIncident: vi.fn(), updateTicket: vi.fn() }));
 vi.mock("../src/lib/server", () => ({ support: service }));
 import { GET, POST } from "../src/app/api/operator/route";
 const token = "test-operator-token-at-least-24-chars";
@@ -33,4 +33,20 @@ it("rejects malformed/oversized updates and keeps persistence errors private", a
   expect((await POST(request("POST"))).status).toBe(409);
   service.updateTicket.mockImplementationOnce(() => { throw new Error("private disk path"); });
   const response = await POST(request("POST")); expect(response.status).toBe(503); expect(await response.json()).toEqual({ code: "unavailable" });
+});
+
+it("protects incident reads/mutations with the existing operator boundary", async () => {
+  service.operatorIncidents.mockReturnValue([{ id: "seed" }]);
+  const board = await GET(new Request("http://localhost:3000/api/operator?board=1", { headers: { Authorization: `Bearer ${token}` } }));
+  expect(await board.json()).toEqual({ tickets: [], incidents: [{ id: "seed" }] });
+  for (const action of ["incident", "associate"]) {
+    expect((await POST(request("POST", JSON.stringify({ action }), ""))).status).toBe(403);
+    expect((await POST(request("POST", JSON.stringify({ action }), token, "localhost:3000", "https://other.example"))).status).toBe(403);
+  }
+  expect(service.updateIncident).not.toHaveBeenCalled(); expect(service.associateIncident).not.toHaveBeenCalled();
+  service.updateIncident.mockReturnValue({ status: "restored" }); service.associateIncident.mockReturnValue({ incidentId: "seed" });
+  expect((await POST(request("POST", '{"action":"incident"}'))).status).toBe(200);
+  expect((await POST(request("POST", '{"action":"associate"}'))).status).toBe(200);
+  expect(service.updateIncident).toHaveBeenCalledWith({ action: "incident" });
+  expect(service.associateIncident).toHaveBeenCalledWith({ action: "associate" });
 });
