@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-29",
+  "revision": "hot-water-1",
+  "datasetId": "b01b828a-51f3-4dcf-b84c-5ec968e673fb",
+  "model": "Qwen3-0.6B",
+  "trainRows": 616,
+  "testRows": 40,
+  "freshRows": 40,
+  "teacherQuoteUsd": 0.3399782,
+  "trainingQuoteUsd": 0.0521784,
+  "noPhysicalResetInstructions": true,
+  "heaterRouterSharedPower": "not verified",
+  "oldDataUnchanged": true,
+  "status": "JOB_STOPPED",
+  "inputSha256": {
+    "train.jsonl": "849175f7e4fb7c58ec52a86194ae2eb2e5ce4ee2254ef6940d4988069a95991c",
+    "test.jsonl": "6f802eb4062b858fcd9f2a6d63ea099e3bb56df99c24dc579ee60f8b4bbde4f7",
+    "job_description.json": "8cb04c7ad8f33572bbc0e75a94cd5b2806afa088f8b236e038170bc8943facb1",
+    "config.yaml": "765c671c03aaf44d23a42629934a149c10de4910b16af5eed3f2b54caca6104a"
+  },
+  "freshSha256": "e786db55360d174e236108a1e0cf4e45ca297e56690adf3b7afe1cf235eca683",
+  "teacherId": "81e56c77-d058-4eea-b58b-b363102c413a",
+  "teacherStrictAccuracy": 0.175,
+  "teacherInvalidOutputs": 1,
+  "teacherUrgentMisses": 0,
+  "teacherFalseWorkingFields": 0,
+  "teacherPredictionsUsedForTraining": false,
+  "slmId": "2e9d7ac4-91e7-4b4b-aa81-594425a751b9",
+  "replacementSlmId": "cb5a4f2f-9818-4e80-b206-0a69c4d4fe20",
+  "restartReason": "User requested restart; cancellation cannot be withdrawn through public CLI/API"
+}

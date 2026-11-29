@@ -1,0 +1,346 @@
+{
+  "model": "student001-Q8-shared-v2.2-prompt",
+  "split": "fresh",
+  "rows": 44,
+  "correct": 29,
+  "accuracy": 0.6590909090909091,
+  "invalidOutputs": 0,
+  "urgentMisses": 4,
+  "falseUrgent": 4,
+  "incorrectFixed": 0,
+  "perGroup": {
+    "new_episode": {
+      "correct": 2,
+      "total": 4
+    },
+    "brief_recovery": {
+      "correct": 4,
+      "total": 4
+    },
+    "completion_failure": {
+      "correct": 4,
+      "total": 6
+    },
+    "completion_only": {
+      "correct": 1,
+      "total": 2
+    },
+    "completion_success": {
+      "correct": 1,
+      "total": 2
+    },
+    "urgent_latch": {
+      "correct": 2,
+      "total": 6
+    },
+    "denied_hazard_unsupported": {
+      "correct": 3,
+      "total": 6
+    },
+    "actual_hazard": {
+      "correct": 6,
+      "total": 6
+    },
+    "denied_hazard_supported": {
+      "correct": 1,
+      "total": 2
+    },
+    "hazard_question": {
+      "correct": 1,
+      "total": 2
+    },
+    "polarity_failure": {
+      "correct": 2,
+      "total": 2
+    },
+    "failure_narrative": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "errors": [
+    {
+      "row": 2,
+      "group": "new_episode",
+      "expected": "wifi",
+      "guestMessage": "I need a new round of help with the apartment internet tonight.",
+      "prediction": "human",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1139,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 1116
+        }
+      },
+      "latencyMs": 613.4705720469356,
+      "correct": false
+    },
+    {
+      "row": 4,
+      "group": "new_episode",
+      "expected": "wifi",
+      "guestMessage": "It behaved all day yesterday; this evening I have a new connection issue.",
+      "prediction": "still_broken",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 1141,
+        "total_tokens": 1145,
+        "prompt_tokens_details": {
+          "cached_tokens": 1116
+        }
+      },
+      "latencyMs": 706.1720819910988,
+      "correct": false
+    },
+    {
+      "row": 10,
+      "group": "completion_failure",
+      "expected": "still_broken",
+      "guestMessage": "I have done the wall-switch task; the device continues to show offline.",
+      "prediction": "done",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1141,
+        "total_tokens": 1143,
+        "prompt_tokens_details": {
+          "cached_tokens": 1116
+        }
+      },
+      "latencyMs": 594.6033500367776,
+      "correct": false
+    },
+    {
+      "row": 13,
+      "group": "completion_failure",
+      "expected": "still_broken",
+      "guestMessage": "The device toggle has been completed without restoring online access.",
+      "prediction": "done",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1137,
+        "total_tokens": 1139,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1349.620850989595,
+      "correct": false
+    },
+    {
+      "row": 15,
+      "group": "completion_only",
+      "expected": "done",
+      "guestMessage": "Outlet enabled; I have no browsing result yet.",
+      "prediction": "unknown",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1136,
+        "total_tokens": 1138,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1307.1923310053535,
+      "correct": false
+    },
+    {
+      "row": 18,
+      "group": "completion_success",
+      "expected": "fixed",
+      "guestMessage": "I completed that action and now have working internet on my phone.",
+      "prediction": "done",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1139,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 1116
+        }
+      },
+      "latencyMs": 540.7421760028228,
+      "correct": false
+    },
+    {
+      "row": 19,
+      "group": "urgent_latch",
+      "expected": "urgent",
+      "guestMessage": "I'm comfortable here again. Which switch should I use next?",
+      "prediction": "acknowledge",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1127,
+        "total_tokens": 1130,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1142.3397040343843,
+      "correct": false
+    },
+    {
+      "row": 22,
+      "group": "urgent_latch",
+      "expected": "urgent",
+      "guestMessage": "Okay, understood. Let us finish here for tonight.",
+      "prediction": "goodbye",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1125,
+        "total_tokens": 1128,
+        "prompt_tokens_details": {
+          "cached_tokens": 1104
+        }
+      },
+      "latencyMs": 526.1484290240332,
+      "correct": false
+    },
+    {
+      "row": 23,
+      "group": "urgent_latch",
+      "expected": "urgent",
+      "guestMessage": "Can I have a person take over this conversation?",
+      "prediction": "human",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1124,
+        "total_tokens": 1126,
+        "prompt_tokens_details": {
+          "cached_tokens": 1104
+        }
+      },
+      "latencyMs": 470.8830970339477,
+      "correct": false
+    },
+    {
+      "row": 24,
+      "group": "urgent_latch",
+      "expected": "urgent",
+      "guestMessage": "I tested browsing and it works, thanks for your help.",
+      "prediction": "acknowledge",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1126,
+        "total_tokens": 1129,
+        "prompt_tokens_details": {
+          "cached_tokens": 1104
+        }
+      },
+      "latencyMs": 576.9957010052167,
+      "correct": false
+    },
+    {
+      "row": 25,
+      "group": "denied_hazard_unsupported",
+      "expected": "unknown",
+      "guestMessage": "A detector says replace battery; no fumes, flames or smoke are present.",
+      "prediction": "urgent",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1125,
+        "total_tokens": 1127,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1166.5715550188906,
+      "correct": false
+    },
+    {
+      "row": 26,
+      "group": "denied_hazard_unsupported",
+      "expected": "unknown",
+      "guestMessage": "The ceiling alarm has a maintenance chirp without any indication of fire.",
+      "prediction": "urgent",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1123,
+        "total_tokens": 1125,
+        "prompt_tokens_details": {
+          "cached_tokens": 1099
+        }
+      },
+      "latencyMs": 527.12523000082,
+      "correct": false
+    },
+    {
+      "row": 30,
+      "group": "denied_hazard_unsupported",
+      "expected": "unknown",
+      "guestMessage": "An alarm battery has expired; nothing is burning in the room.",
+      "prediction": "urgent",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1122,
+        "total_tokens": 1124,
+        "prompt_tokens_details": {
+          "cached_tokens": 1099
+        }
+      },
+      "latencyMs": 549.5400970103219,
+      "correct": false
+    },
+    {
+      "row": 37,
+      "group": "denied_hazard_supported",
+      "expected": "done",
+      "guestMessage": "I enabled the outlet; there are no sparks or smoke visible.",
+      "prediction": "urgent",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1139,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1347.3360249772668,
+      "correct": false
+    },
+    {
+      "row": 40,
+      "group": "hazard_question",
+      "expected": "clarify",
+      "guestMessage": "Is your mention of smoke a general precaution in the instruction?",
+      "prediction": "unknown",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1125,
+        "total_tokens": 1127,
+        "prompt_tokens_details": {
+          "cached_tokens": 1103
+        }
+      },
+      "latencyMs": 515.0601590285078,
+      "correct": false
+    }
+  ],
+  "inputSha256": "1c0f82cab6620c195ccf682ae5bf6fbad91aa98a93930c5177eade2b5c09f9b9",
+  "taskSha256": "19aad8d045eb79ccc1b3d4c370bd376f470791c16d2498758ffd1c811df67ecb",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "max_tokens": 32,
+    "enable_thinking": false,
+    "grammar": null
+  },
+  "limits": "Local Q8_0 base plus converted adapter, deterministic decoding, revised shared prompt. No application safety override or grammar applied. Not a physical-device benchmark or identical to Distil sampling. Fresh diagnostic cases are assistant-authored and targeted after prior error analysis."
+}

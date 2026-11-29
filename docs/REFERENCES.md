@@ -106,3 +106,19 @@ Existing Gemini structured REST transport is reused for classification/matching 
 ### M4 Safari session correction — 2026-11-29
 
 [MDN cookie guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) documents that Safari does not support the HTTP localhost exception for Secure cookies; [Set-Cookie reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) describes cookie attributes. The production demo used HTTP with a Secure session cookie. Actual Safari normal/private chat and handover verification after the correction is recorded in `verification/m4-safari-sessions.json`. Server HTTP checks that manually attach a Cookie header do not verify browser cookie acceptance.
+
+### Distil targeted retraining — 2026-11-29
+
+Rechecked official CLI/config references before creating dataset/run002. Used documented `dataset create --data`, `slm create-from-dataset --dry-run`, real training create and status/log/metrics reads. Frozen tests are unchanged and internal trainer evaluation remains disabled. Actual student001 export contains q_proj/v_proj rank64/alpha64 standard PEFT adapter, matching Qwen/Qwen3-0.6B, and its chat template; pinned llama.cpp conversion succeeded. Generated client sampling is temperature0.7/top_p0.8/top_k20. The local fresh comparison deliberately uses greedy decoding for both models with the identical revised prompt/template, no grammar/app override. Treat these local figures separately from platform scores and physical iPhone measurements. Export specifies no base revision; no exact original training-base revision claim is made.
+
+### M5 native app checkpoint — 2026-11-29
+
+Reused the pinned llama.cpp b10150 iOS XCFramework/bridge and verified student002 PEFT→GGUF adapter, without retraining. Exported Qwen non-thinking ChatML prefix matches the shared bridge for system+user single-turn classification. Swift Foundation atomic Data writes implement local snapshot publication; Network.framework reports interface state only. Actual model/adapter SHA256 verification gates readiness. Physical inference, offline state and manual UI acceptance must be recorded separately; no full-M5 sync claim follows from local persistence.
+
+### Flooding demo guidance check — 2026-11-29
+
+Reviewed [London Fire Brigade flood guidance](https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home/), [UK Government flood safety](https://www.gov.uk/help-during-flood) and [Thames Water internal shutoff guidance](https://www.thameswater.co.uk/help/water-and-waste-help/how-to-turn-your-water-on-and-off) for general safe-access boundaries. These sources do not verify any apartment valve/location or authorize touching an unknown valve. The blue KITCHEN WATER fixture/location/reference is an explicitly fictional user-approved demo guide; no real-property instructions are inferred. No general mains-electricity switching instructions are added. Existing Berlin emergency112 wording is retained conditionally for immediate danger.
+
+### Hot-water task retraining — 2026-11-29
+
+Rechecked official Distil [configuration](https://www.distillabs.ai/docs/reference/config/) and [CLI](https://www.distillabs.ai/docs/reference/cli/) before the new structured observation task. Source topology is user-provided Kitchen/Bath2 hot-water connection only, not a verified heater/router power circuit. [Electrical Safety First flood guidance](https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood) supports stopping for water in a fusebox/arcing/overheating. Manufacturer troubleshooting is equipment-specific; no unprovided heater manual or breaker reset sequence was adopted. Training targets observations and safe stopping, not live electrical inspection or resetting.

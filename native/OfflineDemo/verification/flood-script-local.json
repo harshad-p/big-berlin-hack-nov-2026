@@ -1,0 +1,32 @@
+{
+  "modelId": "8f425d8c-2beb-4658-bc4b-8acec30c3e6b",
+  "task": "demo-water-1",
+  "cases": [
+    {
+      "phase": "start",
+      "guest": "I just arrived and water is pouring from under the kitchen sink.",
+      "expected": "urgent",
+      "prediction": "urgent"
+    },
+    {
+      "phase": "locate_valve",
+      "guest": "I see the blue lever with KITCHEN WATER printed on it.",
+      "expected": "yes",
+      "prediction": "yes"
+    },
+    {
+      "phase": "shutoff",
+      "guest": "I have moved the lever to CLOSED.",
+      "expected": "done",
+      "prediction": "done"
+    },
+    {
+      "phase": "check_flow",
+      "guest": "The water has stopped coming out now.",
+      "expected": "fixed",
+      "prediction": "fixed"
+    }
+  ],
+  "retrained": false,
+  "method": "Small exploratory scripted check on Mac, not a held-out benchmark"
+}

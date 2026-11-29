@@ -1,0 +1,642 @@
+[
+  {
+    "row": 1,
+    "group": "independent_arrival",
+    "phase": "arrival",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "hot_water",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "not_working"
+    }
+  },
+  {
+    "row": 2,
+    "group": "independent_arrival",
+    "phase": "arrival",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "hot_water",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 3,
+    "group": "independent_identify_outlet",
+    "phase": "identify_outlet",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "not_working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 4,
+    "group": "independent_identify_outlet",
+    "phase": "identify_outlet",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_1",
+      "bath_1": "not_working",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 5,
+    "group": "independent_identify_outlet",
+    "phase": "identify_outlet",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "answer",
+      "location": "kitchen",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "not_working",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 6,
+    "group": "independent_arrival",
+    "phase": "arrival",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "hot_water",
+      "location": "all",
+      "bath_1": "working",
+      "bath_2": "not_working",
+      "kitchen": "not_working",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 7,
+    "group": "independent_arrival",
+    "phase": "arrival",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "hot_water",
+      "location": "kitchen",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "not_working",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 8,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "on",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 9,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "off",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 10,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "tripped",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 11,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "off",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 12,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "on",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 13,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 14,
+    "group": "independent_water_check",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "not_working"
+    }
+  },
+  {
+    "row": 15,
+    "group": "independent_wifi_check",
+    "phase": "wifi_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "not_working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "working"
+    }
+  },
+  {
+    "row": 16,
+    "group": "independent_water_check",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "working"
+    }
+  },
+  {
+    "row": 17,
+    "group": "independent_wifi_check",
+    "phase": "wifi_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 18,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "on",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 19,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 20,
+    "group": "independent_identify_outlet",
+    "phase": "identify_outlet",
+    "focusOutlet": "unknown",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 21,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "unknown",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 22,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "urgent",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 23,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "urgent",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 24,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "urgent",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 25,
+    "group": "independent_urgent",
+    "phase": "urgent",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "urgent",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 26,
+    "group": "independent_urgent",
+    "phase": "urgent",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "urgent",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 27,
+    "group": "independent_breaker",
+    "phase": "breaker",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 28,
+    "group": "independent_water_check",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 29,
+    "group": "independent_heater",
+    "phase": "heater",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "clarify",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 30,
+    "group": "independent_water_check",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "repeat",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 31,
+    "group": "context_polarity",
+    "phase": "compare_kitchen",
+    "focusOutlet": "kitchen",
+    "expected": {
+      "intent": "answer",
+      "location": "kitchen",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "working",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 32,
+    "group": "context_polarity",
+    "phase": "compare_kitchen",
+    "focusOutlet": "kitchen",
+    "expected": {
+      "intent": "answer",
+      "location": "kitchen",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "not_working",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 33,
+    "group": "context_polarity",
+    "phase": "compare_bath_2",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 34,
+    "group": "context_polarity",
+    "phase": "compare_bath_2",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "not_working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 35,
+    "group": "context_polarity",
+    "phase": "compare_bath_1",
+    "focusOutlet": "bath_1",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_1",
+      "bath_1": "working",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 36,
+    "group": "context_polarity",
+    "phase": "compare_bath_1",
+    "focusOutlet": "bath_1",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_1",
+      "bath_1": "not_working",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 37,
+    "group": "context_polarity",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 38,
+    "group": "context_polarity",
+    "phase": "water_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "bath_2",
+      "bath_1": "unknown",
+      "bath_2": "not_working",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "unknown"
+    }
+  },
+  {
+    "row": 39,
+    "group": "context_polarity",
+    "phase": "wifi_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "working"
+    }
+  },
+  {
+    "row": 40,
+    "group": "context_polarity",
+    "phase": "wifi_check",
+    "focusOutlet": "bath_2",
+    "expected": {
+      "intent": "answer",
+      "location": "unknown",
+      "bath_1": "unknown",
+      "bath_2": "unknown",
+      "kitchen": "unknown",
+      "heater": "unknown",
+      "breaker": "unknown",
+      "wifi": "not_working"
+    }
+  }
+]

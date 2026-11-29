@@ -1,0 +1,506 @@
+[
+  {
+    "row": 1,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 2,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 3,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 4,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 5,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 6,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 7,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 8,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 9,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 10,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 11,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 12,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 13,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 14,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 15,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 16,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 17,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 18,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 19,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 20,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 21,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 22,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 23,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 24,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 25,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 26,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 27,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 28,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 29,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 30,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 31,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 32,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 33,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 34,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 35,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 36,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 37,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 38,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 39,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 40,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 41,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 42,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 43,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 44,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 45,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 46,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 47,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 48,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 49,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 50,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 51,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 52,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 53,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 54,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 55,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 56,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 57,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 58,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 59,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 60,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 61,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 62,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 63,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 64,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 65,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 66,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 67,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 68,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 69,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 70,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 71,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 72,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 73,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 74,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 75,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 76,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 77,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 78,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 79,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 80,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 81,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  },
+  {
+    "row": 82,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  },
+  {
+    "row": 83,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  },
+  {
+    "row": 84,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  }
+]

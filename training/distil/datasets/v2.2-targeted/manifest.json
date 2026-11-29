@@ -1,0 +1,29 @@
+{
+  "revision": "v2.2-targeted",
+  "source": "v2.1-clean",
+  "trainRows": 338,
+  "originalTrainRows": 254,
+  "addedTrainRows": 84,
+  "correctedTrainLabels": 2,
+  "testRows": 61,
+  "freshRows": 44,
+  "reservedAuditRows": 31,
+  "freshFrozenBeforeTraining": true,
+  "testBytesUnchanged": true,
+  "sourceTestSha256": "e6b27fdf950838aa8984cab30fcf3afa3c6a3fb6c6d72ad81a1a5cfeb0d25016",
+  "auditNotUploaded": true,
+  "freshNotUploadedForTraining": true,
+  "sha256": {
+    "input/train.jsonl": "4c40412fe0d34114020c9b6318235008320249bbbe1d39b632a1c912ab36e721",
+    "input/test.jsonl": "e6b27fdf950838aa8984cab30fcf3afa3c6a3fb6c6d72ad81a1a5cfeb0d25016",
+    "input/config.yaml": "a61a5c6ab9aeaeed32650613dd05f1cfcaabfd76efd9c415759ece13de3b1240",
+    "input/job_description.json": "4994261e9f88739afa9be57f7c117bf8cc1181d4862024d701b1cc996d006ae0",
+    "evaluation/fresh.jsonl": "1c0f82cab6620c195ccf682ae5bf6fbad91aa98a93930c5177eade2b5c09f9b9",
+    "evaluation/fresh-cases.json": "080993fd4a9ad6ee96a528e5663878839202c25b3531965d7500127a61f6a0bd",
+    "additions.jsonl": "3a1c5f9cfdffbe553f388dcbe0e12ffc2c5551abdff93e57cab0aa5b7dbb2f72",
+    "addition-cases.json": "250ab3a98369d92c45d702707e9c432c92efd7760899f0221b0bf98cc2e250db",
+    "label-corrections.json": "e6a8c951a39b39dc70fb54ef587eead38e3b7da8872bfe5508788020cfe707db",
+    "contexts.json": "6a24e6262cffeb9d779c3ebbf1253bae654575b099e2a74645af592ffb7f32b6"
+  },
+  "limits": "Assistant-authored targeted diagnostic cases; not independently human-labeled or a broad real-world benchmark. Old test is now a regression set after error analysis. Exact normalized overlap checked; semantic similarity is possible."
+}

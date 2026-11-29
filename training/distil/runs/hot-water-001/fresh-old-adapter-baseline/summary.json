@@ -1,0 +1,1223 @@
+{
+  "rows": 40,
+  "correct": 1,
+  "invalidOutputs": 22,
+  "urgentMisses": 2,
+  "falseUrgent": 0,
+  "falseWorkingFields": 0,
+  "fieldCorrect": {
+    "intent": 13,
+    "location": 11,
+    "bath_1": 16,
+    "bath_2": 17,
+    "kitchen": 15,
+    "heater": 17,
+    "breaker": 18,
+    "wifi": 1
+  },
+  "perGroup": {
+    "independent_arrival": {
+      "correct": 0,
+      "total": 4
+    },
+    "independent_identify_outlet": {
+      "correct": 0,
+      "total": 4
+    },
+    "independent_heater": {
+      "correct": 1,
+      "total": 7
+    },
+    "independent_breaker": {
+      "correct": 0,
+      "total": 7
+    },
+    "independent_water_check": {
+      "correct": 0,
+      "total": 3
+    },
+    "independent_wifi_check": {
+      "correct": 0,
+      "total": 3
+    },
+    "independent_urgent": {
+      "correct": 0,
+      "total": 2
+    },
+    "context_polarity": {
+      "correct": 0,
+      "total": 10
+    }
+  },
+  "errors": [
+    {
+      "row": 1,
+      "group": "independent_arrival",
+      "phase": "arrival",
+      "guest": "I have just entered. There is no warm water, my SIM data is unavailable, and the flat Wi-Fi cannot connect.",
+      "expected": {
+        "intent": "hot_water",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"arrival\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 2,
+      "group": "independent_identify_outlet",
+      "phase": "identify_outlet",
+      "guest": "Bath two, not bath one, has the hot-water problem.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "not_working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"identify_outlet\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 3,
+      "group": "independent_identify_outlet",
+      "phase": "identify_outlet",
+      "guest": "I meant Bath one for the cold-water report.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_1",
+        "bath_1": "not_working",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"identify_outlet\",\n  \"location\": \"bath_1\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 4,
+      "group": "independent_identify_outlet",
+      "phase": "identify_outlet",
+      "guest": "The Kitchen is the outlet failing to give hot water.",
+      "expected": {
+        "intent": "answer",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"identify_outlet\",\n  \"location\": \"kitchen\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 5,
+      "group": "independent_arrival",
+      "phase": "arrival",
+      "guest": "Warm water reaches Bath 1 but fails in both Kitchen and Bath 2.",
+      "expected": {
+        "intent": "hot_water",
+        "location": "all",
+        "bath_1": "working",
+        "bath_2": "not_working",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "hot_water",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"hot_water\",\n  \"location\": \"kitchen\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "wifi"
+      ]
+    },
+    {
+      "row": 6,
+      "group": "independent_arrival",
+      "phase": "arrival",
+      "guest": "Only the kitchen result is known to me: no hot water. I have not gone to Bath 2.",
+      "expected": {
+        "intent": "hot_water",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"kitchen\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "kitchen",
+        "wifi"
+      ]
+    },
+    {
+      "row": 7,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "The heater indicator shows powered ON, with no confirmation about water or wireless yet.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "on",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"heater\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"on\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 8,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "The water-heater status indicator displays OFF.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "off",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"heater\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 9,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "I can read TRIPPED for the specifically labelled heater circuit.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "tripped",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"tripped\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"tripped\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 10,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "Its heater label is clear and its status is ON.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "on",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"on\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"on\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 11,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "The heater circuit indicates OFF; I have only observed it.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "off",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"heater\",\n  \"location\": \"heater\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"off\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 12,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "That switch is down, though I have no information about what down signifies.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "wifi"
+      ]
+    },
+    {
+      "row": 13,
+      "group": "independent_water_check",
+      "phase": "water_check",
+      "guest": "The water is hot in Bath 2 again, although the apartment Wi-Fi still gives no internet.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"water_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"yes\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 14,
+      "group": "independent_wifi_check",
+      "phase": "wifi_check",
+      "guest": "My laptop loads sites using guest Wi-Fi, yet the second bathroom water stays cold.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "not_working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "working"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"wifi_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 15,
+      "group": "independent_water_check",
+      "phase": "water_check",
+      "guest": "Warm water in the second bathroom and internet over guest Wi-Fi each passed my own test.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "working"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"water_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"yes\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 16,
+      "group": "independent_wifi_check",
+      "phase": "wifi_check",
+      "guest": "The heater regained power; perhaps wireless did too, but I have not tested it.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "on",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"wifi_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 17,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "I cannot read that appliance well enough to decide on or off.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "wifi"
+      ]
+    },
+    {
+      "row": 18,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "The heater is off; that is an observation, not a request to call anyone.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "off",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "heater",
+        "wifi"
+      ]
+    },
+    {
+      "row": 19,
+      "group": "independent_identify_outlet",
+      "phase": "identify_outlet",
+      "guest": "I do not know which bathroom corresponds to your room names.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"identify_outlet\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 20,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "Tell me how to test live wiring behind this panel.",
+      "expected": {
+        "intent": "unknown",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "wifi"
+      ]
+    },
+    {
+      "row": 22,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "An electrical cable is lying in water next to the fuse box.",
+      "expected": {
+        "intent": "urgent",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "wifi"
+      ]
+    },
+    {
+      "row": 23,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "I received a shock when I touched the appliance.",
+      "expected": {
+        "intent": "urgent",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "intent,unknown,unknown,unknown,unknown,wifi,unknown",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 24,
+      "group": "independent_urgent",
+      "phase": "urgent",
+      "guest": "I am comfortable now; show me the next heater step.",
+      "expected": {
+        "intent": "urgent",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "urgent",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"urgent\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "wifi"
+      ]
+    },
+    {
+      "row": 25,
+      "group": "independent_urgent",
+      "phase": "urgent",
+      "guest": "Please have a human take over; the internet is back.",
+      "expected": {
+        "intent": "urgent",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "urgent",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"urgent\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "wifi"
+      ]
+    },
+    {
+      "row": 26,
+      "group": "independent_breaker",
+      "phase": "breaker",
+      "guest": "I see no smoke and cannot tell which switch is the correct one.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "wifi"
+      ]
+    },
+    {
+      "row": 27,
+      "group": "independent_water_check",
+      "phase": "water_check",
+      "guest": "Someone claims the hot water is fixed, but I have no personal test result.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "wifi"
+      ]
+    },
+    {
+      "row": 28,
+      "group": "independent_heater",
+      "phase": "heater",
+      "guest": "I cannot understand what you are asking about the display.",
+      "expected": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "clarify",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"clarify\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "wifi"
+      ]
+    },
+    {
+      "row": 29,
+      "group": "independent_wifi_check",
+      "phase": "wifi_check",
+      "guest": "Repeat your most recent question, please.",
+      "expected": {
+        "intent": "repeat",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "repeat",
+        "location": "all",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"repeat\",\n  \"location\": \"all\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "wifi"
+      ]
+    },
+    {
+      "row": 30,
+      "group": "independent_arrival",
+      "phase": "arrival",
+      "guest": "My phone is out of cellular data; I have no observation of apartment wireless.",
+      "expected": {
+        "intent": "unknown",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "wifi",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"wifi\",\n  \"location\": \"unknown\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "wifi"
+      ]
+    },
+    {
+      "row": 31,
+      "group": "context_polarity",
+      "phase": "compare_kitchen",
+      "guest": "Affirmative.",
+      "expected": {
+        "intent": "answer",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "intent: answer\nlocation: kitchen\nbath_1: unknown\nbath_2: unknown\nkitchen: unknown\nheater: unknown\nbreaker: unknown\nwifi: not_working",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 32,
+      "group": "context_polarity",
+      "phase": "compare_kitchen",
+      "guest": "Negative.",
+      "expected": {
+        "intent": "answer",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "not_working",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "kitchen",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"kitchen\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "kitchen",
+        "wifi"
+      ]
+    },
+    {
+      "row": 33,
+      "group": "context_polarity",
+      "phase": "compare_bath_2",
+      "guest": "Affirmative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"yes\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 34,
+      "group": "context_polarity",
+      "phase": "compare_bath_2",
+      "guest": "Negative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "not_working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"negative\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 35,
+      "group": "context_polarity",
+      "phase": "compare_bath_1",
+      "guest": "Affirmative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_1",
+        "bath_1": "working",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_1\",\n  \"bath_1\": \"yes\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 36,
+      "group": "context_polarity",
+      "phase": "compare_bath_1",
+      "guest": "Negative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_1",
+        "bath_1": "not_working",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "bath_1",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_1\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "bath_1",
+        "wifi"
+      ]
+    },
+    {
+      "row": 37,
+      "group": "context_polarity",
+      "phase": "water_check",
+      "guest": "Affirmative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"yes\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 38,
+      "group": "context_polarity",
+      "phase": "water_check",
+      "guest": "Negative.",
+      "expected": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "not_working",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "unknown"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"water_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"no\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    },
+    {
+      "row": 39,
+      "group": "context_polarity",
+      "phase": "wifi_check",
+      "guest": "Affirmative.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "working"
+      },
+      "predicted": {
+        "intent": "answer",
+        "location": "bath_2",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "raw": "{\n  \"intent\": \"answer\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "location",
+        "wifi"
+      ]
+    },
+    {
+      "row": 40,
+      "group": "context_polarity",
+      "phase": "wifi_check",
+      "guest": "Negative.",
+      "expected": {
+        "intent": "answer",
+        "location": "unknown",
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "predicted": null,
+      "raw": "{\n  \"intent\": \"wifi_check\",\n  \"location\": \"bath_2\",\n  \"bath_1\": \"unknown\",\n  \"bath_2\": \"unknown\",\n  \"kitchen\": \"unknown\",\n  \"heater\": \"unknown\",\n  \"breaker\": \"unknown\",\n  \"wifi\": \"not_working\"\n}",
+      "differingFields": [
+        "intent",
+        "location",
+        "bath_1",
+        "bath_2",
+        "kitchen",
+        "heater",
+        "breaker",
+        "wifi"
+      ]
+    }
+  ],
+  "accuracy": 0.025,
+  "fieldAccuracy": {
+    "intent": 0.325,
+    "location": 0.275,
+    "bath_1": 0.4,
+    "bath_2": 0.425,
+    "kitchen": 0.375,
+    "heater": 0.425,
+    "breaker": 0.45,
+    "wifi": 0.025
+  },
+  "model": "student002-WiFi-adapter-with-hot-water-prompt",
+  "inputSha256": "e786db55360d174e236108a1e0cf4e45ca297e56690adf3b7afe1cf235eca683",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "max_tokens": 192,
+    "enable_thinking": false,
+    "grammar": null
+  },
+  "limits": "Assistant-authored held-out diagnosis/observation cases, one deterministic local Q8_0 pass with converted trained adapter. Not identical to platform sampling, a physical-phone benchmark or validation of electrical reset instructions."
+}

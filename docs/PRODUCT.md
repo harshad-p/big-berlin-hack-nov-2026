@@ -164,3 +164,11 @@ The user-authorized manual demo starts AI grouping immediately when a guest case
 The operator view places tickets inside their confirmed shared-incident panel, with a linked-request count, member references and matching incident badges. Unlinked requests remain separate. Individual status/history and controls remain available inside each ticket; closure or reopening does not hide its group membership. This is visual grouping, preserving independent guest cases.
 
 An unpowered router remains a local problem, and the operator view explicitly explains why it was not linked. For the broadband-outage demo, report devices connected to Wi-Fi with no internet, then choose Get help after the first assistant reply. The replay hides the original manual seed and manual linking controls so they cannot be confused with automatic external matching. The monitoring and shared-incident sections have a consistent 20px gap.
+
+## M5 native offline Wi-Fi checkpoint
+
+User authorized the current trained model for a time-limited native iPhone demo, with retraining deferred. Separate Ramu Kaaka SwiftUI app bundles the fictional apartment guide, model and trained adapter; free text is classified on-device and application-owned replies/state/safety checks remain authoritative. Conversation/drafts and pending local handover survive relaunch. Pending requests are explicitly not received by support. This checkpoint does not implement native online voice, real host delivery or backend reconnection sync; those remain full-M5 work.
+
+## M5 selected emergency scenario
+
+User rejected Wi-Fi/access/hot-water examples and approved an arrival-time flooding story: no mobile data, water leaking under a sink, saved fictional emergency guide, safety assessment, exact reference match, one approved containment action, and guest-confirmed stopped flow. Current native default is this controlled fictional water-leak flow; previous Wi-Fi history is preserved. Contained never means plumbing repaired, and the local report is never presented as received. Real property valve instructions have not been supplied/verified.

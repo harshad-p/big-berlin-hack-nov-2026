@@ -12,3 +12,6 @@ native/InferenceProbe/Artifacts/
 native/InferenceProbe/**/xcuserdata/
 
 .data/
+
+native/OfflineDemo/Artifacts/
+native/OfflineDemo/**/xcuserdata/

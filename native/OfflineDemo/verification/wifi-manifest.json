@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "scope": "Native offline Wi-Fi checkpoint; full M5 sync remains pending",
+  "modelId": "8f425d8c-2beb-4658-bc4b-8acec30c3e6b",
+  "modelRetrained": false,
+  "nativeDomainChecks": 55,
+  "signedIosBuild": "passed",
+  "bundleAssetsHashesVerified": true,
+  "installation": "passed after USB connection/unlock; initial wireless attempt timed out",
+  "physicalTrainedInference": "passed: 3 actual adapter-backed calls on iPhone13,4/iOS27.2.1",
+  "airplaneModeAndRelaunch": "manual guest UI/airplane check requested; pending",
+  "reconnectionSync": "not implemented; all requests remain not received",
+  "packSha256": "bdf36a025ffed327c0cd59e059aeed1efc3efd676c0a76ff942367d910fd1437",
+  "safetyLimits": "Bounded English application guards; model not sole safety authority; not comprehensive emergency detection",
+  "phoneServiceChecks": "passed: resolution, disk reload, pending deduplication, gas guard and urgent latch",
+  "modelQualityNote": "Third device service-check utterance classified echo rather than completion; explicit Done choice completed the flow. Not a claim of perfect model accuracy."
+}

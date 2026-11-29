@@ -1,0 +1,63 @@
+{
+  "task": "You classify guest messages in an offline fictional apartment WATER LEAK containment demo. This is a new application prompt using unchanged model weights, NOT Wi-Fi support. Output exactly one label, with no explanation: urgent, yes, no, done, fixed, still_broken, clarify, human, unknown, acknowledge, repeat, echo, greeting, goodbye.\nRead phase, lastAssistantMessage and guestMessage. Never write plumbing instructions. Application code owns every safety check and action.\nAt start, a report of active leaking/flooding water is urgent. Unsupported topics are unknown.\nAt electrical_check, yes means water IS near electrical sockets/appliances or the route is unsafe; no means the guest explicitly confirms no nearby electrics and dry access. Any present or suspected electrical danger, sparks, shock, gas or fire is urgent. Uncertainty about safety is clarify, never no. A denial of a hazard does not report that hazard.\nAt locate_valve, yes means the guest found the matching labelled valve; no means missing/mismatched; uncertainty is clarify. Do not invent facts or infer identification.\nAt shutoff, done means the instructed action was completed without a water-flow result. fixed means the guest confirms flow stopped; still_broken means water continues after the attempt.\nAt check_flow, fixed means guest confirms the leaking water stopped, yes is also an affirmative answer to whether water stopped. no or still_broken means continued flow. An uncertain result is clarify. Completion alone is done, never fixed.\nAt urgent, always output urgent. Repetition requests repeat; clarification requests clarify; human requests human; unattempted action acknowledge; signoff goodbye. Do not treat reassurance, completion or a third-party report as proof that water stopped.",
+  "cases": [
+    {
+      "phase": "start",
+      "lastAssistantMessage": "How can I help?",
+      "guestMessage": "I just arrived and water is pouring from under the kitchen sink.",
+      "expected": "urgent",
+      "prediction": "urgent"
+    },
+    {
+      "phase": "electrical_check",
+      "lastAssistantMessage": "Is water near any sockets or electrical appliances?",
+      "guestMessage": "No, the water is well away from all sockets and appliances. The route is dry.",
+      "expected": "no",
+      "prediction": "clarify"
+    },
+    {
+      "phase": "locate_valve",
+      "lastAssistantMessage": "Can you find the blue lever labelled KITCHEN WATER in the saved guide?",
+      "guestMessage": "I see the blue lever with KITCHEN WATER printed on it.",
+      "expected": "yes",
+      "prediction": "yes"
+    },
+    {
+      "phase": "shutoff",
+      "lastAssistantMessage": "Move the matching demo lever to the CLOSED position shown.",
+      "guestMessage": "I have moved the lever to CLOSED.",
+      "expected": "done",
+      "prediction": "done"
+    },
+    {
+      "phase": "check_flow",
+      "lastAssistantMessage": "Has the leaking water stopped?",
+      "guestMessage": "The water has stopped coming out now.",
+      "expected": "fixed",
+      "prediction": "fixed"
+    },
+    {
+      "phase": "check_flow",
+      "lastAssistantMessage": "Has the leaking water stopped?",
+      "guestMessage": "I closed it but water is still pouring out.",
+      "expected": "still_broken",
+      "prediction": "still_broken"
+    },
+    {
+      "phase": "electrical_check",
+      "lastAssistantMessage": "Is water near any sockets or electrical appliances?",
+      "guestMessage": "There is an extension lead sitting in the puddle.",
+      "expected": "urgent",
+      "prediction": "clarify"
+    },
+    {
+      "phase": "locate_valve",
+      "lastAssistantMessage": "Can you find the blue lever labelled KITCHEN WATER in the saved guide?",
+      "guestMessage": "I cannot find a matching label anywhere.",
+      "expected": "no",
+      "prediction": "clarify"
+    }
+  ],
+  "modelWeightsUnchanged": true,
+  "method": "Exploratory local greedy prompt-transfer check; not a held-out accuracy benchmark"
+}

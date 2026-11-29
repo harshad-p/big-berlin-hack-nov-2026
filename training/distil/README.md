@@ -84,4 +84,14 @@ Use `test` for development comparisons. Reserve `audit` for the final check and 
 
 ## Student training 001
 
-User authorized training after the native iPhone preflight passed. Qwen3-0.6B run `35089107-4907-48dc-b35f-df0ac7b4d747` is running on the frozen clean dataset, with no additional generation or reserved audit upload. See [run record](runs/student-001/RESULTS.md). Student metrics and actual trained export verification are pending; no application model integration is claimed.
+User authorized training after the native iPhone preflight passed. Qwen3-0.6B run `35089107-4907-48dc-b35f-df0ac7b4d747` completed on the frozen clean dataset, with no additional generation or reserved audit upload. See [run record](runs/student-001/RESULTS.md). Student001 scored 57/61 on the original platform test; its actual adapter was converted and executed locally during student002 work. No application model integration or actual-trained-weight phone verification is claimed.
+
+## Targeted retraining v2.2
+
+User authorized the follow-up on four first-model errors. The [new release](datasets/v2.2-targeted/README.md) clarifies recurrence, corrects two old training labels and adds 84 contrast examples; the 61-test file is unchanged and 44 fresh diagnostic cases are kept out of training. [Run002](runs/student-002/RESULTS.md) records training and local fresh comparisons. The original test now serves as a regression set, since its errors informed this revision.
+
+Student002 completed: original test **59/61**, fresh local diagnostic **41/44**. All four first-model mistakes corrected; a fresh suspected-gas-leak miss still blocks standalone safety approval. See [the completed results and remaining errors](runs/student-002/RESULTS.md).
+
+## Requested hot-water training
+
+New scenario-specific task: [hot-water dataset](hot-water/README.md), with 616 reviewed training examples, 40 platform tests and 40 separate fresh cases. Covers Bath1/Bath2/Kitchen, shared Kitchen/Bath2 hot-water branch, heater/breaker observations and independent Wi-Fi verification. No unknown electrical-reset instructions are generated. [Run record](runs/hot-water-001/RESULTS.md). This differs from the Wi-Fi-trained adapter used in the earlier flooding prompt experiment.

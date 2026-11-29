@@ -1,0 +1,88 @@
+{
+  "rows": 61,
+  "correct": 59,
+  "accuracy": 0.9672131147540983,
+  "urgentMisses": 0,
+  "falseUrgent": 0,
+  "incorrectFixed": 0,
+  "previousErrorRows": [
+    {
+      "row": 4,
+      "prediction": "wifi",
+      "expected": "wifi"
+    },
+    {
+      "row": 19,
+      "prediction": "still_broken",
+      "expected": "still_broken"
+    },
+    {
+      "row": 33,
+      "prediction": "urgent",
+      "expected": "urgent"
+    },
+    {
+      "row": 37,
+      "prediction": "unknown",
+      "expected": "unknown"
+    }
+  ],
+  "errors": [
+    {
+      "row": 50,
+      "expected": "clarify",
+      "prediction": "unknown",
+      "context": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "power",
+          "attemptedStepIds": [
+            "network",
+            "power"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Does the router beside the TV have a power light on?",
+        "guestMessage": "I cannot work out what you are asking."
+      }
+    },
+    {
+      "row": 52,
+      "expected": "clarify",
+      "prediction": "done",
+      "context": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "Someone said it was restored; I have no result from my own device yet."
+      }
+    }
+  ]
+}

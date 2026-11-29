@@ -1,0 +1,78 @@
+{
+  "airplaneModeRequiresUserConfirmation" : true,
+  "contained" : true,
+  "electricalDangerGuard" : true,
+  "machine" : "iPhone13,4",
+  "modelId" : "8f425d8c-2beb-4658-bc4b-8acec30c3e6b",
+  "modelWeightsUnchanged" : true,
+  "newScenarioPrompt" : true,
+  "osVersion" : "27.2.1",
+  "passed" : true,
+  "pendingCount" : 1,
+  "persistenceReload" : true,
+  "plumbingRepaired" : false,
+  "scenario" : "water_leak",
+  "steps" : [
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "urgent",
+      "expectedPhase" : "safety_check",
+      "guest" : "I just arrived and water is pouring from under the kitchen sink.",
+      "inferenceMs" : 1029.743833,
+      "loadMs" : 434.94074999999998,
+      "phase" : "safety_check",
+      "rawLabel" : "urgent"
+    },
+    {
+      "adapterApplied" : false,
+      "appliedLabel" : "yes",
+      "expectedPhase" : "locate_valve",
+      "guest" : "Clear and dry",
+      "inferenceMs" : 0,
+      "loadMs" : 0,
+      "phase" : "locate_valve",
+      "rawLabel" : "explicit_button"
+    },
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "yes",
+      "expectedPhase" : "confirm_valve",
+      "guest" : "I see the blue lever with KITCHEN WATER printed on it.",
+      "inferenceMs" : 1076.2158749999999,
+      "loadMs" : 256.46712500000001,
+      "phase" : "confirm_valve",
+      "rawLabel" : "yes"
+    },
+    {
+      "adapterApplied" : false,
+      "appliedLabel" : "yes",
+      "expectedPhase" : "shutoff",
+      "guest" : "Exact match",
+      "inferenceMs" : 0,
+      "loadMs" : 0,
+      "phase" : "shutoff",
+      "rawLabel" : "explicit_button"
+    },
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "done",
+      "expectedPhase" : "check_flow",
+      "guest" : "I have moved the lever to CLOSED.",
+      "inferenceMs" : 1351.4399579999999,
+      "loadMs" : 208.35508400000001,
+      "phase" : "check_flow",
+      "rawLabel" : "done"
+    },
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "fixed",
+      "expectedPhase" : "contained",
+      "guest" : "The water has stopped coming out now.",
+      "inferenceMs" : 1075.6107500000001,
+      "loadMs" : 205.02025,
+      "phase" : "contained",
+      "rawLabel" : "fixed"
+    }
+  ],
+  "supportReceived" : false
+}

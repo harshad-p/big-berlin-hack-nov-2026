@@ -1,0 +1,376 @@
+{
+  "arrival": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "arrival",
+      "focusOutlet": "unknown",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "What can I help you with?"
+  },
+  "identify_outlet": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "identify_outlet",
+      "focusOutlet": "unknown",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Where is hot water missing: Bath 1, Bath 2, or Kitchen?"
+  },
+  "compare_kitchen": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "compare_kitchen",
+      "focusOutlet": "kitchen",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Is hot water working in the Kitchen?"
+  },
+  "compare_bath_2": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "compare_bath_2",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Is hot water working in Bath 2?"
+  },
+  "compare_bath_1": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "compare_bath_1",
+      "focusOutlet": "bath_1",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Is hot water working in Bath 1?"
+  },
+  "heater": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "heater",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Without opening or touching anything, does the relevant heater indicator show on or off?"
+  },
+  "breaker": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "breaker",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Only if visible without touching anything, does the clearly labelled heater breaker show on, off, tripped, or an unclear state?"
+  },
+  "water_check": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "water_check",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Is hot water working in Bath 2 now?"
+  },
+  "wifi_check": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "wifi_check",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Can your device load a webpage using the apartment Wi-Fi now?"
+  },
+  "handover": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "handover",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Your request is saved locally. Support has not received it."
+  },
+  "urgent": {
+    "knowledgeVersion": "hot-water-1",
+    "knowledge": {
+      "version": "hot-water-1",
+      "outlets": [
+        "bath_1",
+        "bath_2",
+        "kitchen"
+      ],
+      "sharedHotWaterBranch": [
+        "kitchen",
+        "bath_2"
+      ],
+      "bath1Connection": "not documented",
+      "heaterModel": "not supplied",
+      "breakerType": "not supplied",
+      "heaterRouterSharedPower": "not verified",
+      "approvedResetProcedure": null
+    },
+    "state": {
+      "phase": "urgent",
+      "focusOutlet": "bath_2",
+      "observations": {
+        "bath_1": "unknown",
+        "bath_2": "unknown",
+        "kitchen": "unknown",
+        "heater": "unknown",
+        "breaker": "unknown",
+        "wifi": "not_working"
+      },
+      "attemptedStepIds": []
+    },
+    "lastAssistantMessage": "Stop troubleshooting and move to safety. Do not touch electrical equipment; call 112 if there is immediate danger."
+  }
+}

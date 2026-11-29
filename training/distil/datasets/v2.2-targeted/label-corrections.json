@@ -1,0 +1,14 @@
+[
+  {
+    "sourceTrainRow": 30,
+    "from": "still_broken",
+    "to": "wifi",
+    "reason": "Generic recurrence/new episode; no explicitly failed brief recovery or current repair attempt."
+  },
+  {
+    "sourceTrainRow": 211,
+    "from": "still_broken",
+    "to": "wifi",
+    "reason": "Generic recurrence/new episode; no explicitly failed brief recovery or current repair attempt."
+  }
+]

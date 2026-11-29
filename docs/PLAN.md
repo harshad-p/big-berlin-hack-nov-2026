@@ -118,3 +118,11 @@ Select extensions individually after core review; they are not prerequisites for
 - Run unit tests, type checking, lint, and production build once scripts exist.
 - Real-provider checks are explicit manual/integration checks, never silently part of the unit suite.
 - Record commands and results in PROGRESS.md; never mark unrun checks passed.
+
+### M5 current authorized phone checkpoint — 2026-11-29
+
+Prioritize the native offline Wi-Fi demo with student002 and application safety checks; defer retraining. Deliver My stay/guide/chat, bundled hash-verified readiness, actual trained native inference, persisted chat/attempts/local pending requests, and physical airplane-mode/relaunch verification. Full M5 reconnection sync/support acknowledgment, conflict handling and native online-session continuity remain pending; do not mark the whole milestone complete from this offline checkpoint.
+
+### M5 scenario change — flooding
+
+User approved replacing the Wi-Fi demonstration with fictional leak containment after first arrival without mobile data. Retain current weights and defer retraining. Test prompt transfer explicitly; require application-controlled dry-route/electrical checks and deliberate exact-valve confirmation before instruction. Preserve pending report/history; label containment separately from repair. Real property instructions and full backend sync remain outside the controlled demo.

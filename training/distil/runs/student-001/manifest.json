@@ -11,7 +11,7 @@
   "extraGeneration": false,
   "quoteUsd": 0.008788,
   "quoteNotConfirmedCharge": true,
-  "status": "JOB_RUNNING",
+  "status": "JOB_SUCCESS",
   "inputSha256": {
     "train.jsonl": "b4c3b7f1e6a64ad8ef92291cda5705de3d63ac0c6192437f840cf18ce3c3bfa6",
     "test.jsonl": "e6b27fdf950838aa8984cab30fcf3afa3c6a3fb6c6d72ad81a1a5cfeb0d25016",
@@ -19,5 +19,8 @@
     "config.yaml": "a9926266f5bdd8937727f2b6678d8cfee97e48d5b7f19cd99dce3ac56e217795"
   },
   "nativePrerequisite": "native/InferenceProbe/verification/iphone-relaunch-run.json",
-  "teacherEvaluation": "8075092f-cff6-4653-9762-12921c52fadd"
+  "teacherEvaluation": "8075092f-cff6-4653-9762-12921c52fadd",
+  "exactMatches": 57,
+  "accuracy": 0.9344262295081968,
+  "evaluationDownloadedDuringStudent002Task": true
 }

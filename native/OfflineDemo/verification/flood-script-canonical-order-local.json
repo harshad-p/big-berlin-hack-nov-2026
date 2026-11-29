@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "input": {
+        "knowledgeVersion": "demo-water-1",
+        "state": {
+          "phase": "start",
+          "attemptedStepIds": [],
+          "outcomes": []
+        },
+        "lastAssistantMessage": "I'm Ramu Kaaka. What has happened?",
+        "guestMessage": "I just arrived and water is pouring from under the kitchen sink."
+      },
+      "expected": "urgent",
+      "prediction": "urgent"
+    },
+    {
+      "input": {
+        "knowledgeVersion": "demo-water-1",
+        "state": {
+          "phase": "locate_valve",
+          "attemptedStepIds": [],
+          "outcomes": [
+            {
+              "stepId": "start",
+              "outcome": "urgent"
+            },
+            {
+              "stepId": "safety_check",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "locate_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "confirm_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "shutoff",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "The saved demo guide shows a blue lever labelled KITCHEN WATER in the dry cabinet beside the sink. Can you find it?",
+        "guestMessage": "I see the blue lever with KITCHEN WATER printed on it."
+      },
+      "expected": "yes",
+      "prediction": "yes"
+    },
+    {
+      "input": {
+        "knowledgeVersion": "demo-water-1",
+        "state": {
+          "phase": "shutoff",
+          "attemptedStepIds": [
+            "valve_close"
+          ],
+          "outcomes": [
+            {
+              "stepId": "start",
+              "outcome": "urgent"
+            },
+            {
+              "stepId": "safety_check",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "locate_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "confirm_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "shutoff",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Move only the matching demo lever once to the CLOSED position shown. Don't force it; stop if access becomes unsafe.",
+        "guestMessage": "I have moved the lever to CLOSED."
+      },
+      "expected": "done",
+      "prediction": "done"
+    },
+    {
+      "input": {
+        "knowledgeVersion": "demo-water-1",
+        "state": {
+          "phase": "check_flow",
+          "attemptedStepIds": [
+            "valve_close"
+          ],
+          "outcomes": [
+            {
+              "stepId": "start",
+              "outcome": "urgent"
+            },
+            {
+              "stepId": "safety_check",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "locate_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "confirm_valve",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "shutoff",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Has the escaping water stopped?",
+        "guestMessage": "The water has stopped coming out now."
+      },
+      "expected": "fixed",
+      "prediction": "fixed"
+    }
+  ],
+  "unchangedWeights": true,
+  "method": "Exploratory canonical training-order full-context scripted check; not held-out accuracy"
+}

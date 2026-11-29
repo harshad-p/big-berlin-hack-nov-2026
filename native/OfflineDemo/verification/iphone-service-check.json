@@ -1,0 +1,42 @@
+{
+  "airplaneModeRequiresUserConfirmation" : true,
+  "gasGuardAndUrgentLatch" : true,
+  "knowledgeVersion" : "demo-wifi-2",
+  "machine" : "iPhone13,4",
+  "modelId" : "8f425d8c-2beb-4658-bc4b-8acec30c3e6b",
+  "noNetworkInference" : true,
+  "osVersion" : "27.2.1",
+  "passed" : true,
+  "pendingDeduplicated" : true,
+  "persistenceReload" : true,
+  "resolved" : true,
+  "steps" : [
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "wifi",
+      "guest" : "I cannot use the apartment wireless on my tablet.",
+      "inferenceMs" : 3151.0524999999998,
+      "loadMs" : 1262.292042,
+      "phase" : "network",
+      "rawLabel" : "wifi"
+    },
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "yes",
+      "guest" : "The guest network appears in my list.",
+      "inferenceMs" : 2394.1134590000001,
+      "loadMs" : 266.899,
+      "phase" : "connect",
+      "rawLabel" : "yes"
+    },
+    {
+      "adapterApplied" : true,
+      "appliedLabel" : "echo",
+      "guest" : "I joined it using the password; I haven't tested internet access.",
+      "inferenceMs" : 2454.4667930000001,
+      "loadMs" : 228.78604200000001,
+      "phase" : "connect",
+      "rawLabel" : "echo"
+    }
+  ]
+}

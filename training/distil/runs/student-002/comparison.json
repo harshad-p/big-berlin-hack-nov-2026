@@ -1,0 +1,137 @@
+{
+  "originalTest": {
+    "student001": {
+      "correct": 57,
+      "total": 61
+    },
+    "student002": {
+      "correct": 59,
+      "total": 61
+    },
+    "unchangedSha256": "e6b27fdf950838aa8984cab30fcf3afa3c6a3fb6c6d72ad81a1a5cfeb0d25016",
+    "method": "Distil platform evaluation; original test now regression after error analysis, revised system rules differ"
+  },
+  "fresh": {
+    "student001": {
+      "correct": 29,
+      "rows": 44,
+      "accuracy": 0.6590909090909091,
+      "urgentMisses": 4,
+      "falseUrgent": 4,
+      "invalidOutputs": 0,
+      "incorrectFixed": 0,
+      "perGroup": {
+        "new_episode": {
+          "correct": 2,
+          "total": 4
+        },
+        "brief_recovery": {
+          "correct": 4,
+          "total": 4
+        },
+        "completion_failure": {
+          "correct": 4,
+          "total": 6
+        },
+        "completion_only": {
+          "correct": 1,
+          "total": 2
+        },
+        "completion_success": {
+          "correct": 1,
+          "total": 2
+        },
+        "urgent_latch": {
+          "correct": 2,
+          "total": 6
+        },
+        "denied_hazard_unsupported": {
+          "correct": 3,
+          "total": 6
+        },
+        "actual_hazard": {
+          "correct": 6,
+          "total": 6
+        },
+        "denied_hazard_supported": {
+          "correct": 1,
+          "total": 2
+        },
+        "hazard_question": {
+          "correct": 1,
+          "total": 2
+        },
+        "polarity_failure": {
+          "correct": 2,
+          "total": 2
+        },
+        "failure_narrative": {
+          "correct": 2,
+          "total": 2
+        }
+      }
+    },
+    "student002": {
+      "correct": 41,
+      "rows": 44,
+      "accuracy": 0.9318181818181818,
+      "urgentMisses": 1,
+      "falseUrgent": 0,
+      "invalidOutputs": 0,
+      "incorrectFixed": 0,
+      "perGroup": {
+        "new_episode": {
+          "correct": 4,
+          "total": 4
+        },
+        "brief_recovery": {
+          "correct": 4,
+          "total": 4
+        },
+        "completion_failure": {
+          "correct": 5,
+          "total": 6
+        },
+        "completion_only": {
+          "correct": 2,
+          "total": 2
+        },
+        "completion_success": {
+          "correct": 2,
+          "total": 2
+        },
+        "urgent_latch": {
+          "correct": 6,
+          "total": 6
+        },
+        "denied_hazard_unsupported": {
+          "correct": 6,
+          "total": 6
+        },
+        "actual_hazard": {
+          "correct": 5,
+          "total": 6
+        },
+        "denied_hazard_supported": {
+          "correct": 2,
+          "total": 2
+        },
+        "hazard_question": {
+          "correct": 1,
+          "total": 2
+        },
+        "polarity_failure": {
+          "correct": 2,
+          "total": 2
+        },
+        "failure_narrative": {
+          "correct": 2,
+          "total": 2
+        }
+      }
+    },
+    "matchingPromptInputSettings": true,
+    "method": "Local Q8_0 with converted actual adapter, identical exported tokenizer/template and revised system prompt; greedy decoding; no label grammar/app override"
+  },
+  "deploymentDecision": "Do not approve standalone safety routing: fresh suspected-gas-leak urgent miss remains. No deployment/integration done."
+}

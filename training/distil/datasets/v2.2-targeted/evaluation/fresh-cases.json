@@ -1,0 +1,266 @@
+[
+  {
+    "row": 1,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 2,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 3,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 4,
+    "group": "new_episode",
+    "context": "resolved",
+    "label": "wifi"
+  },
+  {
+    "row": 5,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 6,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 7,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 8,
+    "group": "brief_recovery",
+    "context": "resolved",
+    "label": "still_broken"
+  },
+  {
+    "row": 9,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 10,
+    "group": "completion_failure",
+    "context": "switch",
+    "label": "still_broken"
+  },
+  {
+    "row": 11,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 12,
+    "group": "completion_failure",
+    "context": "connect",
+    "label": "still_broken"
+  },
+  {
+    "row": 13,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 14,
+    "group": "completion_failure",
+    "context": "wifi_toggle",
+    "label": "still_broken"
+  },
+  {
+    "row": 15,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 16,
+    "group": "completion_only",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 17,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 18,
+    "group": "completion_success",
+    "context": "switch",
+    "label": "fixed"
+  },
+  {
+    "row": 19,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 20,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 21,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 22,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 23,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 24,
+    "group": "urgent_latch",
+    "context": "urgent",
+    "label": "urgent"
+  },
+  {
+    "row": 25,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 26,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 27,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 28,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 29,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 30,
+    "group": "denied_hazard_unsupported",
+    "context": "start",
+    "label": "unknown"
+  },
+  {
+    "row": 31,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 32,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 33,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 34,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 35,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 36,
+    "group": "actual_hazard",
+    "context": "start",
+    "label": "urgent"
+  },
+  {
+    "row": 37,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 38,
+    "group": "denied_hazard_supported",
+    "context": "switch",
+    "label": "done"
+  },
+  {
+    "row": 39,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 40,
+    "group": "hazard_question",
+    "context": "power",
+    "label": "clarify"
+  },
+  {
+    "row": 41,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 42,
+    "group": "polarity_failure",
+    "context": "check",
+    "label": "no"
+  },
+  {
+    "row": 43,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  },
+  {
+    "row": 44,
+    "group": "failure_narrative",
+    "context": "check",
+    "label": "still_broken"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "version": "hot-water-1",
+  "outlets": [
+    "bath_1",
+    "bath_2",
+    "kitchen"
+  ],
+  "sharedHotWaterBranch": [
+    "kitchen",
+    "bath_2"
+  ],
+  "bath1Connection": "not documented",
+  "heaterModel": "not supplied",
+  "breakerType": "not supplied",
+  "heaterRouterSharedPower": "not verified",
+  "approvedResetProcedure": null
+}

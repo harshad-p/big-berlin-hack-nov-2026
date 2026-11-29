@@ -1,0 +1,34 @@
+{
+  "scenario": "water_leak",
+  "knowledgeVersion": "demo-water-1",
+  "modelId": "8f425d8c-2beb-4658-bc4b-8acec30c3e6b",
+  "retrained": false,
+  "modelAdaptation": "new application prompt with unchanged Wi-Fi-trained weights; scripted transfer checks only",
+  "nativeFloodChecks": 50,
+  "previousNativeChecks": 55,
+  "signedBuild": "passed",
+  "bundleAssetsVerified": true,
+  "packSha256": "39664fc9990283d00c32dc5e6cc52513b45d6591d776574d23da12b9812dd2e5",
+  "phoneAcceptance": "passed isolated service flow on actual iPhone13,4/iOS27.2.1; 4 real adapter-backed turns + 2 explicit confirmations",
+  "guardDesign": "dry safe route and explicit exact valve confirmation before canonical fictional shutoff instruction",
+  "fullM5Sync": "not implemented",
+  "installation": "passed",
+  "onPhoneLabelsCorrectForScript": "4/4",
+  "phoneInferenceMs": [
+    1029.743833,
+    1076.2158749999999,
+    1351.439958,
+    1075.61075
+  ],
+  "airplaneRelaunch": "passed: user confirmed airplane mode on/Wi-Fi off; CoreDevice terminated/relaunched app; distinct successful service result retrieved",
+  "offlineServiceEvidence": "flood-iphone-airplane-relaunch.json",
+  "offlineInferenceMs": [
+    1026.939541,
+    1068.120875,
+    1112.750958,
+    1070.535333
+  ],
+  "manualGuestUi": "user confirmed app opens; full manual guest flow not independently observed",
+  "supportReceived": false,
+  "plumbingRepaired": false
+}

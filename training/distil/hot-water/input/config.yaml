@@ -1,0 +1,18 @@
+base:
+  task: question-answering
+  student_model_name: Qwen3-0.6B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  enable_thinking: false
+  random_seed: 124
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+tuning:
+  lora_r: 64
+  lora_alpha_multiplier: 1
+  num_train_epochs: 4
+  enable_trainer_internal_eval: false
+  max_completion_length: 192
+  rlvr_dataset_size: 0
+synthgen:
+  train_generation_target: 0
+  test_generation_target: 0

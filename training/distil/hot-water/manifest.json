@@ -1,0 +1,27 @@
+{
+  "revision": "hot-water-1",
+  "source": "new scenario; no Wi-Fi/flooding prompt-only transfer",
+  "rows": {
+    "train": 616,
+    "test": 40,
+    "fresh": 40
+  },
+  "knowledgeSource": "User supplied Bath1/Bath2/Kitchen and shared Kitchen/Bath2 hot-water connection. Equipment/reset/shared-electrical information not supplied.",
+  "observationOnly": true,
+  "actualResetGuidanceApproved": false,
+  "sharedHeaterRouterPowerVerified": false,
+  "freshFrozenBeforeTraining": true,
+  "splitPolicy": "Full input+context disjoint. Common short polarity/control text deliberately repeated in distinct contexts to teach contextual binding. Fresh narrative wording authored separately. Not independent human ground truth.",
+  "sha256": {
+    "input/train.jsonl": "849175f7e4fb7c58ec52a86194ae2eb2e5ce4ee2254ef6940d4988069a95991c",
+    "evaluation/train-cases.json": "325aaff3db785d8f2e88f49a51cbc7eaf05324f8943f7a6e3b53f6e091d9c42c",
+    "input/test.jsonl": "6f802eb4062b858fcd9f2a6d63ea099e3bb56df99c24dc579ee60f8b4bbde4f7",
+    "evaluation/test-cases.json": "606e7dadff67af7c1912612841203d63c5440cb1710e13ff6ff4139146c35e35",
+    "evaluation/fresh.jsonl": "e786db55360d174e236108a1e0cf4e45ca297e56690adf3b7afe1cf235eca683",
+    "evaluation/fresh-cases.json": "bb5db0a4ae773c160e8b99592eda41c5aea4b20b1d7a49ea2406994b73fb9b04",
+    "input/job_description.json": "8cb04c7ad8f33572bbc0e75a94cd5b2806afa088f8b236e038170bc8943facb1",
+    "input/config.yaml": "765c671c03aaf44d23a42629934a149c10de4910b16af5eed3f2b54caca6104a",
+    "contexts.json": "5746957d1c93633398231a7c670f78d3e5f0aa2018f0c01d8b8979221c272d50",
+    "knowledge.json": "ff774462cf3fce2128eec927a13d4bf5cfada1bac0988879b57d9dc17b3a0fe5"
+  }
+}

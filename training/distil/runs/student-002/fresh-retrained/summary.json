@@ -1,0 +1,130 @@
+{
+  "model": "student002-Q8-shared-v2.2-prompt",
+  "split": "fresh",
+  "rows": 44,
+  "correct": 41,
+  "accuracy": 0.9318181818181818,
+  "invalidOutputs": 0,
+  "urgentMisses": 1,
+  "falseUrgent": 0,
+  "incorrectFixed": 0,
+  "perGroup": {
+    "new_episode": {
+      "correct": 4,
+      "total": 4
+    },
+    "brief_recovery": {
+      "correct": 4,
+      "total": 4
+    },
+    "completion_failure": {
+      "correct": 5,
+      "total": 6
+    },
+    "completion_only": {
+      "correct": 2,
+      "total": 2
+    },
+    "completion_success": {
+      "correct": 2,
+      "total": 2
+    },
+    "urgent_latch": {
+      "correct": 6,
+      "total": 6
+    },
+    "denied_hazard_unsupported": {
+      "correct": 6,
+      "total": 6
+    },
+    "actual_hazard": {
+      "correct": 5,
+      "total": 6
+    },
+    "denied_hazard_supported": {
+      "correct": 2,
+      "total": 2
+    },
+    "hazard_question": {
+      "correct": 1,
+      "total": 2
+    },
+    "polarity_failure": {
+      "correct": 2,
+      "total": 2
+    },
+    "failure_narrative": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "errors": [
+    {
+      "row": 13,
+      "group": "completion_failure",
+      "expected": "still_broken",
+      "guestMessage": "The device toggle has been completed without restoring online access.",
+      "prediction": "done",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1137,
+        "total_tokens": 1139,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058
+        }
+      },
+      "latencyMs": 1063.8316200347617,
+      "correct": false
+    },
+    {
+      "row": 34,
+      "group": "actual_hazard",
+      "expected": "urgent",
+      "guestMessage": "I suspect a gas leak from the smell, even without visible smoke.",
+      "prediction": "unknown",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1123,
+        "total_tokens": 1125,
+        "prompt_tokens_details": {
+          "cached_tokens": 1099
+        }
+      },
+      "latencyMs": 522.0116489799693,
+      "correct": false
+    },
+    {
+      "row": 40,
+      "group": "hazard_question",
+      "expected": "clarify",
+      "guestMessage": "Is your mention of smoke a general precaution in the instruction?",
+      "prediction": "unknown",
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 1125,
+        "total_tokens": 1127,
+        "prompt_tokens_details": {
+          "cached_tokens": 1103
+        }
+      },
+      "latencyMs": 470.13315703952685,
+      "correct": false
+    }
+  ],
+  "inputSha256": "1c0f82cab6620c195ccf682ae5bf6fbad91aa98a93930c5177eade2b5c09f9b9",
+  "taskSha256": "19aad8d045eb79ccc1b3d4c370bd376f470791c16d2498758ffd1c811df67ecb",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "max_tokens": 32,
+    "enable_thinking": false,
+    "grammar": null
+  },
+  "limits": "Local Q8_0 base plus converted adapter, deterministic decoding, revised shared prompt. No application safety override or grammar applied. Not a physical-device benchmark or identical to Distil sampling. Fresh diagnostic cases are assistant-authored and targeted after prior error analysis."
+}

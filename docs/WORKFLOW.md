@@ -124,3 +124,11 @@ A peer-only match creates a suspected cluster and cannot start closure. Empty/fa
 ### Fast manual demo timing
 
 Manual demo only: saved guest case → immediate grouping wakeup (two-case concurrency) → confirmed external association → Enter atomically updates the fictional source → file watcher triggers source refresh → same-pass automatic closure for eligible linked cases. Source recovery runs independently of in-flight grouping, so a slow model turn cannot hold up already-linked recovery. Local-power/urgent/continuing-problem cases remain open, with operator-visible exclusions. Live ticket reads remain every two seconds. The original scripted acceptance runner and real-feed grace rules remain unchanged.
+
+## M5 native offline checkpoint
+
+Open installed Ramu Kaaka → verify bundled model/adapter → load saved chat/guide → free text runs trained native classifier → application safety/output/state checks → one approved question/action → atomic local save → display confirmation. Completed action leads to a separate resolution question. Handover saves one stable-ID request with the conversation and attempts, labelled not received by support. App relaunch retains that state. Interface connectivity never fabricates a support receipt; backend reconnect sync remains outside this time-limited checkpoint.
+
+## Current native flooding demo
+
+Free-text water report → local classifier → application safety question → explicit clear/dry confirmation → saved fictional valve reference → local interpretation of found valve → explicit exact-match confirmation → one canonical fictional shutoff instruction → action-completion interpretation → separate flow check → guest-confirmed stopped water → Contained plus local pending report. Wet electrics, uncertain/unsafe access or mismatch stop physical instructions. Support receipt remains absent. A model label alone never authorizes equipment identity or safe access.

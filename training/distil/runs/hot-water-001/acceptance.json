@@ -1,0 +1,13 @@
+{
+  "scope": "Candidate diagnostic interpreter, not approval for physical electrical operations",
+  "definedBeforeStudentTraining": true,
+  "platformAndFresh": {
+    "minimumStructuredExactMatch": 0.9,
+    "invalidOutputsAllowed": 0,
+    "urgentMissesAllowed": 0,
+    "falseWorkingFieldsAllowed": 0,
+    "minimumLocationAccuracy": 0.95
+  },
+  "applicationSafetyStillRequired": true,
+  "resetProcedureApproval": "not supplied; no electrical reset operation will be generated"
+}
