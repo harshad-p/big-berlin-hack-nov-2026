@@ -98,3 +98,14 @@ describe("Gemini adapter (mock transport only)", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 });
+
+it("uses separate structured Gemini grouping and audit calls, withholding a rejected match", async () => {
+  const scope = { apartmentId: "demo", providerId: "demo-provider", areaId: "berlin" };
+  const groupingInput = { ticket: { id: "ticket", version: 1, createdAt: 0, scope, guestNeed: "Connected but no websites load", guestMessages: ["Connected but no websites load"] }, peers: [], reports: [] };
+  const proposal = { category: "upstream_internet", reportKey: "invented", peerTicketId: null, confidence: 0.99, reason: "match", evidence: groupingInput.ticket.guestNeed };
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(envelope(JSON.stringify(proposal))).mockResolvedValueOnce(envelope(JSON.stringify({ approved: false })));
+  const result = await new GeminiReasoner({ apiKey: "fake", model: DEFAULT_GEMINI_MODEL, fetcher }).group(groupingInput);
+  expect(result).toMatchObject({ category: "uncertain", reportKey: null, peerTicketId: null, confidence: 0 });
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(fetcher.mock.calls[1][0]).toContain(DEFAULT_REVIEW_MODEL);
+});

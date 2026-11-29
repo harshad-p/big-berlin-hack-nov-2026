@@ -75,7 +75,7 @@ Buttons: `Fixed` / `Still broken` / `Get help`
 - Two-way SMS through Vonage, using the same support logic and tickets, for basic phones or guests without mobile data. Requires cellular SMS service.
 - Optional Vonage 2FA, Tavily research, and Aikido submission preparation.
 
-An external outage does not resolve an affected guest’s ticket. Restoration is a reason to check in; guest confirmation can close their issue. A guest reporting “fixed” updates their own case, not every case linked to the outage.
+An external outage report does not establish guest-confirmed resolution. Under the user-authorized M4 extension, trusted recovery can administratively close an eligible case after a grace period; it is labelled Automatically closed, separately from guest-confirmed Resolved. A guest reporting “fixed” updates their own case, not every case linked to the outage.
 
 ## Customer outcomes to measure
 
@@ -131,7 +131,7 @@ Keep natural Gemini wording and a separate semantic review. Use a faster author 
 
 ## M3 delivered scope
 
-Human requests, exhausted checks and urgent reports save a ticket and the shared conversation to a local demo support inbox. The guest receives acknowledgment only after the session and ticket are persisted together. The minimal `/operator` view includes guest need, attempted fixes/outcomes, full text/voice history, ownership and status. An operator may report a fix and request confirmation; only the guest can resolve the request. A returning problem reopens the same case. Guests use **Check update** for operator status and **It’s fixed now** for confirmation, including before operator intervention.
+Human requests, exhausted checks and urgent reports save a ticket and the shared conversation to a local demo support inbox. The guest receives acknowledgment only after the session and ticket are persisted together. The minimal `/operator` view includes guest need, attempted fixes/outcomes, full text/voice history, ownership and status. An operator may report a fix and request confirmation; only the guest can establish guest-confirmed resolution. M4 separately supports administrative automatic closure. A returning problem reopens the same case. Guests use **Check update** for operator status and **It’s fixed now** for confirmation, including before operator intervention.
 
 This inbox represents local demo receipt, not contact with a real host or emergency dispatch. It has a separate localhost-only operator token; real booking/stay authentication is absent. One process/local disk only. Offline queues, shared outages and automatic follow-up remain later milestones. Browser drafts and mode do not survive a full reload; confirmed conversations do.
 
@@ -139,10 +139,28 @@ This inbox represents local demo receipt, not contact with a real host or emerge
 
 Keep guest chat and the operator **Live tickets** view visible beside each other. After token entry, the support view hides connection setup and automatically checks for saved changes every two seconds while visible. A prominent status and visible timeline show **Created → Resolved → Open again** on the same ticket. These are display labels for existing persisted states/events, not a new issue lifecycle. Conversation/attempted fixes and optional operator controls remain in disclosures. Read failures retain the last confirmed status and show interrupted updates; no optimistic resolution or reopening is inferred.
 
-## M4 delivered scope
+## M4 initial manual scope (retained fallback)
 
 The local demo includes one manually seeded Courtyard Wi-Fi outage. An operator explicitly links unresolved, nonurgent tickets with recorded Wi-Fi troubleshooting in that apartment. Generic help requests and other apartments are excluded. Linking preserves the individual issue, conversation and attempts.
 
 Operators report investigation or restoration. Restoration changes affected unresolved cases to Awaiting guest; it never resolves them. Guests use **Check update** to see a short update and, after restoration, **It’s fixed now** or **Still broken**. Confirmation closes only that guest’s case. Still broken keeps their case active without restarting checks. Resolved and urgent cases are excluded from incident-driven transitions. A returning problem reopens the same case.
 
-Reports are manual claims in the demo inbox, not independently verified repairs. There is no external detection, push notification, host contact or automatic guest voice announcement. Shared text/voice turns receive current incident metadata; ordinary speech still requires validated prose. M5 offline support remains separate.
+These fallback reports are manual claims in the demo inbox, not independently verified repairs. Automatic external detection is described below; push notifications, host contact and automatic guest voice announcements remain absent. Shared text/voice turns receive current incident metadata; ordinary speech still requires validated prose. M5 offline support remains separate.
+
+## M4 automatic incident management (supersedes confirmation-only closure)
+
+Gemini interprets each eligible case’s symptoms, compares provider/area/time and external evidence, and proposes a shared-incident association. A second Gemini call reviews that proposal. Application code validates the evidence and executes allowed transitions. Related cases without external evidence form a **suspected** cluster; proximity alone is insufficient, and that cluster cannot establish recovery.
+
+The server reads public Statuspage-compatible incident JSON at a configured interval (default 60 seconds). Provider, service area, apartment and component mappings are server-owned. A component’s investigating/identified/monitoring state remains active; only explicit resolved/postmortem data with a valid resolution timestamp can start recovery. Missing events, unknown sources or stale updates never imply healthy service. The initial live integration is Cloudflare’s public network status, including its verified Berlin component, not a claim that Cloudflare is the apartment’s residential ISP. This broad demo mapping has automatic closure disabled. An explicit fictional replay makes the complete lifecycle reproducible.
+
+For a trusted component mapping with automatic closure enabled, recovery puts affected eligible requests in Awaiting guest and starts a one-hour grace period. The guest sees concise notice of the deadline on Check update, with Fixed/Still broken controls. If fresh recovery evidence persists through the grace period and the guest has not returned with a continuing issue, application code closes the case **automatically**. No guest/operator action is required to advance the background process. Closure is labelled **Automatically closed after provider-reported recovery**, never “you confirmed it’s fixed.” Fixed still resolves only the confirming guest’s request. A returning problem reopens its original case and blocks further automatic closure of that case.
+
+Urgent cases, locally unpowered routers, weak/unrelated evidence, reported continuing problems and confirmed Resolved cases are excluded from automatic closure. Any nonconfirming guest turn after recovery conservatively blocks automatic closure. Source failures pause closure; fresh recovery must be observed for a new grace period after a source gap. No detection or recovery signal proves an individual device’s Wi-Fi is working. No real host dispatch, push notification, automatic voice announcement or M5 offline behavior is added.
+
+## M4 fast manual demo refinement
+
+The user-authorized manual demo starts AI grouping immediately when a guest case is saved and processes two independent cases concurrently. The fictional provider recovery control (Enter) has zero grace: eligible linked cases become Automatically closed in the same recovery pass. Only the live view's two-second read interval can delay display. Normal provider monitoring retains its configured polling/grace rules.
+
+The operator view places tickets inside their confirmed shared-incident panel, with a linked-request count, member references and matching incident badges. Unlinked requests remain separate. Individual status/history and controls remain available inside each ticket; closure or reopening does not hide its group membership. This is visual grouping, preserving independent guest cases.
+
+An unpowered router remains a local problem, and the operator view explicitly explains why it was not linked. For the broadband-outage demo, report devices connected to Wi-Fi with no internet, then choose Get help after the first assistant reply. The replay hides the original manual seed and manual linking controls so they cannot be confused with automatic external matching. The monitoring and shared-incident sections have a consistent 20px gap.

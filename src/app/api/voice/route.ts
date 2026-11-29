@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { support } from "../../../lib/server";
 import { Gradium } from "../../../lib/providers/gradium";
 import { ChatError } from "../../../lib/support/service";
+import { sessionCookieName } from "../../../lib/session-cookie";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
     const origin = `${url.protocol}//${authority}`;
     // No real stay authentication exists yet. Voice spending is local-demo only.
     if (request.headers.get("origin") !== origin || !["localhost", "127.0.0.1", "[::1]"].includes(new URL(origin).hostname)) return Response.json({ code: "invalid" }, { status: 403, headers });
-    const id = (await cookies()).get("guest-support-session")?.value;
+    const id = (await cookies()).get(sessionCookieName())?.value;
     if (!id) throw new ChatError("expired");
     const view = support.read(id);
     if (!request.headers.get("content-type")?.startsWith("application/json")) throw new ChatError("invalid");

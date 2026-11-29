@@ -35,6 +35,7 @@ export interface Reasoner {
 }
 export type ChatView = {
   ticket?: { id: string; status: import("./store").TicketStatus; owner: string | null;
+    autoCloseAt?: number;
     incident?: { id: string; status: import("./incidents").Incident["status"]; version: number; message: string } };
   messages: Message[];
   revision: number;

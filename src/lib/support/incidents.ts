@@ -4,13 +4,17 @@ export type Incident = {
   id: string; apartmentId: string; status: "investigating" | "restored"; version: number;
   updatedAt: number;
   receipts: Record<string, string>;
+  scope?: { providerId: string; areaId: string };
+  externalReportKey?: string;
+  suspected?: boolean;
+  recoveryObservedAt?: number;
 };
 // Manually seeded fictional incident, never inferred from a provider or guest.
 export const seededIncidents = (): Record<string, Incident> => ({
   "demo-courtyard-wifi": { id: "demo-courtyard-wifi", apartmentId: "demo-apartment-courtyard", status: "investigating", version: 1, updatedAt: 0, receipts: {} },
 });
 export function canAssociate(ticket: Ticket, incident: Incident) {
-  return !ticket.urgent && ticket.status !== "resolved" && !ticket.incidentId &&
+  return !incident.scope && !ticket.urgent && !["resolved", "auto_closed"].includes(ticket.status) && !ticket.incidentId &&
     ticket.apartmentId === incident.apartmentId && incident.status === "investigating" &&
     ticket.attemptedStepIds.includes("network");
 }

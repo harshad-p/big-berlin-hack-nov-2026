@@ -62,12 +62,15 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 
 ## M4 — Shared outages and follow-through
 
-- User authorized implementation on 2026-11-29. One manually seeded fictional Courtyard Wi-Fi incident, explicit operator association, versioned reports and guest Check update. No external detection or push delivery. Stop for review before M5.
-
-- Associate affected tickets with a manually seeded incident; external outage detection is not required.
-- Show concise incident updates and ask for confirmation after reported restoration.
-- Acceptance: outage association preserves unresolved guest issues; one guest’s confirmation closes only their issue.
-- Unit tests: association rules, restoration vs. resolution, per-guest confirmation, duplicate updates, stale event handling.
+- Initial manual outage flow is preserved as a demo fallback. User authorized extending M4 on 2026-11-29 with Gemini-powered grouping, external detection/recovery and automatic ticket closure. Stop for review before M5.
+- Gemini classifies symptoms and matches eligible tickets to supplied external incidents or related peer cases. Independently review model suggestions. Application code enforces provider/area/time scope, actual IDs, evidence quotes, confidence threshold, urgency, local-hardware exclusions and stale-write protection.
+- Consume public Statuspage-compatible JSON through a server adapter. Match configured provider/service-area/component IDs; retain source timestamps and explicit incident lifecycle. No router access. Missing events, failed requests, monitoring state and declining complaints are not recovery.
+- Poll in the existing Node process after explicit server configuration, independent of guest/operator activity. Expose monitoring health, grouping explanations and shared incidents in Live tickets.
+- Explicit trusted recovery starts a default one-hour grace period. Fresh repeated recovery evidence can automatically close eligible cases as **Automatically closed**, distinct from guest-confirmed **Resolved**. Continuing complaints, urgent/local problems and uncertain/broad reports cannot trigger automatic closure. A guest can reopen the same case.
+- User-requested fast manual demo refinement: group promptly after saved guest cases; Enter closes eligible linked replay cases immediately without grace/model waits. Preserve normal feed timing and local-fault exclusions; explain exclusions and use consistent operator section spacing.
+- Acceptance: two fictional cases are grouped and closed with zero operator mutations/guest closure actions; history and attempts remain; a complaint blocks/reopens only its case. Prove process-started background execution, persistence/restart, idempotency and failure handling.
+- Unit tests: source parsing/component filtering, explicit recovery, empty/error/stale/oversized data; AI schema/review/reference/scope validation; suspected clusters; closure deadlines and fresh-source checks; complaint/urgent exclusions; duplicate/stale events, concurrency, rollback, restart and UI labels/actions. No live APIs in unit tests.
+- Separate live verification: public source retrieval and Gemini grouping/adversarial scenarios. A reproducible fictional source replay verifies the complete timer/closure flow without claiming a real apartment outage. Cloudflare Berlin public network data is the accessible first integration and remains broad evidence; do not label it Vodafone or a residential circuit feed.
 
 ## M5 — Offline text support and trained local model
 

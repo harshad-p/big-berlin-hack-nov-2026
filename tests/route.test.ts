@@ -21,7 +21,7 @@ beforeEach(() => {
 
 describe("chat HTTP boundary", () => {
   it("creates an HttpOnly SameSite cookie and prohibits caching", async () => {
-    const response = await GET();
+    const response = await GET(new Request("http://localhost:3000/api/chat"));
     expect(response.status).toBe(200);
     expect(response.headers.get("set-cookie")).toMatch(/HttpOnly/iu);
     expect(response.headers.get("set-cookie")).toMatch(/SameSite=strict/iu);
@@ -63,4 +63,31 @@ it("returns safety guidance with a failed handover save and no success acknowled
   const response = await POST(request());
   expect(response.status).toBe(503);
   expect(await response.json()).toEqual({ code: "unavailable", safetyReply: "Move to a safe place and call 112 if there’s immediate danger." });
+});
+
+it.each(["localhost:3215", "127.0.0.1:3215", "[::1]:3215"])("sets a usable production HTTP loopback cookie for %s", async (host) => {
+  vi.stubEnv("NODE_ENV", "production");
+  try {
+    const response = await GET(new Request(`http://${host}/api/chat`, { headers: { host } }));
+    expect(response.status).toBe(200);
+    const header = response.headers.get("set-cookie")!;
+    expect(header).not.toMatch(/;\s*Secure(?:;|$)/iu);
+    expect(header).toMatch(/HttpOnly/iu); expect(header).toMatch(/SameSite=strict/iu);
+  } finally { vi.unstubAllEnvs(); }
+});
+it.each(["https://localhost:3215/api/chat", "https://example.test/api/chat", "http://example.test/api/chat"])("retains Secure outside HTTP loopback: %s", async (url) => {
+  const response = await GET(new Request(url));
+  expect(response.headers.get("set-cookie")).toMatch(/;\s*Secure(?:;|$)/iu);
+});
+it("does not trust forwarded headers or a remote Host to downgrade cookie transport", async () => {
+  const request = new Request("http://localhost:3215/api/chat", { headers: { host: "remote.example", "x-forwarded-host": "localhost:3215", "x-forwarded-proto": "http" } });
+  expect((await GET(request)).headers.get("set-cookie")).toMatch(/;\s*Secure(?:;|$)/iu);
+});
+it("isolates the demo cookie from the normal app and uses that same cookie for sends", async () => {
+  vi.stubEnv("SUPPORT_COOKIE_NAME", "guest-support-m4-isolated");
+  try {
+    expect((await GET(new Request("http://127.0.0.1:3215/api/chat"))).headers.get("set-cookie")).toMatch(/^guest-support-m4-isolated=/u);
+    expect(cookieStore.get).toHaveBeenLastCalledWith("guest-support-m4-isolated");
+    await POST(request()); expect(cookieStore.get).toHaveBeenLastCalledWith("guest-support-m4-isolated");
+  } finally { vi.unstubAllEnvs(); }
 });

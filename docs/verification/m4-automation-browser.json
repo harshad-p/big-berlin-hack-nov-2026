@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "mode": "Isolated production server; real Gemini; labelled fictional outage replay",
+  "result": "passed",
+  "observed": [
+    "Monitoring begins at server startup",
+    "Source health and fictional replay label visible",
+    "Both cases automatically associated with same external incident",
+    "Recovery and automatic-closure eligibility visible",
+    "AI explanation disclosed; confidence labelled as an estimate",
+    "Automatically closed distinct from guest confirmation",
+    "Guest recurrence reopens one case; other remains Automatically closed"
+  ],
+  "operatorMutations": 0,
+  "operatorReadsOnly": true,
+  "responsive": {
+    "operatorViewport": 320,
+    "documentWidth": 320,
+    "horizontalOverflow": false
+  },
+  "corrections": [
+    "Association initially added a redundant Open event; removed it so grouping does not appear as a reopening. Regression checks lifecycle remains Created during association.",
+    "Reopened status badge initially counted only prior guest resolution; now includes prior automatic closure. UI regression verifies Open again."
+  ],
+  "limits": "Guest automatic-closure UI/reopening covered by interaction tests; this browser pass inspected the operator view. Final label/timeline corrections were verified by regression tests, not a repeated browser run.",
+  "cleanup": "Temporary tab closed; viewport reset; isolated server and data removed."
+}

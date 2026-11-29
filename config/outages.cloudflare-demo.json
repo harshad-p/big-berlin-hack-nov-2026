@@ -1,0 +1,17 @@
+{
+  "scopes": [
+    { "apartmentId": "demo-apartment-courtyard", "providerId": "cloudflare-demo-dependency", "areaId": "berlin-demo" }
+  ],
+  "sources": [
+    {
+      "id": "cloudflare-berlin",
+      "baseUrl": "https://www.cloudflarestatus.com",
+      "providerId": "cloudflare-demo-dependency",
+      "areaId": "berlin-demo",
+      "componentIds": ["jvwstnc00sqn"],
+      "allowAutoClose": false
+    }
+  ],
+  "graceMs": 3600000,
+  "pollMs": 60000
+}

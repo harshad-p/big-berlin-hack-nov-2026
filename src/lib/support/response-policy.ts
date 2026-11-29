@@ -19,7 +19,7 @@ export type FactId = keyof typeof facts;
 function runtimeFacts(input: ProviderInput): Record<string, { value: string; source: SourceId | undefined }> {
   const incident = input.ticket?.incident;
   return { ...facts, ...(incident ? { "support.incident": {
-    value: `Local demo support manually reports this apartment's shared Wi-Fi incident as ${incident.status}. This report does not confirm that the guest's Wi-Fi works.`, source: undefined,
+    value: `The linked incident record reports this apartment's shared Wi-Fi incident as ${incident.status}. This report does not confirm that the guest's Wi-Fi works.`, source: undefined,
   } } : {}) };
 }
 export const actionDescriptions = {

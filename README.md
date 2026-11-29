@@ -115,7 +115,7 @@ Run `npm run check:conversation` for the separate live Gemini semantic regressio
 5. Optional **Operator controls** contain the owner name, **Take ownership** and **Ask for confirmation**. These move to In progress / Awaiting guest; only guest confirmation resolves the issue. The guest uses **Check update** to retrieve operator status. Conversation/attempted fixes remain available in a disclosure.
 6. Restart using the same data path and browser cookie: ticket, transcript, attempts and retry receipts survive. `node --import tsx scripts/check-tickets.ts` repeats the production HTTP acceptance flow using temporary fictional data with providers disabled (build first; uses port 3213).
 
-Storage is atomic local JSON for one Node process on a local disk, not serverless/cluster storage. Do not run two servers against the same file. Back up that file for demos; deleting it removes saved history. The operator secret protects the localhost demo inbox, not a real support login. Session IDs are demo access capabilities, not verified booking/stay authentication. Guest updates use explicit refresh; the support view polls every two seconds while visible, retains the last confirmed status on failure and retries automatically; no notifications, real staff messaging or offline queue is included. Browser drafts/mode remain in memory. Urgent sessions keep safety guidance and remain stopped; operator status updates cannot clear an emergency.
+Storage is atomic local JSON for one Node process on a local disk, not serverless/cluster storage. Do not run two servers against the same file. Back up that file for demos; deleting it removes saved history. The operator secret protects the localhost demo inbox, not a real support login. Session IDs are demo access capabilities, not verified booking/stay authentication. Guest updates use explicit refresh; background automation is described below; the support view polls every two seconds while visible, retains the last confirmed status on failure and retries automatically; no notifications, real staff messaging or offline queue is included. Browser drafts/mode remain in memory. Urgent sessions keep safety guidance and remain stopped; operator status updates cannot clear an emergency.
 
 ## Current limits
 
@@ -123,7 +123,7 @@ M2 implementation is ready for review with automated checks. Live Gradium two-tu
 
 Sessions and tickets persist together in `.data/support.json` (override with server-only `SUPPORT_DATA_PATH`). Ticket-linked sessions are retained; other sessions expire after an hour idle. The HttpOnly session capability cookie lasts 30 days after opening the chat; losing it creates a separate session and does not grant access to an existing request. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 
-Requests are saved to a **local demo inbox**, acknowledged only after persistence; no host is contacted or help dispatched. M4 tracks a manually seeded fictional Wi-Fi outage; there is no external outage detection, offline support or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
+Requests are saved to a **local demo inbox**, acknowledged only after persistence; no host is contacted or help dispatched. M4 includes a manual demo outage plus configurable public-feed detection, AI grouping and administrative automatic closure. Offline support and SMS remain later work. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
 
 ## Gemini API reference
 
@@ -143,7 +143,7 @@ Voice latency: `/api/voice` streams signed little-endian mono PCM at 48 kHz from
 
 Run `npm run check:voice -- --vad --natural --latency` for generated fictional speech → Gradium STT → validated Gemini → streamed PCM, followed by text in the same session. `m2-voice-latency.json` reports final-transcript-to-first-audio and full-generation times separately. These measurements exclude microphone capture/turn detection and are not a phone audibility check. Rejected drafts still require repair/review and can take longer; model/network latency is not guaranteed.
 
-## M4 shared outage review
+## M4 manual outage fallback review
 
 1. Restart the server to load M4 with the same data path. Use two separate browser profiles for two fictional guest sessions. In each, choose Wi-Fi and then Get help.
 2. Connect `/operator`. Choose **Link Wi-Fi outage** on each eligible ticket. Only unresolved nonurgent cases with recorded Wi-Fi checks in the Courtyard apartment qualify; a generic Get help alone does not.
@@ -152,3 +152,42 @@ Run `npm run check:voice -- --vad --natural --latency` for generated fictional s
 5. `node --import tsx scripts/check-outages.ts` repeats the production HTTP acceptance flow with two isolated fictional sessions and providers disabled (build first; port 3214). Evidence: `docs/verification/m4-outages-http.json`.
 
 Incident reports are manual demo claims, not independent detection or verified repairs. Guests retrieve updates explicitly; there is no push notification or automatic voice announcement. Existing M3 files upgrade additively on the next save. M4 stops for review before M5; offline and training work is unchanged.
+
+## M4 automatic incident management
+
+For a **manual browser test**, run `npm run build` once, then `npm run demo:m4`. After a code update, stop the old demo first, rebuild and restart; reload both guest windows. This starts an empty isolated demo on port 3215; it creates no guest cases and does not reopen anything for you.
+
+1. Open `http://127.0.0.1:3215` in a normal window and a private window for two distinct guests. In each, choose Chat and report: “My phone and laptop connect to Wi-Fi, but no websites load.” Then choose **Get help immediately after the first reply**; do not report Light off unless you intend to test a separate local router fault.
+2. Open `http://127.0.0.1:3215/operator`, connect with disposable token `isolated-m4-automation-demo-token`, and wait a few seconds for AI to link the two cases. Do not use Link Wi-Fi outage or Report restoration.
+3. In the terminal running `npm run demo:m4`, press Enter once to simulate the external provider reporting recovery. Until that point, the outage stays active regardless of how long setup takes.
+4. Leave the guest chats unanswered. Enter immediately reports recovery and closes already-linked eligible cases, with no demo grace period. The live view shows the saved result within two seconds. Cases excluded as local faults stay open; their reason is visible on the ticket.
+5. In one guest chat, choose Check update, then Problem returned. Only that case should show Open again, with the same reference/history. The other remains Automatically closed.
+6. Press Enter again in the terminal, or Ctrl-C, to stop and remove the isolated demo data. The source is a labelled fictional replay; Gemini grouping is real and uses quota.
+
+
+M4 now adds Gemini symptom classification and incident matching, independent AI review, public outage/recovery ingestion, and administrative automatic closure. Suspected peer clusters are labelled separately from externally reported incidents. **Automatically closed** is distinct from guest-confirmed **Resolved**; continuing problems keep their case open and can reopen the same request.
+
+For the public feed, set these server-only values in `.env.local`, then restart:
+
+```dotenv
+OUTAGE_AUTOMATION_ENABLED=true
+OUTAGE_CONFIG_PATH=config/outages.cloudflare-demo.json
+```
+
+The checked-in mapping uses the verified Cloudflare Berlin network component, without credentials or router access. It is a fictional dependency demonstration, not Vodafone or an actual apartment broadband connection. Its `allowAutoClose` is **false**: broad network evidence must not close residential cases. A trusted provider feed can enable closure after verifying the exact provider/service-area/component mapping. The JSON config specifies scopes, sources, `pollMs` (default 60 seconds) and `graceMs` (default one hour). Public Statuspage-compatible feeds are supported; other schemas require an adapter. Gemini uses the existing server key/model configuration.
+
+The monitor starts inside the existing long-lived Node process and continues without guest refresh or operator actions. `/operator` shows source health, shared incident state, closure eligibility and AI explanations. Each shared incident visually contains its linked tickets, with a stable incident reference, matching ticket badges, member references and a linked-request count. Unlinked tickets appear under Individual requests; closed/reopened tickets retain their group and individual status. Failed/stale/missing observations cannot establish recovery or close requests. Guest Check update displays the current saved result; it does not trigger automation. Restart after adopting the additive schema changes or changing configuration. Existing history is preserved.
+
+Explicit verification commands (live checks use Gemini quota):
+
+```sh
+# Live public feed parsing + real Gemini matching/adversarial cases + accelerated fictional lifecycle:
+node --env-file-if-exists=.env.local --import tsx scripts/check-outage-ai.ts
+
+# Build first. Isolated production server on port 3215, real Gemini, fictional outage replay:
+node --env-file-if-exists=.env.local --import tsx scripts/demo-outage-automation.ts
+```
+
+The scripted acceptance mode (without `--manual`) creates two fictional cases and waits for server-started monitoring to group them, observe replay recovery, and close them after a real one-minute grace period. It performs **zero operator mutations and zero guest closure actions**, then verifies reopening. Temporary storage/server are removed afterward. `--browser` retains the isolated server after verification until Ctrl-C; its disposable operator token is `isolated-m4-automation-demo-token`, used only for this isolated demo. The replay is visibly labelled and is never claimed as a real provider outage. Build before running; allow roughly three minutes and Gemini quota.
+
+The ordinary unit suite remains offline. Evidence is in `docs/verification/m4-automation-live.json` and `m4-automation-http.json`. No real apartment restoration, router telemetry, host messaging, notification delivery, multi-process deployment or M5 offline behavior is claimed.

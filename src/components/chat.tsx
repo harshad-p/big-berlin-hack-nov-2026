@@ -18,6 +18,8 @@ async function fetchChat(signal?: AbortSignal): Promise<ChatView> {
 
 function supportStatus(view: ChatView) {
   const ticket = view.ticket!;
+  if (ticket.status === "auto_closed") return "Your request was closed automatically after reported service recovery. You can reopen it here if you still need help.";
+  if (ticket.autoCloseAt && Number.isFinite(ticket.autoCloseAt)) return `The provider reports recovery. We’ll close your request at ${new Date(ticket.autoCloseAt).toLocaleTimeString("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" })} unless you still need help.`;
   if (ticket.incident && ticket.status !== "resolved" && view.reply.kind !== "urgent") {
     if (ticket.incident.status === "restored" && ticket.status !== "awaiting_guest") {
       return "The shared Wi-Fi service was reported restored. Your request remains open.";

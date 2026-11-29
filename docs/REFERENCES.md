@@ -91,3 +91,18 @@ No new provider protocol or service is integrated. The existing Gemini author/re
 ### M4 shared outage context — 2026-11-29
 
 User authorized M4 implementation. No new provider protocol or external outage service is integrated. Incident investigation/restoration is manually reported against a fictional seed in the existing local operator inbox. Gemini receives authoritative incident metadata alongside ticket context; restoration alone cannot justify guest resolution. Runtime HTTP/browser checks disable external providers and do not establish new live Gemini or voice acceptance.
+
+### M4 AI grouping and external recovery — 2026-11-29
+
+User authorized Gemini grouping, external outage detection/recovery and administrative automatic closure within M4, and delegated source choice. This supersedes confirmation-only administrative closure; guest-confirmed Resolved remains distinct.
+
+- [Cloudflare public Status API](https://www.cloudflarestatus.com/api): official public, unauthenticated Statuspage-compatible v2 JSON endpoints. Use JSON polling, not HTML scraping. All-incidents includes recent resolved events; unresolved/summary alone cannot establish recovery. Investigating/identified/monitoring are unresolved. The implementation requires explicit resolved/postmortem and a valid resolved_at, never silence or a missing event.
+- [Public components](https://www.cloudflarestatus.com/api/v2/components.json): live inspection verified Berlin, Germany (TXL) component `jvwstnc00sqn`. This is Cloudflare network infrastructure, not Vodafone or a residential ISP/circuit. The checked-in demo scope is explicitly fictional and keeps automatic closure disabled for this broad evidence. No Vodafone API availability or reliability claim is made.
+- [Atlassian Status APIs](https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/): page-level consumer Status API differs from the authenticated management API. No management API or account writes are used.
+- [Next.js instrumentation](https://nextjs.org/docs/app/guides/instrumentation): Node-only startup registration starts the single-process polling loop. This does not establish serverless scheduling or multi-instance support.
+
+Existing Gemini structured REST transport is reused for classification/matching and a separate audit; no grounding/search tool or router access is added. Semantic matching/confidence remains model-based and fallible. Public transport/schema checks are distinguished from fictional-source replay and real model checks in the verification reports. No real apartment restoration is claimed.
+
+### M4 Safari session correction — 2026-11-29
+
+[MDN cookie guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) documents that Safari does not support the HTTP localhost exception for Secure cookies; [Set-Cookie reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) describes cookie attributes. The production demo used HTTP with a Secure session cookie. Actual Safari normal/private chat and handover verification after the correction is recorded in `verification/m4-safari-sessions.json`. Server HTTP checks that manually attach a Cookie header do not verify browser cookie acceptance.

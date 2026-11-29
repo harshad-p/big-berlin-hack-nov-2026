@@ -15,7 +15,8 @@
     "check:gemini": "node --env-file-if-exists=.env.local --import tsx scripts/check-gemini-conversations.ts",
     "check:voice": "node --env-file-if-exists=.env.local --import tsx scripts/check-voice.ts",
     "check:conversation": "node --env-file-if-exists=.env.local --import tsx scripts/check-conversation-controls.ts",
-    "check:natural": "node --env-file-if-exists=.env.local --import tsx scripts/check-natural-conversations.ts"
+    "check:natural": "node --env-file-if-exists=.env.local --import tsx scripts/check-natural-conversations.ts",
+    "demo:m4": "node --env-file-if-exists=.env.local --import tsx scripts/demo-outage-automation.ts --manual"
   },
   "dependencies": {
     "next": "^16.0.0",

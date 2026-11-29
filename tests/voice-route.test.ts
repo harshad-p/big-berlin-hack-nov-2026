@@ -64,3 +64,11 @@ describe("voice HTTP boundary", () => {
     expect(provider.token).toHaveBeenCalledTimes(12);
   });
 });
+
+it("uses the same configured demo cookie name as chat", async () => {
+  vi.stubEnv("SUPPORT_COOKIE_NAME", "guest-support-m4-isolated");
+  try {
+    expect((await POST(request())).status).toBe(200);
+    expect(cookieStore.get).toHaveBeenLastCalledWith("guest-support-m4-isolated");
+  } finally { vi.unstubAllEnvs(); }
+});

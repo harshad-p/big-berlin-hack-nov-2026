@@ -2,22 +2,23 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { support } from "../../../lib/server";
 import { ChatError } from "../../../lib/support/service";
+import { secureSessionCookie, sessionCookieName } from "../../../lib/session-cookie";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-const cookieName = "guest-support-session";
 const headers = { "Cache-Control": "no-store" };
 function failure(error: unknown) {
   const code = error instanceof ChatError ? error.code : "unavailable";
   const status = code === "invalid" ? 400 : code === "limit" ? 429 : code === "unavailable" ? 503 : 409;
   return NextResponse.json({ code, ...(error instanceof ChatError && error.safetyReply ? { safetyReply: error.safetyReply } : {}) }, { status, headers });
 }
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const cookieStore = await cookies();
+    const cookieName = sessionCookieName();
     const { id, view } = support.open(cookieStore.get(cookieName)?.value);
     const response = NextResponse.json(view, { headers });
-    response.cookies.set(cookieName, id, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 30 * 24 * 3600 });
+    response.cookies.set(cookieName, id, { httpOnly: true, sameSite: "strict", secure: secureSessionCookie(request), path: "/", maxAge: 30 * 24 * 3600 });
     return response;
   } catch (error) { return failure(error); }
 }
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     if (body.length > 8192) throw new ChatError("invalid");
     let input: unknown;
     try { input = JSON.parse(body); } catch { throw new ChatError("invalid"); }
-    const id = (await cookies()).get(cookieName)?.value;
+    const id = (await cookies()).get(sessionCookieName())?.value;
     if (!id) throw new ChatError("expired");
     return NextResponse.json(await support.send(id, input), { headers });
   } catch (error) { return failure(error); }

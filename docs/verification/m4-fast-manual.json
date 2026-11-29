@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "result": "passed",
+  "mode": "Manual production runner on port 3217; real Gemini; fictional provider replay",
+  "groupingMs": [
+    1995,
+    2643
+  ],
+  "recoveryToCloseMs": [
+    35,
+    35
+  ],
+  "expectedClosed": 2,
+  "localPowerFaultRemainsOpen": true,
+  "reopeningSameCase": true,
+  "operatorLinkMutations": 0,
+  "guestClosureActions": 0
+}

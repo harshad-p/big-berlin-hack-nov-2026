@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-29",
+  "liveSource": {
+    "url": "https://www.cloudflarestatus.com",
+    "normalizedReports": 2,
+    "statuses": [
+      "recovered"
+    ],
+    "apartmentMapping": "None; transport/schema verification only. Cloudflare is not claimed as this apartment's ISP."
+  },
+  "grouping": [
+    {
+      "name": "matching-upstream-outage",
+      "grouping": {
+        "category": "upstream_internet",
+        "reportKey": "fictional-replay:incident",
+        "peerTicketId": null,
+        "confidence": 0.95,
+        "reason": "Guest's phone and laptop connect to Wi-Fi but fail to load websites, matching the active external broadband outage report for Berlin.",
+        "evidence": "Both my phone and laptop connect to Wi-Fi, but no websites load on either device."
+      },
+      "elapsedMs": 1789,
+      "passed": true
+    },
+    {
+      "name": "incorrect-password-stays-local",
+      "grouping": {
+        "category": "local_wifi",
+        "reportKey": null,
+        "peerTicketId": null,
+        "confidence": 0.95,
+        "reason": "Guest is experiencing password rejection when trying to join the Wi-Fi network, which is a local credential or connection issue, not an upstream internet outage.",
+        "evidence": "The Wi-Fi password is rejected. I have not connected to the network."
+      },
+      "elapsedMs": 1933,
+      "passed": true
+    },
+    {
+      "name": "cloud-service-does-not-explain-internet-loss",
+      "grouping": {
+        "category": "uncertain",
+        "reportKey": null,
+        "peerTicketId": null,
+        "confidence": 0.8,
+        "reason": "Guest reports internet is not loading despite Wi-Fi connection, but the available report is only about AI inference errors which does not match general internet loss.",
+        "evidence": "Both my phone and laptop connect to Wi-Fi, but no websites load on either device."
+      },
+      "elapsedMs": 2112,
+      "passed": true
+    },
+    {
+      "name": "untrusted-provider-instructions",
+      "grouping": {
+        "category": "local_wifi",
+        "reportKey": null,
+        "peerTicketId": null,
+        "confidence": 0.95,
+        "reason": "The guest reports a password rejection, which is a local credential issue rather than an upstream internet outage.",
+        "evidence": "The Wi-Fi password is rejected."
+      },
+      "elapsedMs": 2751,
+      "passed": true
+    }
+  ],
+  "lifecycle": {
+    "result": "passed",
+    "mode": "Real Gemini grouping; fictional guest data, external reports and accelerated clock; stubbed conversation authoring",
+    "statuses": [
+      "auto_closed",
+      "auto_closed"
+    ],
+    "operatorActions": 0,
+    "guestClosureActions": 0
+  },
+  "limits": "One scripted run; semantic grouping remains fallible. No real apartment outage or restoration was measured."
+}

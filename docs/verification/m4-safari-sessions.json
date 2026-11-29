@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "mode": "Isolated production Next.js server on port 3216; real Safari and Gemini; fictional guest reports",
+  "result": "passed",
+  "reportedFailure": {
+    "privateSafari": "Observed unconfirmed Wi-Fi report on existing manual demo",
+    "existingDemoSummary": {
+      "sessions": 5,
+      "sessionRevisions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tickets": 0
+    },
+    "cause": "Production cookie required HTTPS on the HTTP loopback demo; Safari does not send that Secure cookie over HTTP. Previous API runner supplied Cookie explicitly and did not verify browser acceptance."
+  },
+  "fix": {
+    "httpLoopbackCookie": "HttpOnly + SameSite Strict, without Secure on exact HTTP loopback only",
+    "otherOrigins": "Secure retained for HTTPS and remote origins; forwarded headers cannot downgrade it",
+    "demoIsolation": "Per-run server-owned cookie name; shared by chat and voice"
+  },
+  "browserChecks": [
+    {
+      "profile": "Private",
+      "host": "127.0.0.1:3216",
+      "sentReport": true,
+      "savedHandover": true
+    },
+    {
+      "profile": "Normal",
+      "host": "localhost:3216",
+      "sentReport": true,
+      "savedHandover": true,
+      "conversationRetainedAfterReload": true
+    }
+  ],
+  "confirmedStore": {
+    "sessions": 2,
+    "revisions": [
+      2,
+      2
+    ],
+    "tickets": 2,
+    "statuses": [
+      "open",
+      "open"
+    ]
+  },
+  "limitations": "This focused check verified chat/session persistence; automatic outage lifecycle was not repeated. A transient blank Safari observation recovered on reload; Web Inspector showed only a favicon 404, not a recorded application exception.",
+  "cleanup": "Created normal test window closed. Private test tab could not be reselected after a native automation timeout. Isolated server/data removed; original demo data unchanged."
+}

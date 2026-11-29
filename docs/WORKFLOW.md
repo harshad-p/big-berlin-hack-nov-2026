@@ -2,7 +2,7 @@
 
 ## Guest flow
 
-This diagram shows the target flow. M2 adds online voice; M3 now adds persistent local demo tickets; M4 adds manual shared incidents; offline handling arrives later; see PLAN.md.
+This diagram shows the target flow. M2 adds online voice; M3 now adds persistent local demo tickets; M4 adds AI grouping, external incident monitoring and administrative automatic closure; offline handling arrives later; see PLAN.md.
 
 ```mermaid
 flowchart TD
@@ -83,6 +83,7 @@ SMS supports basic phones and guests without mobile data, but requires cellular 
 | In progress | A support owner is working on it. |
 | Awaiting guest confirmation | A fix or restoration was reported, but resolution is unconfirmed. |
 | Resolved | Guest confirms the issue is fixed, and the authoritative store records it. |
+| Automatically closed | A trusted provider reports recovery and the grace period expires with fresh evidence and no continuing complaint; guest confirmation is absent. |
 
 Connectivity/delivery status is tracked separately from issue status in implementation. Repeated submissions or sync retries must not duplicate tickets. If the problem returns, reopen the existing issue where appropriate.
 
@@ -113,3 +114,13 @@ Guest updates are retrieved on explicit refresh. The operator Live tickets view 
 Two separate fictional guest sessions → each reports Wi-Fi and requests help → operator links each eligible case to Shared Wi-Fi outage → guest Check update shows investigation → operator Report restoration → each unresolved case becomes Awaiting guest → guest Check update asks whether Wi-Fi works. One guest confirms fixed; only their case resolves. The other guest can select Still broken and stays active with the same history and attempts. A new investigation/reactivation does not reopen resolved cases; only the guest can reopen their own case.
 
 Incident reports and all affected ticket updates commit together. Version checks reject stale/out-of-order reports; an event ID deduplicates retries across restart. Failed persistence acknowledges nothing. Guest updates remain manual pulls and operator reads retain the existing visible-tab polling. No notification/delivery integration or M5 queue is implied.
+
+## M4 automatic flow (current extension)
+
+Server startup → poll configured provider JSON → normalize explicit source events → Gemini interprets case symptoms and selects supplied incident/peer → independent Gemini audit → code validates IDs/scope/time/evidence/version → persist association → source reports explicit recovery → persist Awaiting guest/deadline → background polling retains fresh recovery through grace period → persist Automatically closed. Guest Check update only reads this process; it does not advance it. The operator view polls the saved result and explains the AI grouping.
+
+A peer-only match creates a suspected cluster and cannot start closure. Empty/failed/malformed/stale feeds are unknown; they cannot resolve a case. A source gap resets the recovery observation period. A continuing guest turn blocks automatic closure, and Problem returned reopens the same case. Fixed follows the existing guest-confirmed resolution path. Urgent/confirmed cases are never closed/reopened by a shared incident. Manual controls remain available only for the original manual incident, which cannot supply automatic closure evidence.
+
+### Fast manual demo timing
+
+Manual demo only: saved guest case → immediate grouping wakeup (two-case concurrency) → confirmed external association → Enter atomically updates the fictional source → file watcher triggers source refresh → same-pass automatic closure for eligible linked cases. Source recovery runs independently of in-flight grouping, so a slow model turn cannot hold up already-linked recovery. Local-power/urgent/continuing-problem cases remain open, with operator-visible exclusions. Live ticket reads remain every two seconds. The original scripted acceptance runner and real-feed grace rules remain unchanged.

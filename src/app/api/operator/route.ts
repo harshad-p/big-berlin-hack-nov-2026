@@ -20,7 +20,7 @@ function authorized(request: Request, mutation = false) {
 export async function GET(request: Request) {
   if (!authorized(request)) return Response.json({ code: "forbidden" }, { status: 403, headers });
   try { return Response.json(new URL(request.url).searchParams.get("board") === "1"
-    ? { tickets: support.operatorTickets(), incidents: support.operatorIncidents() } : support.operatorTickets(), { headers }); }
+    ? { tickets: support.operatorTickets(), incidents: support.operatorIncidents(), automation: { ...support.operatorAutomation(), enabled: process.env.OUTAGE_AUTOMATION_ENABLED === "true", replay: process.env.OUTAGE_DEMO_REPLAY === "true", fastDemo: process.env.OUTAGE_DEMO_REPLAY === "true" && process.env.OUTAGE_DEMO_FAST === "true" } } : support.operatorTickets(), { headers }); }
   catch { return Response.json({ code: "unavailable" }, { status: 503, headers }); }
 }
 export async function POST(request: Request) {

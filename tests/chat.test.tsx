@@ -163,3 +163,16 @@ it("refreshes a shared restoration, asks for confirmation, and sends only this g
   expect(JSON.parse(fetcher.mock.calls[2][1].body)).toMatchObject({ message: "Still broken", quickReplyId: "still_broken", revision: 2 });
   expect(await screen.findByText("The shared Wi-Fi service was reported restored. Your request remains open.")).toBeVisible();
 });
+
+it("distinguishes automatic closure from guest confirmation and offers reopening", async () => {
+  const user = userEvent.setup();
+  const handover = replyFor({ phase: "handover", attemptedStepIds: ["network"], outcomes: [] }, "human");
+  const closed = { revision: 2, reply: { ...handover, quickReplies: [{ id: "still_broken", label: "Problem returned" }] }, messages: [], ticket: { id: "case", status: "auto_closed", owner: null } };
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json(closed)).mockResolvedValueOnce(Response.json({ ...closed, ticket: { ...closed.ticket, status: "open" } }));
+  vi.stubGlobal("fetch", fetcher); render(<Chat mode="text" />);
+  expect(await screen.findByText(/closed automatically after reported service recovery/u)).toBeVisible();
+  expect(screen.queryByText(/You confirmed it’s fixed/u)).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Problem returned" }));
+  expect(JSON.parse(fetcher.mock.calls[1][1].body)).toMatchObject({ quickReplyId: "still_broken", revision: 2 });
+  expect(await screen.findByText("Saved in the demo support inbox. No host has been contacted.")).toBeVisible();
+});

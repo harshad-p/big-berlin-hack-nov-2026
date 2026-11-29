@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import OperatorPage from "../src/app/operator/page";
@@ -112,4 +112,68 @@ it("links an affected case and reports restoration using confirmed versions", as
   expect(JSON.parse(fetcher.mock.calls[3][1].body)).toMatchObject({ action: "incident", id: incident.id, version: 1, status: "restored", eventId: expect.any(String) });
   expect(screen.getByRole("status")).toHaveTextContent("Awaiting guest");
   expect(screen.getByRole("button", { name: "Report outage again" })).toBeVisible();
+});
+
+it("shows automatic closure without claiming guest confirmation and hides closed-case actions", async () => {
+  const user = userEvent.setup();
+  const closed = { ...ticket, status: "auto_closed", events: [created, { ...created, status: "auto_closed", actor: "automation" }] };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ tickets: [closed], incidents: [], automation: { enabled: true, replay: false, checks: { provider: { ok: false, at: created.at, reportKeys: [] } }, assessments: {} } })));
+  render(<OperatorPage />); await user.type(screen.getByLabelText("Operator token"), "local-secret");
+  await user.click(screen.getByRole("button", { name: "Connect support view" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Automatically closed");
+  expect(screen.getByText(/Source unavailable · automatic closure paused/u)).toBeVisible();
+  await user.click(screen.getByText("Operator controls"));
+  expect(screen.queryByRole("button", { name: "Take ownership" })).not.toBeInTheDocument();
+  expect(screen.getByText(/guest confirmation was not received/u)).toBeVisible();
+});
+
+it("labels recurrence after automatic closure as Open again", async () => {
+  const user = userEvent.setup();
+  const reopened = { ...ticket, events: [created, { ...created, actor: "automation", status: "auto_closed" }, { ...created, actor: "guest" }] };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(boardJson([reopened])));
+  render(<OperatorPage />); await user.type(screen.getByLabelText("Operator token"), "local-secret");
+  await user.click(screen.getByRole("button", { name: "Connect support view" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Open again");
+});
+
+it("explains why an unpowered router is not linked and hides the unrelated manual seed in replay mode", async () => {
+  const user = userEvent.setup();
+  const local = { ...ticket, outcomes: [{ stepId: "power", outcome: "no" }] };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ tickets: [local], incidents: [{ id: "manual-seed", apartmentId: "demo-apartment", status: "investigating" }], automation: { enabled: true, replay: true, fastDemo: true, checks: {}, assessments: {} } })));
+  render(<OperatorPage />); await user.type(screen.getByLabelText("Operator token"), "local-secret");
+  await user.click(screen.getByRole("button", { name: "Connect support view" }));
+  expect(await screen.findByText(/Not linked: The router was reported without power/u)).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Report restoration" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Link Wi-Fi outage" })).not.toBeInTheDocument();
+});
+
+it("visually groups only tickets sharing the same incident and preserves membership when one closes", async () => {
+  vi.useFakeTimers();
+  const first = { ...ticket, id: "wifi-one-123", guestNeed: "Internet stopped on my laptop" };
+  const second = { ...ticket, id: "wifi-two-456", guestNeed: "No websites load on either device" };
+  const separate = { ...ticket, id: "local-fault-789", guestNeed: "The router has no power" };
+  const incident = { id: "external:demo:outage", apartmentId: ticket.apartmentId, status: "investigating", version: 1, updatedAt: created.at, receipts: {}, scope: { providerId: "demo-provider", areaId: "demo-area" } };
+  const linked = [{ ...first, incidentId: incident.id }, { ...second, incidentId: incident.id }, separate];
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ tickets: [first, second, separate], incidents: [incident] }))
+    .mockResolvedValueOnce(Response.json({ tickets: linked, incidents: [incident] }))
+    .mockResolvedValueOnce(Response.json({ tickets: [{ ...linked[0], status: "resolved", events: [created, resolved] }, linked[1], separate], incidents: [incident] }));
+  vi.stubGlobal("fetch", fetcher); const { unmount } = render(<OperatorPage />);
+  fireEvent.change(screen.getByLabelText("Operator token"), { target: { value: "local-secret" } });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Connect support view" })); });
+  expect(within(screen.getByRole("region", { name: "Individual requests" })).getAllByRole("article")).toHaveLength(3);
+  await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+  const group = screen.getByRole("region", { name: /^Shared incident INC-/u });
+  expect(within(group).getByText("2 linked requests")).toBeVisible();
+  expect(within(group).getByText("Requests: wifi-one · wifi-two")).toBeVisible();
+  const cards = within(group).getAllByRole("article"); expect(cards).toHaveLength(2);
+  expect(within(group).queryByRole("heading", { name: separate.guestNeed })).not.toBeInTheDocument();
+  const badges = cards.map((card) => within(card).getByText(/INC-/u).textContent);
+  expect(badges[0]).toBe(badges[1]);
+  expect(within(screen.getByRole("region", { name: "Individual requests" })).getAllByRole("article")).toHaveLength(1);
+  await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+  expect(within(group).getByText("2 linked requests")).toBeVisible();
+  expect(within(within(group).getAllByRole("article")[0]).getByRole("status")).toHaveTextContent("Resolved");
+  expect(within(within(group).getAllByRole("article")[1]).getByRole("status")).toHaveTextContent("Created");
+  expect(fetcher.mock.calls.every((call) => !call[1].method)).toBe(true);
+  unmount();
 });

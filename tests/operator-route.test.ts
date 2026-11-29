@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { ChatError } from "../src/lib/support/service";
-const service = vi.hoisted(() => ({ operatorTickets: vi.fn(), operatorIncidents: vi.fn(), updateIncident: vi.fn(), associateIncident: vi.fn(), updateTicket: vi.fn() }));
+const service = vi.hoisted(() => ({ operatorTickets: vi.fn(), operatorIncidents: vi.fn(), operatorAutomation: vi.fn(), updateIncident: vi.fn(), associateIncident: vi.fn(), updateTicket: vi.fn() }));
 vi.mock("../src/lib/server", () => ({ support: service }));
 import { GET, POST } from "../src/app/api/operator/route";
 const token = "test-operator-token-at-least-24-chars";
@@ -38,7 +38,7 @@ it("rejects malformed/oversized updates and keeps persistence errors private", a
 it("protects incident reads/mutations with the existing operator boundary", async () => {
   service.operatorIncidents.mockReturnValue([{ id: "seed" }]);
   const board = await GET(new Request("http://localhost:3000/api/operator?board=1", { headers: { Authorization: `Bearer ${token}` } }));
-  expect(await board.json()).toEqual({ tickets: [], incidents: [{ id: "seed" }] });
+  expect(await board.json()).toMatchObject({ tickets: [], incidents: [{ id: "seed" }] });
   for (const action of ["incident", "associate"]) {
     expect((await POST(request("POST", JSON.stringify({ action }), ""))).status).toBe(403);
     expect((await POST(request("POST", JSON.stringify({ action }), token, "localhost:3000", "https://other.example"))).status).toBe(403);

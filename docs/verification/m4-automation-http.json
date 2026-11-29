@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29",
+  "result": "passed",
+  "mode": "Production Next.js startup monitor, real Gemini conversation/grouping/audit, fictional replay feed, real 60-second grace, 30-second polling",
+  "transitions": [
+    {
+      "elapsedMs": 14,
+      "statuses": [
+        "open",
+        "open"
+      ],
+      "incidentIds": [
+        null,
+        null
+      ]
+    },
+    {
+      "elapsedMs": 20161,
+      "statuses": [
+        "open",
+        "open"
+      ],
+      "incidentIds": [
+        "external:fictional-replay:fictional-berlin-outage",
+        "external:fictional-replay:fictional-berlin-outage"
+      ]
+    },
+    {
+      "elapsedMs": 51392,
+      "statuses": [
+        "awaiting_guest",
+        "awaiting_guest"
+      ],
+      "incidentIds": [
+        "external:fictional-replay:fictional-berlin-outage",
+        "external:fictional-replay:fictional-berlin-outage"
+      ]
+    },
+    {
+      "elapsedMs": 137135,
+      "statuses": [
+        "auto_closed",
+        "auto_closed"
+      ],
+      "incidentIds": [
+        "external:fictional-replay:fictional-berlin-outage",
+        "external:fictional-replay:fictional-berlin-outage"
+      ]
+    }
+  ],
+  "closure": {
+    "operatorMutations": 0,
+    "guestClosureActions": 0,
+    "statuses": [
+      "auto_closed",
+      "auto_closed"
+    ],
+    "historyAndRevisionPreserved": true
+  },
+  "reopening": {
+    "sameTicket": true,
+    "status": "open"
+  },
+  "limits": "Fictional external outage timeline; separate public-source verification in m4-automation-live.json. Not evidence of a real apartment outage."
+}

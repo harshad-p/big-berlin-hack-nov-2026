@@ -219,11 +219,13 @@ dd { margin: 0; }
 .ticket-empty { border: 1px dashed var(--line); border-radius: 18px; padding: 32px 24px; background: white; }
 .ticket-empty h2 { font-size: 1.2rem; }
 .ticket-empty p { margin-bottom: 0; color: var(--muted); }
+.operator-overview { display: grid; gap: 20px; margin-bottom: 20px; }
+.operator-overview:empty { display: none; }
 .ticket-list { display: grid; gap: 20px; }
 .operator-ticket { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: white; overflow-wrap: anywhere; min-width: 0; }
 .ticket-card-heading > div { flex: 1; min-width: min(180px, 100%); }
 .ticket-reference { margin: 0 0 8px; }
-.operator-ticket h2 { font-size: 1.25rem; margin: 0; line-height: 1.4; letter-spacing: -.02em; }
+.operator-ticket h2, .operator-ticket h3 { font-size: 1.25rem; margin: 0; line-height: 1.4; letter-spacing: -.02em; }
 .ticket-status { display: inline-flex; border-radius: 100px; padding: 8px 14px; font-size: .875rem; font-weight: 600; background: #fff0d5; color: #744e00; }
 .ticket-status[data-status="resolved"] { background: #e7f0df; color: #345526; }
 .ticket-status[data-status="in_progress"], .ticket-status[data-status="awaiting_guest"] { background: #e8edf6; color: #263e65; }
@@ -241,3 +243,21 @@ dd { margin: 0; }
 .operator-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ticket-update-error { background: #fff4e2; border-radius: 12px; padding: 12px; font-size: .875rem; }
 @media (max-width: 480px) { .operator-page { padding: 24px 16px; } .operator-ticket { padding: 18px; } }
+
+.incident-group { border: 2px solid #a9bb77; border-radius: 20px; background: #f0f4e2; overflow: hidden; min-width: 0; }
+.incident-group-header { padding: 22px 24px; border-bottom: 1px solid #c9d5a9; overflow-wrap: anywhere; }
+.incident-group-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.incident-group-title h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
+.incident-reference { margin: 0 0 6px; color: #445627; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.incident-count, .incident-membership { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #b8c98e; border-radius: 100px; padding: 7px 12px; background: #dfe9c1; color: #33451e; font-size: .8125rem; font-weight: 650; max-width: 100%; overflow-wrap: anywhere; }
+.incident-group-header > p { margin: 12px 0 0; font-size: .875rem; }
+.incident-group-header > button { margin-top: 16px; }
+.incident-member-refs { font-family: ui-monospace, monospace; color: #445627; }
+.incident-members { padding: 16px; display: grid; gap: 16px; border-left: 5px solid #a9bb77; }
+.incident-members .operator-ticket { border-color: #c9d5a9; }
+.incident-membership { margin: -12px 0 20px; }
+.incident-no-members { margin: 0; color: var(--muted); font-size: .875rem; }
+.individual-requests { display: grid; gap: 20px; min-width: 0; }
+.individual-requests > h2 { margin: 6px 0 0; font-size: 1.15rem; }
+.individual-count { color: var(--muted); font-weight: 400; }
+@media (max-width: 480px) { .incident-group-header { padding: 18px; } .incident-members { padding: 10px; gap: 12px; border-left-width: 3px; } .incident-members .operator-ticket { padding: 16px; } }

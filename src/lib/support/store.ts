@@ -3,23 +3,25 @@ import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, re
 import { dirname } from "node:path";
 import type { ChatView, SupportState } from "./types";
 import type { Incident } from "./incidents";
+import type { AutomationData } from "../outages/types";
 
-export type TicketStatus = "open" | "in_progress" | "awaiting_guest" | "resolved";
+export type TicketStatus = "open" | "in_progress" | "awaiting_guest" | "resolved" | "auto_closed";
 export type Ticket = {
   id: string; sessionId: string; stayId: string; apartmentId: string;
   summary: string; guestNeed: string; urgent: boolean;
   attemptedStepIds: string[]; outcomes: SupportState["outcomes"];
   status: TicketStatus; owner: string | null; version: number;
   incidentId?: string;
+  autoClosure?: { reportKey: string; deadline: number; blocked: boolean; closedAt?: number };
   createdAt: number; updatedAt: number;
-  events: { at: number; actor: "guest" | "operator" | "incident"; status: TicketStatus; owner: string | null; incidentStatus?: Incident["status"] }[];
+  events: { at: number; actor: "guest" | "operator" | "incident" | "automation"; status: TicketStatus; owner: string | null; incidentStatus?: Incident["status"] }[];
 };
 export type SavedSession = {
   state: SupportState; messages: ChatView["messages"]; reply: ChatView["reply"];
   revision: number; lastMessage: string; touched: number; stayId: string; apartmentId: string;
   receipts: Record<string, { fingerprint: string; view: ChatView }>;
 };
-export type SupportData = { schema: 1; sessions: Record<string, SavedSession>; tickets: Record<string, Ticket>; incidents?: Record<string, Incident> };
+export type SupportData = { schema: 1; sessions: Record<string, SavedSession>; tickets: Record<string, Ticket>; incidents?: Record<string, Incident>; automation?: AutomationData };
 export interface SupportStore { load(): SupportData; save(data: SupportData): void }
 const empty = (): SupportData => ({ schema: 1, sessions: {}, tickets: {} });
 export class MemorySupportStore implements SupportStore {

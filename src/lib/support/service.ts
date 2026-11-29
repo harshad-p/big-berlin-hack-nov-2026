@@ -4,6 +4,9 @@ import { MemorySupportStore, type SupportStore, type SavedSession, type Ticket }
 import { advance, choicesFor, deniedHazardInput, humanInput, initialReply, initialState, providerFallback, repeatInput, repeatsAssistant, replyFor, urgentInput } from "./procedure";
 import { inspectProposal, reviewIssues } from "./response-policy";
 import { canAssociate, incidentMessage, seededIncidents, type Incident } from "./incidents";
+import { emptyAutomation, type AutomationConfig, type AutomationData, type GroupingCase, type OutageReport, type SourceCheck } from "../outages/types";
+import { eligible, freshReport, transitionAutomation } from "../outages/transitions";
+import type { CycleAssessment } from "../outages/monitor";
 import type { ProviderInput, ChatView, Decision, Intent, Message, Reasoner, SupportReply, SupportState } from "./types";
 
 export const sendSchema = z.strictObject({
@@ -32,14 +35,17 @@ export class SupportService {
   private sessions = new Map<string, Session>();
   private tickets: Record<string, Ticket>;
   private incidents: Record<string, Incident>;
+  private automation: AutomationData;
+  private outageListener?: () => void;
   constructor(private provider: Reasoner, private now: () => number = Date.now, private store: SupportStore = new MemorySupportStore()) {
     const data = store.load();
     this.tickets = data.tickets;
     this.incidents = data.incidents ?? seededIncidents();
+    this.automation = data.automation ?? emptyAutomation();
     for (const [id, saved] of Object.entries(data.sessions)) this.sessions.set(id, { ...saved, requests: new Map(), busy: false });
   }
 
-  private commit(id?: string, session?: Session, tickets = this.tickets, incidents = this.incidents) {
+  private commit(id?: string, session?: Session, tickets = this.tickets, incidents = this.incidents, automation = this.automation) {
     const sessions: Record<string, SavedSession> = {};
     for (const [key, value] of this.sessions) {
       const { requests: _requests, busy: _busy, ...saved } = key === id && session ? session : value;
@@ -50,9 +56,10 @@ export class SupportService {
       const { requests: _requests, busy: _busy, ...saved } = session;
       void _requests; void _busy; sessions[id] = saved;
     }
-    this.store.save({ schema: 1, sessions, tickets, incidents });
+    this.store.save({ schema: 1, sessions, tickets, incidents, automation });
     this.tickets = tickets;
     this.incidents = incidents;
+    this.automation = automation;
     if (id && session) this.sessions.set(id, session);
   }
 
@@ -66,12 +73,59 @@ export class SupportService {
 
   operatorIncidents() { return structuredClone(Object.values(this.incidents)); }
 
+  operatorAutomation() { return structuredClone({ checks: this.automation.checks, assessments: this.automation.assessments }); }
+  onOutageChange(listener: () => void) { this.outageListener = listener; }
+
+  recordOutageReports(reports: OutageReport[], checks: Record<string, SourceCheck>, maxGapMs = 120_000) {
+    const data = structuredClone(this.automation);
+    const incidents = structuredClone(this.incidents);
+    for (const [sourceId, check] of Object.entries(checks)) {
+      const previous = data.checks[sourceId];
+      if (previous && (!previous.ok || check.at - previous.at > maxGapMs)) {
+        for (const incident of Object.values(incidents)) {
+          if (incident.externalReportKey && data.reports[incident.externalReportKey]?.sourceId === sourceId) delete incident.recoveryObservedAt;
+        }
+      }
+    }
+    for (const report of reports) {
+      const old = data.reports[report.key];
+      // Equal timestamps with contradictory status also fail closed.
+      if (!old || report.updatedAt > old.updatedAt || (report.updatedAt === old.updatedAt && report.status === old.status)) data.reports[report.key] = report;
+      else checks[report.sourceId] = { at: this.now(), ok: false, reportKeys: [] };
+    }
+    Object.assign(data.checks, checks);
+    this.commit(undefined, undefined, this.tickets, incidents, data);
+  }
+
+  outageSnapshot(config: AutomationConfig) {
+    const cases: GroupingCase[] = [];
+    for (const ticket of Object.values(this.tickets)) {
+      const scope = config.scopes.find((item) => item.apartmentId === ticket.apartmentId);
+      const incident = ticket.incidentId && this.incidents[ticket.incidentId];
+      const session = this.sessions.get(ticket.sessionId);
+      if (!scope || !session || session.busy || !eligible(ticket) || (incident && !incident.scope)) continue;
+      cases.push({ id: ticket.id, version: ticket.version, createdAt: ticket.createdAt, scope,
+        guestNeed: ticket.guestNeed, guestMessages: session.messages.filter((item) => item.role === "guest").slice(-8).map((item) => item.text) });
+    }
+    cases.sort((a, b) => (this.automation.assessments[a.id]?.at ?? 0) - (this.automation.assessments[b.id]?.at ?? 0));
+    return structuredClone({ cases, assessments: this.automation.assessments,
+      reports: Object.values(this.automation.reports).filter((report) => freshReport(report, this.automation, this.now(), config.pollMs)).map((report) => ({ ...report, observedAt: 0 })) });
+  }
+
+  applyOutageAutomation(config: AutomationConfig, assessments: CycleAssessment[]) {
+    const tickets = structuredClone(this.tickets); const incidents = structuredClone(this.incidents); const data = structuredClone(this.automation);
+    const busy = new Set([...this.sessions].filter(([, session]) => session.busy).map(([id]) => id));
+    transitionAutomation(tickets, incidents, data, this.outageSnapshot(config).cases, config, assessments, busy, this.now());
+    this.commit(undefined, undefined, tickets, incidents, data);
+  }
+
   updateIncident(raw: unknown) {
     const input = z.strictObject({ action: z.literal("incident"), id: z.string().max(80), version: z.number().int().positive(),
       eventId: z.uuid(), status: z.enum(["investigating", "restored"]) }).safeParse(raw);
     if (!input.success) throw new ChatError("invalid");
     const current = this.incidents[input.data.id];
     if (!current) throw new ChatError("invalid");
+    if (current.scope) throw new ChatError("invalid");
     const fingerprint = JSON.stringify({ version: input.data.version, status: input.data.status });
     const receipt = current.receipts[input.data.eventId];
     if (receipt) {
@@ -115,7 +169,7 @@ export class SupportService {
     const current = this.tickets[input.data.id];
     if (!current) throw new ChatError("invalid");
     if (current.version !== input.data.version) throw new ChatError("stale");
-    if (current.status === "resolved" || (input.data.status === "awaiting_guest" && current.status === "open")) throw new ChatError("invalid");
+    if (["resolved", "auto_closed"].includes(current.status) || (input.data.status === "awaiting_guest" && current.status === "open")) throw new ChatError("invalid");
     const ticket = structuredClone(current);
     ticket.owner = input.data.owner; ticket.status = input.data.status; ticket.version++; ticket.updatedAt = this.now();
     ticket.events.push({ at: ticket.updatedAt, actor: "operator", status: ticket.status, owner: ticket.owner });
@@ -200,7 +254,7 @@ export class SupportService {
     const context = { lastGuidance: [...session.messages].reverse().find((item) => item.role === "assistant" && item.reply?.stepId)?.reply };
     // Immediate safety remains available even if the provider is down.
     if (urgentInput(message) || session.state.phase === "urgent") decision = { intent: "urgent", reply: replyFor(session.state, "urgent") };
-    else if (input.quickReplyId === "still_broken" && this.view(session, id).ticket?.incident?.status === "restored" && session.state.phase === "handover") {
+    else if (input.quickReplyId === "still_broken" && (this.view(session, id).ticket?.incident?.status === "restored" || this.view(session, id).ticket?.status === "auto_closed") && session.state.phase === "handover") {
       decision = { intent: "still_broken", reply: replyFor(session.state, "human") };
     }
     else if ((input.quickReplyId === "repeat" || repeatInput(message)) && !["fallback", "farewell", "handover"].includes(session.reply.kind)) {
@@ -214,6 +268,10 @@ export class SupportService {
         message, state: structuredClone(session.state), history: structuredClone(session.messages.slice(-20)),
         choices: choicesFor(session.state, context), ticket: this.view(session, id).ticket, ...(forcedIntent ? { forcedIntent } : {}),
       };
+      if (this.ticketFor(id, session)?.status === "auto_closed") {
+        providerInput.state.phase = "resolved";
+        providerInput.choices = choicesFor(providerInput.state, context);
+      }
       try { decision = await this.naturalReply(providerInput); } catch { /* Fail closed; no raw provider output reaches a guest. */ }
       // An explicitly offered button can still execute its already validated
       // transition when authoring is unavailable. Free text never guesses an action.
@@ -237,7 +295,12 @@ export class SupportService {
     }
     if (ticket) {
       const previousStatus = ticket.status;
+      if (ticket.autoClosure && decision?.intent !== "fixed" && !(decision?.intent === "yes" && session.state.phase === "resolved")) {
+        // A guest returning after restoration overrides the silence-based closure policy.
+        ticket.autoClosure.blocked = true;
+      }
       if (decision?.intent === "still_broken" && ticket.status === "awaiting_guest" && ticket.incidentId && this.incidents[ticket.incidentId]?.status === "restored") ticket.status = ticket.owner ? "in_progress" : "open";
+      if (ticket.status === "auto_closed" && decision && ["still_broken", "wifi", "human", "urgent"].includes(decision.intent)) ticket.status = "open";
       if (session.state.phase === "resolved" && original.state.phase !== "resolved") ticket.status = "resolved";
       else if (ticket.status === "resolved" && ["handover", "urgent"].includes(session.state.phase)) ticket.status = "open";
       ticket.urgent ||= reply.kind === "urgent";
@@ -264,6 +327,9 @@ export class SupportService {
     catch {
       throw new ChatError("unavailable", reply.kind === "urgent" ? reply.message : undefined);
     }
+    // Notification runs after the promise finalizer releases the session lock.
+    // It never changes the committed result or makes sending depend on monitoring.
+    if (this.outageListener) setTimeout(() => this.outageListener?.(), 0).unref?.();
     return view;
   }
 
@@ -295,15 +361,28 @@ export class SupportService {
 
   private view(session: Session, id?: string, tickets = this.tickets): ChatView {
     const ticket = id ? this.ticketFor(id, session, tickets) : undefined;
+    const incident = ticket?.incidentId ? this.incidents[ticket.incidentId] : undefined;
+    const report = incident?.externalReportKey ? this.automation.reports[incident.externalReportKey] : undefined;
+    const check = report ? this.automation.checks[report.sourceId] : undefined;
+    const sourceUnavailable = report && (!check?.ok || this.now() > (check.expiresAt ?? check.at + 120_000));
     const reply = structuredClone(session.reply);
+    if (ticket?.status === "auto_closed") {
+      reply.kind = "handover";
+      reply.quickReplies = [{ id: "still_broken", label: "Problem returned" }, { id: "fixed", label: "It’s fixed now" }];
+    }
     if (ticket?.status === "awaiting_guest" && !ticket.urgent && ticket.incidentId && this.incidents[ticket.incidentId]?.status === "restored" && session.state.phase === "handover") {
       reply.quickReplies = [{ id: "fixed", label: "It’s fixed now" }, { id: "still_broken", label: "Still broken" }];
     }
     return structuredClone({ messages: session.messages, reply, revision: session.revision,
       ...(ticket ? { ticket: { id: ticket.id, status: ticket.status, owner: ticket.owner,
+        ...(ticket.autoClosure && !ticket.autoClosure.blocked && ticket.status !== "auto_closed" && incident?.recoveryObservedAt !== undefined && !sourceUnavailable ? { autoCloseAt: ticket.autoClosure.deadline } : {}),
         ...(ticket.incidentId && this.incidents[ticket.incidentId] ? { incident: {
           id: ticket.incidentId, status: this.incidents[ticket.incidentId].status, version: this.incidents[ticket.incidentId].version,
-          message: incidentMessage(this.incidents[ticket.incidentId].status),
+          message: sourceUnavailable ? "Service updates are unavailable. Your request remains open." : this.incidents[ticket.incidentId].scope
+            ? this.incidents[ticket.incidentId].suspected ? "Similar internet problems have been reported nearby. A shared outage hasn’t been confirmed."
+              : this.incidents[ticket.incidentId].status === "restored" ? "The service provider reports recovery. Is your internet working now?"
+                : "A matching service outage has been reported. Your request remains open."
+            : incidentMessage(this.incidents[ticket.incidentId].status),
         } } : {}),
       } } : {}) });
   }
