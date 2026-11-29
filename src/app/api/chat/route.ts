@@ -10,14 +10,14 @@ const headers = { "Cache-Control": "no-store" };
 function failure(error: unknown) {
   const code = error instanceof ChatError ? error.code : "unavailable";
   const status = code === "invalid" ? 400 : code === "limit" ? 429 : code === "unavailable" ? 503 : 409;
-  return NextResponse.json({ code }, { status, headers });
+  return NextResponse.json({ code, ...(error instanceof ChatError && error.safetyReply ? { safetyReply: error.safetyReply } : {}) }, { status, headers });
 }
 export async function GET() {
   try {
     const cookieStore = await cookies();
     const { id, view } = support.open(cookieStore.get(cookieName)?.value);
     const response = NextResponse.json(view, { headers });
-    response.cookies.set(cookieName, id, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 3600 });
+    response.cookies.set(cookieName, id, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 30 * 24 * 3600 });
     return response;
   } catch (error) { return failure(error); }
 }

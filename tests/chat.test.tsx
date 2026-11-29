@@ -119,7 +119,31 @@ describe("guest chat interactions", () => {
     render(<Chat mode="text" />);
     await user.click(await screen.findByRole("button", { name: "Wi-Fi isn’t working" }));
     expect(await screen.findByRole("button", { name: "Try again" })).toBeEnabled();
-    expect(screen.getByText(/Requests aren’t sent to support/u)).toBeVisible();
+    expect(screen.getByText(/Requests are saved to a demo inbox/u)).toBeVisible();
     expect(screen.queryByText(/API|Gemini|ticket/iu)).not.toBeInTheDocument();
   });
+});
+
+it("shows persisted handover status and refreshes a reported fix without resolving it", async () => {
+  const user = userEvent.setup();
+  const handover = replyFor({ phase: "network", attemptedStepIds: ["network"], outcomes: [] }, "human");
+  const view = { revision: 2, reply: handover, messages: [], ticket: { id: "ticket", status: "open", owner: null } };
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json(view)).mockResolvedValueOnce(Response.json({ ...view, ticket: { ...view.ticket, status: "awaiting_guest" } }));
+  vi.stubGlobal("fetch", fetcher); render(<Chat mode="text" />);
+  expect(await screen.findByText("Saved in the demo support inbox. No host has been contacted.")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Check update" }));
+  expect(await screen.findByText("Demo support reported a fix. Is it working now?")).toBeVisible();
+  expect(screen.getByRole("button", { name: "It’s fixed now" })).toBeVisible();
+  expect(fetcher.mock.calls[1][1].method).toBeUndefined();
+});
+
+it("keeps emergency guidance visible when saving the support request fails", async () => {
+  const user = userEvent.setup();
+  const fetcher = transport();
+  fetcher.mockResolvedValueOnce(Response.json({ code: "unavailable", safetyReply: "Move to a safe place and call 112 if there’s immediate danger." }, { status: 503 }));
+  render(<Chat mode="text" />); await screen.findByText(initialReply.message);
+  await user.type(screen.getByRole("textbox"), "There are sparks");
+  await user.click(screen.getByRole("button", { name: "Send" }));
+  expect(await screen.findByText(/112.*request wasn’t saved/u)).toBeVisible();
+  expect(screen.getByText("Your reply wasn’t confirmed. Please retry.")).toBeVisible();
 });

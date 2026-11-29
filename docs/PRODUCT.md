@@ -128,3 +128,13 @@ A denied hazard (such as “I do not see any sparks”) is not an emergency repo
 ## M2 voice latency review
 
 Keep natural Gemini wording and a separate semantic review. Use a faster author and stronger review/repair roles, with explicit eligible outcomes from application state. Start speaking the approved reply as PCM arrives rather than waiting for the whole audio file. Never display or speak unreviewed model tokens. Preserve interruption, pending steps and shared text/voice history. Measure final transcript → validated reply → first playable audio separately from total audio generation, and report slower repair turns rather than hiding them.
+
+## M3 delivered scope
+
+Human requests, exhausted checks and urgent reports save a ticket and the shared conversation to a local demo support inbox. The guest receives acknowledgment only after the session and ticket are persisted together. The minimal `/operator` view includes guest need, attempted fixes/outcomes, full text/voice history, ownership and status. An operator may report a fix and request confirmation; only the guest can resolve the request. A returning problem reopens the same case. Guests use **Check update** for operator status and **It’s fixed now** for confirmation, including before operator intervention.
+
+This inbox represents local demo receipt, not contact with a real host or emergency dispatch. It has a separate localhost-only operator token; real booking/stay authentication is absent. One process/local disk only. Offline queues, shared outages and automatic follow-up remain later milestones. Browser drafts and mode do not survive a full reload; confirmed conversations do.
+
+### M3 side-by-side demo refinement
+
+Keep guest chat and the operator **Live tickets** view visible beside each other. After token entry, the support view hides connection setup and automatically checks for saved changes every two seconds while visible. A prominent status and visible timeline show **Created → Resolved → Open again** on the same ticket. These are display labels for existing persisted states/events, not a new issue lifecycle. Conversation/attempted fixes and optional operator controls remain in disclosures. Read failures retain the last confirmed status and show interrupted updates; no optimistic resolution or reopening is inferred.

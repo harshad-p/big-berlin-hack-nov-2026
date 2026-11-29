@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-29",
+  "change": "Shared wrapping action row for Check update and guest replies; removed negative quick-reply top margin; aligned status card; constrained button width.",
+  "measurement": "Rendered DOM bounding rectangles in the in-app browser; screenshot inspection in Safari on the existing development conversation.",
+  "cases": [
+    {
+      "width": 280,
+      "height": 844,
+      "overlap": false,
+      "gapPixels": 8,
+      "horizontalOverflow": false,
+      "minimumButtonHeight": 44,
+      "wraps": true
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "overlap": false,
+      "gapPixels": 8,
+      "horizontalOverflow": false,
+      "minimumButtonHeight": 44,
+      "wraps": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overlap": false,
+      "gapPixels": 8,
+      "horizontalOverflow": false,
+      "minimumButtonHeight": 44,
+      "wraps": false
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "overlap": false,
+      "gapPixels": 8,
+      "horizontalOverflow": false,
+      "minimumButtonHeight": 44,
+      "wraps": false
+    },
+    {
+      "width": 1280,
+      "height": 844,
+      "overlap": false,
+      "gapPixels": 8,
+      "horizontalOverflow": false,
+      "minimumButtonHeight": 44,
+      "wraps": false
+    }
+  ],
+  "mobileVisibility": {
+    "width": 320,
+    "conversationBottom": 628,
+    "buttonsBottom": 613.6953125,
+    "bothFullyWithinConversation": true
+  },
+  "resolvedState": {
+    "width": 320,
+    "overlap": false,
+    "controls": [
+      "Check update",
+      "Problem returned",
+      "Get help"
+    ],
+    "wraps": true
+  },
+  "actions": {
+    "checkUpdate": "passed",
+    "guestConfirmation": "passed"
+  },
+  "safari": "Shared row visually verified after hot reload; existing guest conversation was read only.",
+  "limits": "The exact reported initial overlap was not reproduced in the inspected initial Safari/Chromium states. The former separate action blocks and negative reply spacing were removed; this evidence establishes the new row geometry, not a proven browser-specific root cause."
+}

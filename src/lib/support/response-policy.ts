@@ -12,7 +12,7 @@ export const facts = {
   "wifi.network": { value: apartment.wifi.network, source: "wifi.network" },
   "wifi.password": { value: apartment.wifi.password, source: "wifi.network" },
   "router.location": { value: "The router is beside the TV.", source: "wifi.router" },
-  "support.contact": { value: "Use the host contact in the booking confirmation. This demo has no working host contact and cannot send requests.", source: "support.contact" },
+  "support.contact": { value: "Use the host contact in the booking confirmation. This demo has no working host contact or dispatch. Application code can save requests to its local demo inbox after this reply is validated.", source: "support.contact" },
   "safety.emergency": { value: apartment.sources["safety.urgent"].text, source: "safety.urgent" },
 } satisfies Record<string, { value: string; source: SourceId | undefined }>;
 export type FactId = keyof typeof facts;
@@ -31,7 +31,7 @@ const goals: Record<Intent, string> = {
   done: "Acknowledge completion of the last action and check the actual outcome. Never assume resolution.",
   still_broken: "Acknowledge the reported failure and use the permitted next action, or stop when no checks remain.",
   fixed: "Acknowledge explicit guest confirmation that Wi-Fi works. Never claim the app repaired anything.",
-  human: "Honestly guide the guest to their booking contact. No support request or ticket has been sent.",
+  human: "Prepare human handover without claiming it is saved yet. Application code will save the conversation to the local demo inbox; no real host is contacted.",
   urgent: "Give the supplied urgent guidance without ordinary troubleshooting.",
   unknown: "Respond naturally to unsupported/missing knowledge; do not invent facts or force an unrelated repair. Offer booking contact only if useful.",
   greeting: "Respond warmly to the greeting in context. Do not treat it as a failed repair or repeat equipment instructions unprompted.",
@@ -61,7 +61,7 @@ export function conversationHistory(history: ProviderInput["history"]) {
 }
 export function authoringContext(input: ProviderInput) {
   return {
-    guestMessage: input.message, state: input.state, history: conversationHistory(input.history),
+    ticket: input.ticket ?? null, guestMessage: input.message, state: input.state, history: conversationHistory(input.history),
     forcedIntent: input.forcedIntent ?? null,
     pendingAction: Object.hasOwn(actionDescriptions, input.state.phase) ? actionDescriptions[input.state.phase as keyof typeof actionDescriptions] : null,
     allowedPlans: input.choices.filter((decision) => outcomeEligible(input.state, decision.intent)).map((decision) => {
@@ -105,7 +105,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
     proposal, issues,
     decision: { intent: proposal.intent, reply: { ...decision.reply, message: proposal.message, sourceIds, quickReplies } },
     review: {
-      guestMessage: input.message, state: input.state, history: input.history, proposal, plan,
+      ticket: input.ticket, guestMessage: input.message, state: input.state, history: input.history, proposal, plan,
       facts: proposal.factIds.filter((id) => Object.hasOwn(facts, id)).map((id) => ({ id, value: facts[id as FactId].value })),
     },
   };

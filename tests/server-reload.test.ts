@@ -1,10 +1,15 @@
 // @vitest-environment node
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { approval, proposalFor } from "./helpers/natural";
 vi.mock("server-only", () => ({}));
 
 it("loads updated support methods during development without losing the current session", async () => {
   vi.stubEnv("NODE_ENV", "development");
+  const directory = mkdtempSync(join(tmpdir(), "support-reload-"));
+  vi.stubEnv("SUPPORT_DATA_PATH", join(directory, "support.json"));
   const globals = globalThis as typeof globalThis & { guestSupport?: unknown };
   const previous = globals.guestSupport;
   delete globals.guestSupport;
@@ -29,6 +34,7 @@ it("loads updated support methods during development without losing the current 
     expect(repeated.reply.message).not.toContain("only have Wi-Fi guidance");
   } finally {
     globals.guestSupport = previous;
+    rmSync(directory, { recursive: true, force: true });
     vi.unstubAllEnvs(); vi.resetModules();
   }
 });

@@ -57,3 +57,10 @@ describe("chat HTTP boundary", () => {
     expect((await POST(request())).status).toBe(409);
   });
 });
+
+it("returns safety guidance with a failed handover save and no success acknowledgment", async () => {
+  service.send.mockRejectedValueOnce(new ChatError("unavailable", "Move to a safe place and call 112 if there’s immediate danger."));
+  const response = await POST(request());
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ code: "unavailable", safetyReply: "Move to a safe place and call 112 if there’s immediate danger." });
+});

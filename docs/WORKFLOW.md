@@ -2,7 +2,7 @@
 
 ## Guest flow
 
-This diagram shows the target flow. M2 adds online voice; offline handling, persistence, and incident management arrive in later milestones; see PLAN.md.
+This diagram shows the target flow. M2 adds online voice; M3 now adds persistent local demo tickets; offline handling and incident management arrive later; see PLAN.md.
 
 ```mermaid
 flowchart TD
@@ -101,3 +101,9 @@ flowchart LR
 ```
 
 Do not start the next milestone before the current review checkpoint. A milestone is complete only when acceptance checks pass; document unavailable credentials or other unverified integrations explicitly.
+
+## M3 review flow
+
+Unresolved Wi-Fi → persist ticket plus history → acknowledge local demo inbox receipt → `/operator` reads context → guest confirms fixed → persist Resolved → operator refresh sees resolution. No external host contact is implied. Guest confirmation is allowed before assignment. Recurrence reopens the same issue; attempted checks remain recorded. Operator ownership requires a name; Open must become In progress before Awaiting guest. Reported fixes never close the case.
+
+Guest updates are retrieved on explicit refresh. The operator Live tickets view checks every two seconds while visible, displaying saved Created → Resolved → Open again transitions for a side-by-side demo; failed reads retain the last confirmed status with an interruption notice. A failed save leaves the previous authoritative state intact and the request unconfirmed. Retry reuses its request ID; restart preserves the receipt. Urgent failures still show emergency guidance and explicitly say the request was not saved. Offline storage/sync and outage association are not implemented in M3.

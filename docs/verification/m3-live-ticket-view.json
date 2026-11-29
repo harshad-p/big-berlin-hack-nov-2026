@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "result": "passed",
+  "environment": "Temporary production server, fictional data, external providers disabled",
+  "flow": {
+    "supportConnectedBeforeGuestRequest": true,
+    "states": [
+      "Created",
+      "Resolved",
+      "Open again"
+    ],
+    "ticketReference": "86b454c3",
+    "sameTicket": true,
+    "manualSupportRefreshes": 0,
+    "operatorWrites": 0,
+    "visibleTimeline": [
+      "Created",
+      "Resolved",
+      "Open again"
+    ],
+    "tokenFormHiddenAfterConnect": true
+  },
+  "layout": {
+    "desktop": true,
+    "halfScreenWidth": 640,
+    "narrowWidth": 320,
+    "horizontalOverflow": false,
+    "operatorButtonOverlap": false,
+    "operatorButtonWrapGapPixels": 8
+  },
+  "limits": "Two separate browser tabs were exercised; half-screen rendering was inspected at 640px. Browser/OS split-screen arrangement itself was not changed. No real host messaging or provider calls were used."
+}

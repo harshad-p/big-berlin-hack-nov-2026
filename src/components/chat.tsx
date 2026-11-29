@@ -41,6 +41,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
   const [view, setView] = useState<ChatView | null>(null);
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
+  const [safetyReply, setSafetyReply] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [needsRefresh, setNeedsRefresh] = useState(false);
   const [pending, setPending] = useState<SendInput | null>(null);
@@ -87,6 +88,8 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
         signal: AbortSignal.timeout(30_000),
       });
       if (!response.ok) {
+        const failure = await response.json().catch(() => null);
+        if (typeof failure?.safetyReply === "string") setSafetyReply(failure.safetyReply);
         if (response.status === 409) {
           setNeedsRefresh(true);
           throw new Error("refresh");
@@ -94,7 +97,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
         throw new Error("unavailable");
       }
       const next: ChatView = await response.json();
-      setView(next); setDraft(""); setPending(null);
+      setView(next); setDraft(""); setPending(null); setSafetyReply(null);
       const latest = next.messages.at(-1);
       if (latest?.role === "assistant") speak(latest.id);
       const shell = input.current?.closest(".chat-shell");
@@ -152,15 +155,20 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
         <div className="messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
           {view?.messages.map((message) => <ChatMessage key={message.id} message={message} />)}
         </div>
+        {view?.ticket && <aside className="handover-status" aria-label="Support request">
+          <p role="status">{{ open: "Saved in the demo support inbox. No host has been contacted.", in_progress: "Demo support is reviewing your request.", awaiting_guest: "Demo support reported a fix. Is it working now?", resolved: "You confirmed it’s fixed. Your request is resolved." }[view.ticket.status]}</p>
+        </aside>}
         {selectedIssue && !selectedIssue.supported && <div className="issue-guidance" role="status"><h3>{selectedIssue.label}</h3><p>I don’t have approved guidance for this issue. Please use the host contact in your booking confirmation; no request has been sent.</p></div>}
         {!view && !error && <p role="status" className="loading">Opening your chat…</p>}
         {pending && <article className="message guest pending" aria-label="Pending reply"><span className="speaker">You · {loading ? "sending" : "unconfirmed"}</span><div className="bubble"><p>{pending.message}</p></div></article>}
         {loading && <p role="status" className="loading">Finding the next step<span className="loading-dots" aria-hidden="true">…</span></p>}
+        {safetyReply && <p role="alert">{safetyReply} Your request wasn’t saved.</p>}
         {error && <div role="alert" className="error"><p>{error}</p>
           <button type="button" disabled={loading} onClick={() => needsRefresh || !view ? void load() : pending ? void send(pending) : void load()}>{needsRefresh ? "Refresh chat" : "Retry"}</button>
         </div>}
-        {mode && view && !pending && !needsRefresh && (!selectedIssue || selectedIssue.supported) && <div className="quick-replies" aria-label="Suggested replies">
-          {view.reply.quickReplies.map((button) => <button type="button" key={button.id} disabled={loading || recording} className={button.id === "human" ? "help-button" : ""} onClick={() => submit(button.label, button.id as SendInput["quickReplyId"])}>{button.label}</button>)}
+        {view && !pending && !needsRefresh && (view.ticket || (mode && (!selectedIssue || selectedIssue.supported))) && <div className="quick-replies" aria-label="Suggested replies">
+          {view.ticket && <button type="button" disabled={loading} onClick={() => void load()}>Check update</button>}
+          {mode && (!selectedIssue || selectedIssue.supported) && view.reply.quickReplies.map((button) => <button type="button" key={button.id} disabled={loading || recording} className={button.id === "human" ? "help-button" : ""} onClick={() => submit(button.label, button.id as SendInput["quickReplyId"])}>{button.label}</button>)}
         </div>}
         <div ref={bottom} className="chat-end" />
       </section>
@@ -192,7 +200,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
           <input ref={input} id="message" name="message" value={draft} onChange={(event) => { if (!mode) chooseMode("text"); setDraft(event.target.value); }} placeholder="Tell us what’s happening…" maxLength={1000} autoComplete="off" disabled={!view || loading || !!pending || needsRefresh || recording} />
           <button type="submit" disabled={!view || loading || !!pending || needsRefresh || recording || !draft.trim()}>Send</button>
         </form>
-        <p className="demo-note">Fictional apartment · Requests aren’t sent to support.<br />Chat is temporary and resets when the server restarts.</p>
+        <p className="demo-note">Fictional apartment · Requests are saved to a demo inbox.<br />No host contact or dispatch service is connected.</p>
       </footer>
   </section>;
 }

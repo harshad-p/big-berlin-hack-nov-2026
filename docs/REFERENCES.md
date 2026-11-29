@@ -30,7 +30,7 @@ Links supplied by the user; technical pages and repository overview inspected on
 ## Scope and eligibility notes
 
 - User reports that the redemption instructions allow entry from any main track and accept one working voice feature, including speech-to-text, text-to-speech, or Phonon. This is user-supplied guidance, not independently verified event rules; the earlier local brief emphasized the realtime API.
-- User authorized M2 on 2026-11-28: online Gradium voice with Gemini reasoning. M3 remains subject to the next review checkpoint.
+- User authorized M2 on 2026-11-28: online Gradium voice with Gemini reasoning. M3 was separately authorized on 2026-11-29; its local inbox does not add a host/provider delivery integration.
 - Phonon generates speech; it does not provide offline speech recognition or reasoning.
 - User decision: do not prioritize standalone offline text-to-speech. M5 remains offline text support; revisit Phonon only if reliable offline speech recognition is added. No new Phonon milestone is planned.
 
@@ -83,3 +83,7 @@ User confirmed an account and hackathon credits, then clarified the target is **
 ### Distil training submission — 2026-11-29
 
 Rechecked official [CLI](https://www.distillabs.ai/docs/reference/cli/), [configuration](https://www.distillabs.ai/docs/reference/config/), [model training](https://www.distillabs.ai/docs/build/model-training/) and [local export](https://www.distillabs.ai/docs/deployment/local-deployment/) before starting the authorized student run. `slm create-from-dataset --dry-run` quotes without starting; the real create returned the student ID, and status confirmed JOB_RUNNING. Existing Qwen3-0.6B config inherits documented rank64, alpha multiplier1 and four supervised epochs; RLVR remains disabled. Physical phone execution and representative standard PEFT conversion prerequisites now passed; actual trained artifact checks remain pending. No vLLM/cloud deployment was created.
+
+### M3 ticket context — 2026-11-29
+
+No new provider protocol or service is integrated. The existing Gemini author/reviewer receive authoritative existing local-ticket metadata; new save/update claims stay forbidden until application persistence succeeds. Local inbox receipt is distinct from actual host delivery/dispatch. File storage and operator authorization are application-owned; provider credentials remain unchanged and server-only.

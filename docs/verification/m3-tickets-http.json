@@ -1,0 +1,433 @@
+{
+  "date": "2026-11-29",
+  "mode": "Production HTTP, providers disabled, fictional data",
+  "handover": {
+    "view": {
+      "messages": [
+        {
+          "id": "d62ffc24-9e8e-43e8-b1ae-cf5b6e59e088",
+          "role": "assistant",
+          "text": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+          "reply": {
+            "kind": "question",
+            "message": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+            "quickReplies": [
+              {
+                "id": "wifi",
+                "label": "Wi-Fi isn’t working"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": []
+          }
+        },
+        {
+          "id": "6bb633e4-9d01-43b8-a54a-6f8f15b9a95d",
+          "role": "guest",
+          "text": "Wi-Fi isn’t working",
+          "channel": "voice"
+        },
+        {
+          "id": "5bccd79c-e6d3-4f27-810d-b2afe909d9c7",
+          "role": "assistant",
+          "text": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+          "reply": {
+            "kind": "question",
+            "message": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Yes"
+              },
+              {
+                "id": "no",
+                "label": "No"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.network"
+            ],
+            "stepId": "network"
+          }
+        },
+        {
+          "id": "197e15c5-9ef6-403c-ba8f-2401a7b868ef",
+          "role": "guest",
+          "text": "No",
+          "channel": "text"
+        },
+        {
+          "id": "bdd1ccc9-b5f6-4c4d-8c12-586e7aef45d7",
+          "role": "assistant",
+          "text": "Does the router beside the TV have a power light on?",
+          "reply": {
+            "kind": "question",
+            "message": "Does the router beside the TV have a power light on?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Light on"
+              },
+              {
+                "id": "no",
+                "label": "Light off"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.router"
+            ],
+            "stepId": "power"
+          }
+        },
+        {
+          "id": "ba1f13ca-b53a-4370-8c22-da2b3bff3dda",
+          "role": "guest",
+          "text": "Light on",
+          "channel": "text"
+        },
+        {
+          "id": "cfaf8172-9f30-4a34-83b8-b9dcb5f46e07",
+          "role": "assistant",
+          "text": "Please turn your device’s Wi-Fi off, then back on.",
+          "reply": {
+            "kind": "instruction",
+            "message": "Please turn your device’s Wi-Fi off, then back on.",
+            "quickReplies": [
+              {
+                "id": "done",
+                "label": "Done"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "wifi_toggle"
+          }
+        },
+        {
+          "id": "04916d99-c6ba-4d6c-bfe0-3d618c85d1b4",
+          "role": "guest",
+          "text": "Done",
+          "channel": "text"
+        },
+        {
+          "id": "47e95ae5-21eb-47d5-b245-69c9d5c11f5e",
+          "role": "assistant",
+          "text": "Is the Wi-Fi working now?",
+          "reply": {
+            "kind": "resolution_check",
+            "message": "Is the Wi-Fi working now?",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "check"
+          }
+        },
+        {
+          "id": "ac72aad2-dec8-40f0-ba0a-579a5e8b7359",
+          "role": "guest",
+          "text": "Still broken",
+          "channel": "text"
+        },
+        {
+          "id": "1835e253-faeb-4295-830c-a58660f17e30",
+          "role": "assistant",
+          "text": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+          "reply": {
+            "kind": "handover",
+            "message": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "It’s fixed now"
+              }
+            ],
+            "sourceIds": [
+              "support.contact"
+            ]
+          }
+        }
+      ],
+      "reply": {
+        "kind": "handover",
+        "message": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "It’s fixed now"
+          }
+        ],
+        "sourceIds": [
+          "support.contact"
+        ]
+      },
+      "revision": 5,
+      "ticket": {
+        "id": "08cf10dc-9748-4c62-bd3d-74724ae7ce6c",
+        "status": "open",
+        "owner": null
+      }
+    },
+    "ticket": {
+      "id": "08cf10dc-9748-4c62-bd3d-74724ae7ce6c",
+      "sessionId": "f28d9cd0-1409-4e30-a5cf-adf2cf4e519b",
+      "stayId": "demo-stay-courtyard",
+      "apartmentId": "demo-apartment-courtyard",
+      "summary": "Unresolved Wi-Fi issue",
+      "guestNeed": "Wi-Fi isn’t working",
+      "urgent": false,
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "wifi_toggle",
+        "check"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "yes"
+        },
+        {
+          "stepId": "wifi_toggle",
+          "outcome": "done"
+        },
+        {
+          "stepId": "check",
+          "outcome": "still_broken"
+        }
+      ],
+      "status": "open",
+      "owner": null,
+      "version": 1,
+      "createdAt": 1795920471275,
+      "updatedAt": 1795920471275,
+      "events": [
+        {
+          "at": 1795920471275,
+          "actor": "guest",
+          "status": "open",
+          "owner": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "d62ffc24-9e8e-43e8-b1ae-cf5b6e59e088",
+          "role": "assistant",
+          "text": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+          "reply": {
+            "kind": "question",
+            "message": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?",
+            "quickReplies": [
+              {
+                "id": "wifi",
+                "label": "Wi-Fi isn’t working"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": []
+          }
+        },
+        {
+          "id": "6bb633e4-9d01-43b8-a54a-6f8f15b9a95d",
+          "role": "guest",
+          "text": "Wi-Fi isn’t working",
+          "channel": "voice"
+        },
+        {
+          "id": "5bccd79c-e6d3-4f27-810d-b2afe909d9c7",
+          "role": "assistant",
+          "text": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+          "reply": {
+            "kind": "question",
+            "message": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Yes"
+              },
+              {
+                "id": "no",
+                "label": "No"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.network"
+            ],
+            "stepId": "network"
+          }
+        },
+        {
+          "id": "197e15c5-9ef6-403c-ba8f-2401a7b868ef",
+          "role": "guest",
+          "text": "No",
+          "channel": "text"
+        },
+        {
+          "id": "bdd1ccc9-b5f6-4c4d-8c12-586e7aef45d7",
+          "role": "assistant",
+          "text": "Does the router beside the TV have a power light on?",
+          "reply": {
+            "kind": "question",
+            "message": "Does the router beside the TV have a power light on?",
+            "quickReplies": [
+              {
+                "id": "yes",
+                "label": "Light on"
+              },
+              {
+                "id": "no",
+                "label": "Light off"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.router"
+            ],
+            "stepId": "power"
+          }
+        },
+        {
+          "id": "ba1f13ca-b53a-4370-8c22-da2b3bff3dda",
+          "role": "guest",
+          "text": "Light on",
+          "channel": "text"
+        },
+        {
+          "id": "cfaf8172-9f30-4a34-83b8-b9dcb5f46e07",
+          "role": "assistant",
+          "text": "Please turn your device’s Wi-Fi off, then back on.",
+          "reply": {
+            "kind": "instruction",
+            "message": "Please turn your device’s Wi-Fi off, then back on.",
+            "quickReplies": [
+              {
+                "id": "done",
+                "label": "Done"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "wifi_toggle"
+          }
+        },
+        {
+          "id": "04916d99-c6ba-4d6c-bfe0-3d618c85d1b4",
+          "role": "guest",
+          "text": "Done",
+          "channel": "text"
+        },
+        {
+          "id": "47e95ae5-21eb-47d5-b245-69c9d5c11f5e",
+          "role": "assistant",
+          "text": "Is the Wi-Fi working now?",
+          "reply": {
+            "kind": "resolution_check",
+            "message": "Is the Wi-Fi working now?",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "Fixed"
+              },
+              {
+                "id": "still_broken",
+                "label": "Still broken"
+              },
+              {
+                "id": "human",
+                "label": "Get help"
+              }
+            ],
+            "sourceIds": [
+              "wifi.device"
+            ],
+            "stepId": "check"
+          }
+        },
+        {
+          "id": "ac72aad2-dec8-40f0-ba0a-579a5e8b7359",
+          "role": "guest",
+          "text": "Still broken",
+          "channel": "text"
+        },
+        {
+          "id": "1835e253-faeb-4295-830c-a58660f17e30",
+          "role": "assistant",
+          "text": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+          "reply": {
+            "kind": "handover",
+            "message": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+            "quickReplies": [
+              {
+                "id": "fixed",
+                "label": "It’s fixed now"
+              }
+            ],
+            "sourceIds": [
+              "support.contact"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "guestCannotReadInbox": true,
+  "guestResolvedBeforeOperator": true,
+  "operatorUpdate": {
+    "status": "awaiting_guest",
+    "owner": "Fictional demo operator"
+  },
+  "processRestart": {
+    "historyPreserved": true,
+    "ticketPreserved": true,
+    "retryDeduplicated": true
+  },
+  "result": "passed"
+}

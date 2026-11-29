@@ -22,6 +22,7 @@ export type SupportState = {
 export type ConversationContext = { lastGuidance?: SupportReply };
 export type ProviderInput = {
   message: string;
+  ticket?: ChatView["ticket"];
   state: SupportState;
   history: Message[];
   choices: Decision[];
@@ -33,6 +34,7 @@ export interface Reasoner {
   review(input: ReviewInput, signal?: AbortSignal): Promise<unknown>;
 }
 export type ChatView = {
+  ticket?: { id: string; status: import("./store").TicketStatus; owner: string | null };
   messages: Message[];
   revision: number;
   reply: SupportReply;
@@ -52,6 +54,7 @@ export const reviewSchema = z.strictObject({
 });
 export type Review = z.infer<typeof reviewSchema>;
 export type ReviewInput = {
+  ticket?: ChatView["ticket"];
   guestMessage: string; state: SupportState; history: Message[]; proposal: Proposal;
   plan: { intent: Intent; goal: string; actionId: Proposal["actionId"]; actionDescription: string | null; historical: boolean };
   facts: { id: string; value: string }[];

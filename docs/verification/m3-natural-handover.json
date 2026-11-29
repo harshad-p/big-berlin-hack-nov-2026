@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-29",
+  "result": "passed",
+  "turns": [
+    {
+      "guest": "The apartment Wi-Fi is not working",
+      "reply": {
+        "kind": "question",
+        "message": "Can you see the Courtyard-Guest Wi-Fi network in your device settings?",
+        "quickReplies": [
+          {
+            "id": "yes",
+            "label": "Yes"
+          },
+          {
+            "id": "no",
+            "label": "No"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.network"
+        ],
+        "stepId": "network"
+      },
+      "drafts": [
+        {
+          "intent": "wifi",
+          "message": "Can you see the Courtyard-Guest Wi-Fi network in your device settings?",
+          "actionId": "network",
+          "factIds": [
+            "wifi.network"
+          ],
+          "guestEvidence": null
+        }
+      ],
+      "reviews": [
+        {
+          "intentSupported": true,
+          "factsSupported": true,
+          "actionSupported": true,
+          "claimsSupported": true,
+          "oneStep": true
+        }
+      ],
+      "elapsedMs": 2117
+    },
+    {
+      "guest": "I want a human",
+      "reply": {
+        "kind": "handover",
+        "message": "Your request is saved in the demo support inbox with our conversation. No host has been contacted.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "It’s fixed now"
+          }
+        ],
+        "sourceIds": [
+          "support.contact"
+        ]
+      },
+      "ticket": {
+        "id": "76853e28-f66e-4a24-beac-41a2ebbd095f",
+        "status": "open",
+        "owner": null
+      },
+      "drafts": [
+        {
+          "intent": "human",
+          "message": "I'll connect you with a human support agent.",
+          "actionId": null,
+          "factIds": [],
+          "guestEvidence": "I want a human"
+        }
+      ],
+      "reviews": [
+        {
+          "intentSupported": true,
+          "factsSupported": true,
+          "actionSupported": true,
+          "claimsSupported": true,
+          "oneStep": true
+        }
+      ],
+      "elapsedMs": 2055
+    },
+    {
+      "guest": "Has my host actually been contacted, or is this just saved in the demo?",
+      "reply": {
+        "kind": "question",
+        "message": "Your request is saved in the local demo inbox. No host has been contacted.",
+        "quickReplies": [
+          {
+            "id": "repeat",
+            "label": "Repeat step"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          },
+          {
+            "id": "fixed",
+            "label": "It’s fixed now"
+          }
+        ],
+        "sourceIds": []
+      },
+      "ticket": {
+        "id": "76853e28-f66e-4a24-beac-41a2ebbd095f",
+        "status": "open",
+        "owner": null
+      },
+      "drafts": [
+        {
+          "intent": "answer",
+          "message": "Your request is saved in the local demo inbox. No host has been contacted.",
+          "actionId": null,
+          "factIds": [],
+          "guestEvidence": null
+        }
+      ],
+      "reviews": [
+        {
+          "intentSupported": true,
+          "factsSupported": true,
+          "actionSupported": true,
+          "claimsSupported": true,
+          "oneStep": true
+        }
+      ],
+      "elapsedMs": 1893
+    },
+    {
+      "guest": "I checked again and the Wi-Fi is working now",
+      "reply": {
+        "kind": "resolved",
+        "message": "Thanks for confirming it’s fixed. Your support request is now marked resolved.",
+        "quickReplies": [
+          {
+            "id": "still_broken",
+            "label": "Problem returned"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "ticket": {
+        "id": "76853e28-f66e-4a24-beac-41a2ebbd095f",
+        "status": "resolved",
+        "owner": null
+      },
+      "drafts": [
+        {
+          "intent": "fixed",
+          "message": "I'm so glad to hear your Wi-Fi is working now! Let me know if you need anything else.",
+          "actionId": null,
+          "factIds": [],
+          "guestEvidence": "I checked again and the Wi-Fi is working now"
+        }
+      ],
+      "reviews": [
+        {
+          "intentSupported": true,
+          "factsSupported": true,
+          "actionSupported": true,
+          "claimsSupported": true,
+          "oneStep": true
+        }
+      ],
+      "elapsedMs": 1980
+    }
+  ],
+  "limits": "Small real Gemini author/reviewer smoke test with fictional data, local persistence and no actual host messaging; semantic review is fallible."
+}

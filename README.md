@@ -1,6 +1,6 @@
 # Guest support copilot
 
-A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. M2 adds online Gradium voice to the same chat; tickets, offline support and SMS arrive later.
+A mobile-first Arbio-inspired guest portal for the Arbio challenge, with My stay, an apartment guide, and **Ramu Kaaka**, the reception-bell stay assistant, in a floating chat. Independent prototype with fictional stay data; no integration into Arbio's actual app. M2 adds online Gradium voice; M3 adds persistent local tickets and a demo operator inbox. Offline support and SMS arrive later.
 
 **Core rule: one question or one action at a time.**
 
@@ -33,7 +33,7 @@ npm run dev
 
 Open [the local app](http://127.0.0.1:3000). Start on **My stay**, open **Apartment guide** for approved instructions, or select **Get help** to chat. Type “The apartment Wi-Fi won’t connect” to exercise Gemini, or use quick replies for approved steps with authored wording and a safe fallback if the provider is unavailable. With missing credentials, free text returns a safe fallback; urgent and human-help requests still work.
 
-Get help and the bottom-right launcher open a floating chat over the current portal page. Close it with the close button or Escape; reopening preserves your draft, topic and conversation. You can keep using the portal behind it. On mobile the panel nearly fills the screen. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. Restarting clears temporary chats. Do not overwrite an existing `.env.local` when setting up again.
+Get help and the bottom-right launcher open a floating chat over the current portal page. Close it with the close button or Escape; reopening preserves your draft, topic and conversation. You can keep using the portal behind it. On mobile the panel nearly fills the screen. Restart an already-running development server after procedure/server changes: its in-memory service can retain older code across hot reloads. M3 sessions and tickets survive restarts using the same data file; the M2-to-M3 session schema change requires one restart. Old M2 temporary conversations are not migrated. Do not overwrite an existing `.env.local` when setting up again.
 
 The assistant is **Ramu Kaaka**. Tap **Ask Ramu Kaaka** on the reception-bell launcher to open it. The same small bell with subtle eyes appears in the header and gives one brief press/wobble greeting. There is no sound or repeated bouncing; reduced-motion preferences disable motion and urgent sessions stay still. The portal retains its Arbio-inspired identity.
 
@@ -106,13 +106,24 @@ Simple greetings such as “Hello Ramu Kaaka” get a welcome, without an unsupp
 
 Run `npm run check:conversation` for the separate live Gemini semantic regression suite. It checks the reported echo/repeat/goodbye sequence, negated human requests, paraphrases and contextual yes/not-yet answers. Its credential-free report is `docs/verification/m2-conversation-controls.json`; unit tests never call providers.
 
+## M3 tickets and operator review
+
+1. Set `OPERATOR_TOKEN` in `.env.local` to a random secret of at least 24 characters; restart the server. Never put it in a URL or client configuration. Without it the inbox API is disabled.
+2. In Chat or Talk, troubleshoot Wi-Fi and choose **Get help**, or exhaust the approved steps. Only a successful save acknowledges the request. The complete conversation and attempted checks are included.
+3. Put guest chat and `/operator` beside each other in two browser panes/windows on the same localhost server. Enter the configured token and **Connect support view**. The token form disappears; the live view checks for saved changes every two seconds while visible.
+4. For the demo, choose **Get help** in guest chat: the support view automatically shows **Created**. Choose **It’s fixed now**: it changes to **Resolved**. Choose **Problem returned**: the same ticket changes to **Open again**. The visible timeline retains all three transitions; no operator refresh is needed.
+5. Optional **Operator controls** contain the owner name, **Take ownership** and **Ask for confirmation**. These move to In progress / Awaiting guest; only guest confirmation resolves the issue. The guest uses **Check update** to retrieve operator status. Conversation/attempted fixes remain available in a disclosure.
+6. Restart using the same data path and browser cookie: ticket, transcript, attempts and retry receipts survive. `node --import tsx scripts/check-tickets.ts` repeats the production HTTP acceptance flow using temporary fictional data with providers disabled (build first; uses port 3213).
+
+Storage is atomic local JSON for one Node process on a local disk, not serverless/cluster storage. Do not run two servers against the same file. Back up that file for demos; deleting it removes saved history. The operator secret protects the localhost demo inbox, not a real support login. Session IDs are demo access capabilities, not verified booking/stay authentication. Guest updates use explicit refresh; the support view polls every two seconds while visible, retains the last confirmed status on failure and retries automatically; no notifications, real staff messaging, offline queue or outage work is included. Browser drafts/mode remain in memory. Urgent sessions keep safety guidance and remain stopped; operator status updates cannot clear an emergency.
+
 ## Current limits
 
-M2 implementation is ready for review with automated checks. Live Gradium two-turn verification passed with generated fictional speech; real browser playback completion is verified; full physical microphone/phone audibility checks remain pending; see PROGRESS.md. M3 has not started.
+M2 implementation is ready for review with automated checks. Live Gradium two-turn verification passed with generated fictional speech; real browser playback completion is verified; full physical microphone/phone audibility checks remain pending; see PROGRESS.md. M3 tickets and the local operator view are implemented; see PROGRESS.md for review evidence.
 
-Sessions live in one server process, expire after an hour of inactivity, and disappear on server restart. The cookie also expires an hour after opening the chat. Reloading within that window preserves the conversation while the process survives. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
+Sessions and tickets persist together in `.data/support.json` (override with server-only `SUPPORT_DATA_PATH`). Ticket-linked sessions are retained; other sessions expire after an hour idle. The HttpOnly session capability cookie lasts 30 days after opening the chat; losing it creates a separate session and does not grant access to an existing request. Limits: 500 active sessions, 100 turns per session, 1,000 characters per guest message. This is a local demo, not an authenticated stay portal or a deployment-ready multi-instance service.
 
-Requests are **not sent to support**. There are no persistent tickets, outage tracking, offline support, or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
+Requests are saved to a **local demo inbox**, acknowledged only after persistence; no host is contacted or help dispatched. There is no outage tracking, offline support or SMS yet. The fictional apartment has no working host contact; the demo directs guests to the host contact in their booking confirmation. Urgent guidance is a conservative keyword route with deterministic safety wording, not a comprehensive emergency detection system.
 
 ## Gemini API reference
 
@@ -124,7 +135,7 @@ The server adapter uses Google’s [generateContent REST endpoint](https://ai.go
 
 `npm run check:voice -- --vad --natural` checks Gradium-generated fictional speech → Gradium STT/VAD → natural Gemini reply/review → Gradium TTS, then continues by text. It preserves earlier reports and writes `m2-voice-natural.json`. This is not a physical phone/microphone/audibility test.
 
-The app validates action/reference structure in code and the meaning of the prose through a separate model review; semantic review is fallible, so this is not a mathematical guarantee of factual correctness. Unsafe/invalid drafts are withheld, repaired at most once and otherwise replaced by safe fallback text. Initial welcome/UI copy, urgent guidance and provider-failure fallbacks remain prewritten. The additional review costs a model call and adds latency. No M3 ticket/operator functionality is included.
+The app validates action/reference structure in code and the meaning of the prose through a separate model review; semantic review is fallible, so this is not a mathematical guarantee of factual correctness. Unsafe/invalid drafts are withheld, repaired at most once and otherwise replaced by safe fallback text. Initial welcome/UI copy, urgent guidance and provider-failure fallbacks remain prewritten. The additional review costs a model call and adds latency. M3 application code separately saves and acknowledges handovers after validated transitions; models cannot execute ticket actions.
 
 M2 safety/latency regression: `node --env-file-if-exists=.env.local --import tsx scripts/check-safety-conversation.ts` checks the reported socket-safety exchange, immediate approved-reply repetition, explicit completion and mixed real danger. It writes `docs/verification/m2-safety-conversation.json`, including per-call timings. Repetition avoids another writer/reviewer round trip; novel replies still incur both calls. This check sends fictional text through the shared voice/text service, without a physical audio test.
 

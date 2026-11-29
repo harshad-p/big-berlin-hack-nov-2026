@@ -51,6 +51,8 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 
 ## M3 — Tickets and human handover
 
+- User authorized implementation on 2026-11-29. Local single-process persistence and a separate token-protected localhost demo operator inbox; no real host delivery/authentication. Stop for review before M4.
+
 - Add persistent tickets and a minimal operator view.
 - Include issue summary, guest need, attempted fixes, and clear ownership/status.
 - Guest confirmation can resolve an open ticket before operator intervention; allow reopening.
