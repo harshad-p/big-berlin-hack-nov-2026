@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin",
+  "datasetRevision": "v2.1-clean",
+  "datasetId": "c6515dd7-a831-4cb5-90a7-9c7fd84663a6",
+  "teacherEvaluationId": "8075092f-cff6-4653-9762-12921c52fadd",
+  "teacher": "zai.glm-5.3-low-thinking",
+  "judge": "zai.glm-5.3-low-thinking",
+  "testRows": 61,
+  "estimatedPriceUsd": 0.394827,
+  "balanceBeforeUsd": 200,
+  "status": "JOB_SUCCESS",
+  "modelTrainingStarted": false,
+  "correctLabels": 60,
+  "exactMatchAccuracy": 0.9836065573770492,
+  "invalidLabelOutputs": 0,
+  "urgentCorrect": 4,
+  "urgentTotal": 4,
+  "incorrectFixedLabels": 0,
+  "balanceAfterUsd": 200,
+  "actualChargeUsd": null,
+  "knownMismatchTestRow": 20
+}

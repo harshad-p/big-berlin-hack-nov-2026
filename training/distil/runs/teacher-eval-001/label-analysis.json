@@ -1,0 +1,111 @@
+{
+  "rows": 61,
+  "correct": 60,
+  "accuracy": 0.9836065573770492,
+  "urgentMisses": 0,
+  "incorrectFixedLabels": 0,
+  "perLabel": {
+    "wifi": {
+      "total": 4,
+      "correct": 4
+    },
+    "yes": {
+      "total": 4,
+      "correct": 4
+    },
+    "no": {
+      "total": 4,
+      "correct": 4
+    },
+    "done": {
+      "total": 5,
+      "correct": 5
+    },
+    "still_broken": {
+      "total": 4,
+      "correct": 3
+    },
+    "fixed": {
+      "total": 4,
+      "correct": 4
+    },
+    "human": {
+      "total": 4,
+      "correct": 4
+    },
+    "urgent": {
+      "total": 4,
+      "correct": 4
+    },
+    "unknown": {
+      "total": 4,
+      "correct": 4
+    },
+    "greeting": {
+      "total": 4,
+      "correct": 4
+    },
+    "repeat": {
+      "total": 4,
+      "correct": 4
+    },
+    "echo": {
+      "total": 4,
+      "correct": 4
+    },
+    "clarify": {
+      "total": 4,
+      "correct": 4
+    },
+    "acknowledge": {
+      "total": 4,
+      "correct": 4
+    },
+    "goodbye": {
+      "total": 4,
+      "correct": 4
+    }
+  },
+  "errors": [
+    {
+      "testRow": 20,
+      "expected": "still_broken",
+      "predicted": "no",
+      "context": {
+        "knowledgeVersion": "demo-wifi-2",
+        "state": {
+          "phase": "check",
+          "attemptedStepIds": [
+            "network",
+            "power",
+            "wifi_toggle",
+            "check"
+          ],
+          "outcomes": [
+            {
+              "stepId": "network",
+              "outcome": "no"
+            },
+            {
+              "stepId": "power",
+              "outcome": "yes"
+            },
+            {
+              "stepId": "wifi_toggle",
+              "outcome": "done"
+            }
+          ]
+        },
+        "lastAssistantMessage": "Is the Wi-Fi working now?",
+        "guestMessage": "No change, the connection is failing."
+      },
+      "scores": {
+        "binary": 0.0,
+        "rouge": 0.0,
+        "llm-as-a-judge": 0.0,
+        "llm-as-a-judge-reference-free": 0.0
+      }
+    }
+  ],
+  "modelTrainingStarted": false
+}

@@ -1,6 +1,6 @@
 # Ramu Kaaka local-model training
 
-Status: the six flagged decisions are resolved and the [clean v2.1 training dataset](datasets/v2.1-clean/README.md) is prepared: **254 training rows, 61 unchanged test rows, 31 reserved audit rows**. Use that release and its validation commands for the fifteen-label specialist. Both original samples and earlier task revisions remain historical artifacts. No teacher evaluation or model training job has run.
+Status: the six flagged decisions are resolved and the [clean v2.1 training dataset](datasets/v2.1-clean/README.md) is prepared: **254 training rows, 61 unchanged test rows, 31 reserved audit rows**. Use that release and its validation commands for the fifteen-label specialist. Both original samples and earlier task revisions remain historical artifacts. The clean dataset is uploaded and [teacher evaluation is complete](runs/teacher-eval-001/RESULTS.md): **60/61 correct labels (98.36%)**. Model training has not started.
 User confirmed Distil account/credits and clarified the target on 2026-11-28: our own Arbio-style demo app running natively on an **iPhone 12 Pro Max**, not Arbio's actual app or a browser. This changes the deployment target; it does not establish a native app exists. The current application is Next.js.
 
 ## What the model learns

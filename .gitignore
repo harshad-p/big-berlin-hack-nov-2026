@@ -8,3 +8,5 @@ coverage/
 *.tsbuildinfo
 .env*
 !.env.example
+native/InferenceProbe/Artifacts/
+native/InferenceProbe/**/xcuserdata/

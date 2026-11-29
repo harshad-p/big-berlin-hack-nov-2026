@@ -1,0 +1,36 @@
+{
+  "airplaneModeRequiresManualConfirmation" : true,
+  "fixtureIsTrainedModel" : false,
+  "grammarConstrained" : true,
+  "machine" : "iPhone13,4",
+  "memoryMetric" : "Maximum sampled process footprint, not a measured OS high-water peak",
+  "model" : "Qwen3-0.6B Q8_0",
+  "networkCodePresent" : false,
+  "osVersion" : "27.2.1",
+  "results" : [
+    {
+      "adapterApplied" : false,
+      "generatedTokens" : 1,
+      "generationMs" : 359.19816700000001,
+      "loadMs" : 250.08083300000001,
+      "maxObservedFootprintBytes" : 584075968,
+      "mode" : "base",
+      "output" : "done",
+      "promptMs" : 1484.0711670000001,
+      "promptTokens" : 874
+    },
+    {
+      "adapterApplied" : true,
+      "generatedTokens" : 1,
+      "generationMs" : 388.96899999999999,
+      "loadMs" : 268.38179200000002,
+      "maxObservedFootprintBytes" : 645237464,
+      "mode" : "synthetic-rank64-adapter",
+      "output" : "done",
+      "promptMs" : 1668.8779589999999,
+      "promptTokens" : 874
+    }
+  ],
+  "runtime" : "llama.cpp b10150",
+  "simulator" : false
+}

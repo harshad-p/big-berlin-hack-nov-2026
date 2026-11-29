@@ -1,0 +1,7 @@
+{
+  "balance_cents": 20000,
+  "balance": {
+    "usd": 200,
+    "label": "$200.00"
+  }
+}

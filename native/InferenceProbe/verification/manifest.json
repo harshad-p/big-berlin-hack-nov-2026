@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin",
+  "runtimeRelease": "llama.cpp b10150",
+  "hostArchitecture": "x86_64",
+  "xcodeVersion": "26.5 (17F42)",
+  "deviceModel": "iPhone 12 Pro Max (iPhone13,4)",
+  "deviceOs": "27.2.1",
+  "developerModeConfirmedEnabled": true,
+  "deviceServicesConfirmedAvailable": true,
+  "model": "Qwen3-0.6B Q8_0",
+  "baseConfigRevision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "syntheticAdapter": {
+    "trained": false,
+    "rank": 64,
+    "alpha": 64,
+    "layers": 28,
+    "tensorCount": 392,
+    "parameters": 40370176
+  },
+  "checks": {
+    "baseNativeHostInference": "passed",
+    "standardPeftLoraConversion": "passed",
+    "convertedLoraHostInference": "passed",
+    "unsignedIosAppBuild": "passed",
+    "signedIosAppBuild": "passed: Personal Team selected in Xcode; development profile created",
+    "physicalIphoneInference": "passed: actual iPhone13,4 base and synthetic adapter completed without reported errors",
+    "airplaneModeRelaunch": "passed: user-confirmed airplane mode/Wi-Fi off; restarted app and retrieved distinct successful result",
+    "actualTrainedDistilExport": "not available before training",
+    "signedIosAppInstall": "passed: installed app confirmed by CoreDevice",
+    "signedIosAppLaunch": "passed: CoreDevice launch after user trusted developer profile"
+  },
+  "artifacts": {
+    "baseGGUF": {
+      "bytes": 639446688,
+      "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+    },
+    "syntheticAdapterGGUF": {
+      "bytes": 80767264,
+      "sha256": "c9fa6544f4dc80cac5be8a0631bb048b0425872bd0302e98e512962300f61695"
+    },
+    "nativeExecutable": {
+      "bytes": 198528,
+      "sha256": "49a6d32bc318cd0f0382ea5466c319721caa54559b03e2749978a97c65f66676"
+    }
+  },
+  "modelTrainingStarted": false,
+  "phoneFirstRun": {
+    "evidence": "iphone-first-run.json",
+    "airplaneModeAndWifiOff": "user confirmed completion of instructed offline run",
+    "simulator": false,
+    "actualTrainedDistilArtifact": false
+  },
+  "pretrainingRuntimeGate": "passed for pinned Qwen3-0.6B Q8_0 and synthetic standard rank64 PEFT adapter; actual trained export requires later verification",
+  "phoneRelaunchRun": {
+    "evidence": "iphone-relaunch-run.json",
+    "airplaneModeAndWifiOff": "user confirmed completing repeat in instructed disconnected state",
+    "simulator": false
+  }
+}

@@ -53,7 +53,7 @@ Run `clean.ts` without `--check` to rebuild this release from the frozen sample 
 
 ## Training handoff
 
-The upload directory is **only `training/distil/datasets/v2.1-clean/input`**. Its four files are `train.jsonl`, `test.jsonl`, `config.yaml`, and `job_description.json`. Keep `evaluation/` out of uploads. The dataset is locally prepared; it has not been uploaded as a new Distil dataset and has no new remote dataset ID.
+The upload directory is **only `training/distil/datasets/v2.1-clean/input`**. Its four files are `train.jsonl`, `test.jsonl`, `config.yaml`, and `job_description.json`. Keep `evaluation/` out of uploads. Uploaded dataset ID: `c6515dd7-a831-4cb5-90a7-9c7fd84663a6`. Teacher evaluation `8075092f-cff6-4653-9762-12921c52fadd` completed on 2026-11-29: **60/61 correct labels (98.36%)**. See the [evaluation results](../../runs/teacher-eval-001/RESULTS.md) for the one known mismatch and training prerequisites. The manifest records the original preparation checkpoint; this results link records the later evaluation.
 
 Before model training, complete the required native iPhone runtime/export check and teacher evaluation under the reviewed prompt. The running app's broader `answer`/free-response contract is outside this frozen specialist; reconciling that interface is separate integration work. This dataset is not a replacement model for all online app behavior.
 

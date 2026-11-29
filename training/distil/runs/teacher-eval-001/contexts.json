@@ -1,0 +1,227 @@
+{
+  "start": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "start",
+      "attemptedStepIds": [],
+      "outcomes": []
+    },
+    "lastAssistantMessage": "Hi, I’m Ramu Kaaka, your stay assistant. What can I help you with?"
+  },
+  "network": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "network",
+      "attemptedStepIds": [
+        "network"
+      ],
+      "outcomes": []
+    },
+    "lastAssistantMessage": "Can you see Courtyard-Guest in your device’s Wi-Fi settings?"
+  },
+  "connect": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "connect",
+      "attemptedStepIds": [
+        "network",
+        "connect"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "yes"
+        }
+      ]
+    },
+    "lastAssistantMessage": "Please connect to Courtyard-Guest using the password in More details."
+  },
+  "connect_echo": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "connect",
+      "attemptedStepIds": [
+        "network",
+        "connect"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "yes"
+        }
+      ]
+    },
+    "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?"
+  },
+  "power": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "power",
+      "attemptedStepIds": [
+        "network",
+        "power"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        }
+      ]
+    },
+    "lastAssistantMessage": "Does the router beside the TV have a power light on?"
+  },
+  "switch": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "switch",
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "switch"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "no"
+        }
+      ]
+    },
+    "lastAssistantMessage": "If the socket looks safe, please switch on the router’s wall socket."
+  },
+  "switch_echo": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "switch",
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "switch"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "no"
+        }
+      ]
+    },
+    "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?"
+  },
+  "wifi_toggle": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "wifi_toggle",
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "wifi_toggle"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "yes"
+        }
+      ]
+    },
+    "lastAssistantMessage": "Please turn your device’s Wi-Fi off, then back on."
+  },
+  "wifi_toggle_echo": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "wifi_toggle",
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "wifi_toggle"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "yes"
+        }
+      ]
+    },
+    "lastAssistantMessage": "That’s the step I suggested. Have you tried it yet?"
+  },
+  "check": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "check",
+      "attemptedStepIds": [
+        "network",
+        "power",
+        "wifi_toggle",
+        "check"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "no"
+        },
+        {
+          "stepId": "power",
+          "outcome": "yes"
+        },
+        {
+          "stepId": "wifi_toggle",
+          "outcome": "done"
+        }
+      ]
+    },
+    "lastAssistantMessage": "Is the Wi-Fi working now?"
+  },
+  "handover": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "handover",
+      "attemptedStepIds": [],
+      "outcomes": []
+    },
+    "lastAssistantMessage": "No request has been sent. Please use the host contact in your booking confirmation."
+  },
+  "urgent": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "urgent",
+      "attemptedStepIds": [],
+      "outcomes": []
+    },
+    "lastAssistantMessage": "Move to a safe place and call 112 if there’s immediate danger. No one has been contacted through this chat."
+  },
+  "resolved": {
+    "knowledgeVersion": "demo-wifi-2",
+    "state": {
+      "phase": "resolved",
+      "attemptedStepIds": [
+        "network",
+        "connect"
+      ],
+      "outcomes": [
+        {
+          "stepId": "network",
+          "outcome": "yes"
+        },
+        {
+          "stepId": "connect",
+          "outcome": "fixed"
+        }
+      ]
+    },
+    "lastAssistantMessage": "Thanks for confirming the Wi-Fi is working. This demo chat has recorded your confirmation."
+  }
+}
