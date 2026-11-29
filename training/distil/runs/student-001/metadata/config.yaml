@@ -1,0 +1,40 @@
+# Cleaned revision v2.1. Native iPhone runtime verification remains pending.
+base:
+  task: question-answering
+  student_model_name: Qwen3-0.6B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  enable_thinking: false
+  random_seed: 124
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+tuning:
+  max_completion_length: 32
+  rlvr_dataset_size: 0
+synthgen:
+  train_generation_target: 0
+  test_generation_target: 0
+  generation_iteration_size: 64
+  generation_in_single_call: 2
+  num_positive_exemplars_per_generation: 3
+  teacher_temperature: 0.5
+  use_traces_as_context: false
+  validation_instructions: "Reject the example unless the user content parses as JSON with exactly knowledgeVersion,state,lastAssistantMessage,guestMessage; the context (all fields except guestMessage) must exactly match ONE complete entry of APPROVED_CONTEXTS in the job description, including exact strings and entire arrays. Reject invented phases/steps/outcomes, missing fields, altered assistant messages, router reset/power-cycle advice in assistant context or changed property facts. Reject unless the output is exactly one of the 15 labels and correctly follows the v2.1-clean rules, especially contextual repeats, echoes, negated human requests, acknowledgments, goodbye, urgent priority and no false success. Do not repair rejected examples."
+  mutators:
+    - name: label
+      description: the correct contextual intent label
+      values:
+        - "a guest message whose correct label under the v2.1-clean task is wifi; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is yes; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is no; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is done; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is still_broken; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is fixed; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is human; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is urgent; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is unknown; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is greeting; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is repeat; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is echo; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is clarify; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is acknowledge; choose an APPROVED_CONTEXTS entry compatible with this label"
+        - "a guest message whose correct label under the v2.1-clean task is goodbye; choose an APPROVED_CONTEXTS entry compatible with this label"

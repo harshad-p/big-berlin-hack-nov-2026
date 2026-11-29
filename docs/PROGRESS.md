@@ -587,3 +587,8 @@ Date: 2026-11-29, Europe/Berlin. User reported that the panel showed speaking bu
 - Evidence: `docs/verification/m2-safari-audio-rendering.json`. Removed the temporary diagnostic page and test browser tabs; preserved the original conversation. No microphone permission, system output, volume or mute settings were changed. Distil/native work remains untouched; no M3 work, commit or deployment.
 
 - Final Safari-fix checks: **29 focused tests passed** across playback, chat voice integration and voice-client behavior. Typecheck, lint and whitespace checks passed. Physical Safari/headphone confirmation came from the user in the existing conversation. No new production build or full-suite rerun was needed for this focused recovery change; the preceding latency checkpoint records those earlier checks.
+
+
+## M5 — Student training 001 started
+
+Date: 2026-11-29, Europe/Berlin. User explicitly authorized proceeding after physical native runtime verification. Revalidated the frozen v2.1-clean release; no input changes or audit upload. Distil balance $200; training dry-run quoted **$0.008788 / displayed $0.01**, not a confirmed charge. Started one Qwen3-0.6B supervised run **35089107-4907-48dc-b35f-df0ac7b4d747** from dataset **c6515dd7-a831-4cb5-90a7-9c7fd84663a6**, then confirmed **JOB_RUNNING**. No extra generation or sweep. Frozen inputs/quote/status are in `training/distil/runs/student-001/`. Actual student metrics, exported adapter compatibility and held-out evaluation remain pending.

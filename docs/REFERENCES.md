@@ -79,3 +79,7 @@ User confirmed an account and hackathon credits, then clarified the target is **
 ### M2 Safari silence diagnosis — 2026-11-29
 
 [WebKit issue 202846](https://www2.webkit.org/show_bug.cgi?id=202846) describes output remaining silent/stalled despite a running context and a suspend/resume workaround. [MDN AudioContext.resume](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume) documents context resumption. These support the recovery approach, but do not establish the exact browser/hardware cause in this session. Actual acceptance evidence is the user's audible Safari test and successful existing-conversation reply after the fix.
+
+### Distil training submission — 2026-11-29
+
+Rechecked official [CLI](https://www.distillabs.ai/docs/reference/cli/), [configuration](https://www.distillabs.ai/docs/reference/config/), [model training](https://www.distillabs.ai/docs/build/model-training/) and [local export](https://www.distillabs.ai/docs/deployment/local-deployment/) before starting the authorized student run. `slm create-from-dataset --dry-run` quotes without starting; the real create returned the student ID, and status confirmed JOB_RUNNING. Existing Qwen3-0.6B config inherits documented rank64, alpha multiplier1 and four supervised epochs; RLVR remains disabled. Physical phone execution and representative standard PEFT conversion prerequisites now passed; actual trained artifact checks remain pending. No vLLM/cloud deployment was created.

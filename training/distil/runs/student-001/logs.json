@@ -1,0 +1,3 @@
+{
+  "logs": "time=2026-11-29T01:19:08.150Z level=INFO msg=\"capturing logs\" argo=true\ntime=2026-11-29T01:19:08.159Z level=INFO msg=\"waiting for signals\" argo=true signalPath=/var/run/argo/ctr/main/signal\n\u001b[33mLaunching managed job 'finetune-35089107-4907-48dc-b35f-df0ac7b4d747'...\u001b[0m"
+}

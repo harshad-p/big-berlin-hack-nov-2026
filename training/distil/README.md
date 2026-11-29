@@ -81,3 +81,7 @@ node --import tsx training/distil/score.ts audit /absolute/path/audit-prediction
 ```
 
 Use `test` for development comparisons. Reserve `audit` for the final check and never use its failures as further training examples while still claiming an untouched audit. Report accuracy plus row counts, per-label errors, p50/p95 measured latency, runtime/model revisions, quantization, download size, peak phone memory and OS/app build. Base/cloud comparison and physical iPhone execution are pending. A large model is needed only for training-data generation/evaluation; phone inference must make no cloud call.
+
+## Student training 001
+
+User authorized training after the native iPhone preflight passed. Qwen3-0.6B run `35089107-4907-48dc-b35f-df0ac7b4d747` is running on the frozen clean dataset, with no additional generation or reserved audit upload. See [run record](runs/student-001/RESULTS.md). Student metrics and actual trained export verification are pending; no application model integration is claimed.

@@ -58,3 +58,7 @@ The upload directory is **only `training/distil/datasets/v2.1-clean/input`**. It
 Before model training, complete the required native iPhone runtime/export check and teacher evaluation under the reviewed prompt. The running app's broader `answer`/free-response contract is outside this frozen specialist; reconciling that interface is separate integration work. This dataset is not a replacement model for all online app behavior.
 
 The review is assistant-authored, not independently labeled by a human. Exact-duplicate checks do not rule out semantic near-duplicates, and the synthetic sample still has repeated phrasing. Accuracy, safety, latency, memory and phone readiness require actual evaluation; a cleaned small dataset alone does not establish them.
+
+### Training submission
+
+The physical native runtime prerequisite subsequently passed twice, including offline relaunch (see `native/InferenceProbe/verification/` from project root). User authorized student training: run `35089107-4907-48dc-b35f-df0ac7b4d747` is running. The frozen payload is unchanged; the comment about pending native verification in its original config is historical. [Training record](../../runs/student-001/RESULTS.md). Actual trained export and accuracy checks remain pending.
