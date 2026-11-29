@@ -65,3 +65,17 @@ User confirmed an account and hackathon credits, then clarified the target is **
 ### Natural Gemini authoring — 2026-11-29
 
 [Official structured outputs](https://aistudio.google.com/docs/structured-output) rechecked before the proposal/review implementation. JSON schemas constrain response shape; they do not replace application validation of factual meaning, actions or guest evidence. The existing `generateContent` REST transport and available configured model are retained. The application performs separate writer/reviewer calls with bounded repair; this is an application design and not a provider guarantee of hallucination-free output. Live results are recorded in PROGRESS.md.
+
+### M2 latency follow-up — 2026-11-29
+
+[Google's Gemini 3.8 Flash guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash) rechecked: LOW is supported; MINIMAL is unsupported for the configured model. Kept LOW and the separate semantic review; reduced repeated request data and replayed existing approved text for clear repeat requests. This does not establish a guaranteed latency for novel replies.
+
+### M2 low-latency profile and speech streaming — 2026-11-29
+
+- [Gemini 3.6 Flash and 3.5 Flash-Lite](https://aistudio.google.com/docs/whats-new-gemini-3.6): current production model IDs and different model purposes. The account model-list API confirmed availability before live evaluation. Selected Flash-Lite normal authoring plus full-Flash review/repair; all use LOW after minimal-thinking evaluation exposed mistakes. The older 3.5 Flash alias is deprecated/routed to 3.6; the app selects explicit current IDs.
+- [Gradium TTS REST](https://docs.gradium.ai/guides/text-to-speech-rest) and [request reference](https://docs.gradium.ai/api-reference/endpoint/tts-post): raw streaming output and `pcm_48000`. Live raw-PCM responses used `application/octet-stream`; only the authenticated server route assigns the verified audio format/rate for browser playback. First chunk and complete-file latency were measured separately.
+- [Gradium STT](https://docs.gradium.ai/guides/speech-to-text): semantic horizons predict continued silence; they are not literal fixed silence timers. Retained the existing 2-second horizon/0.65 threshold during the response-path optimization, without trading guest cutoff risk for speed.
+
+### M2 Safari silence diagnosis — 2026-11-29
+
+[WebKit issue 202846](https://www2.webkit.org/show_bug.cgi?id=202846) describes output remaining silent/stalled despite a running context and a suspend/resume workaround. [MDN AudioContext.resume](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume) documents context resumption. These support the recovery approach, but do not establish the exact browser/hardware cause in this session. Actual acceptance evidence is the user's audible Safari test and successful existing-conversation reply after the fix.

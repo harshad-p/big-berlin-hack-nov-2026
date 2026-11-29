@@ -1,0 +1,29 @@
+{
+  "scope": "Live generated greeting and temporary real-browser Web Audio probe; no physical listening confirmation",
+  "providerPcm": {
+    "bytes": 460800,
+    "seconds": 4.8,
+    "rms": 0.08752199460219506,
+    "peak": 0.628631591796875
+  },
+  "safari": {
+    "contextState": "running",
+    "contextTimeSeconds": 6.101333333333334,
+    "scheduledChunks": 83,
+    "scheduledPeak": 0.5731201171875,
+    "renderedAnalyserPeak": 0.5731201171875,
+    "tabMuted": false
+  },
+  "systemOutput": {
+    "device": "External Headphones",
+    "volumePercent": 40,
+    "muted": false
+  },
+  "result": "User confirmed headphones were the intended output, the isolated Safari greeting was audible, and the existing voice conversation became audible after re-arming the output context. Exact browser/hardware interruption cause was not independently established.",
+  "cleanup": "Temporary diagnostic route and browser tabs removed; existing conversation preserved and microphone paused.",
+  "userVerification": {
+    "intendedOutput": "External headphones",
+    "standaloneSafariGreetingAudible": true,
+    "existingVoiceConversationAudibleAfterFix": true
+  }
+}

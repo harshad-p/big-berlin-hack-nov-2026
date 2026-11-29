@@ -181,7 +181,7 @@ export function Chat({ active = true, startWifi = false, issues = [], selectedIs
               <span className="voice-dot" aria-hidden="true" />
               <p role="status">{{ idle: voice.paused ? voice.ended ? "Talk finished" : "Paused" : loading ? "Thinking…" : "Getting ready…", connecting: "Connecting microphone…", listening: "Listening", finishing: "Got it…", preparing: "Preparing reply…", speaking: "Ramu Kaaka is speaking" }[voice.state]}</p>
             </div>
-            <button type="button" className="voice-pause" onClick={voice.paused ? voice.reset : voice.pause}>{voice.paused ? voice.ended ? "Talk again" : "Resume talking" : ["preparing", "speaking"].includes(voice.state) ? "Stop audio" : "Pause voice"}</button>
+            <button type="button" className="voice-pause" onClick={voice.paused ? voice.resume : voice.pause}>{voice.paused ? voice.ended ? "Talk again" : "Resume talking" : ["preparing", "speaking"].includes(voice.state) ? "Stop audio" : "Pause voice"}</button>
           </div>}
           {mode === "voice" && voice.state === "listening" && <details className="voice-options"><summary>Voice controls</summary><button type="button" onClick={voice.finish}>Done speaking</button></details>}
         </>}

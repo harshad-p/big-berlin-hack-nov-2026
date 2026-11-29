@@ -43,6 +43,12 @@ Implement in this order. Each milestone ends with passing automated checks, a ma
 - Verify varied wording, fact answers without state changes, unsupported knowledge/injection, no false support/repair claims, no duplicate steps and explicit guest confirmation. Test real reviewer rejection of false prose carrying valid IDs.
 - Run offline tests/checks, live natural conversation evaluation, browser context checks and the Gradium pipeline. Record semantic-review fallibility, latency and physical-device limits. Do not start M3.
 
+### M2 — Voice latency follow-up
+
+- Evaluate fast Gemini authoring with a stronger independent reviewer/repair author; keep all fact/action/state checks and bounded repairs.
+- Stream already validated speech to Web Audio. Test split samples, ordered playback, cancellation, EOF/queued-audio completion and nonfatal errors.
+- Record real provider and running HTTP first-audio timings, conversational/adversarial checks and limits. Review before M3; no ticket/operator work.
+
 ## M3 — Tickets and human handover
 
 - Add persistent tickets and a minimal operator view.

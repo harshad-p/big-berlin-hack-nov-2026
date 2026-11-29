@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-29T00:23:40.848Z",
+  "models": {
+    "author": "gemini-3.5-flash-lite",
+    "review": "gemini-3.6-flash",
+    "repair": "gemini-3.6-flash"
+  },
+  "source": "Gradium-generated fictional input audio; no physical microphone or listening check",
+  "passed": true,
+  "turnDetection": "Gradium VAD, 2s horizon > 0.65",
+  "turns": [
+    {
+      "channel": "voice",
+      "transcript": "the apartment WiFi is not working",
+      "reply": "Can you see the Courtyard-Guest network in your device settings?",
+      "stepId": "network",
+      "audioBytes": 468480,
+      "format": "pcm_48000",
+      "validatedReplyMs": 1780,
+      "firstAudioMs": 196,
+      "synthesisCompleteMs": 2381,
+      "finalTranscriptToFirstAudioMs": 1976,
+      "finalTranscriptToCompleteAudioMs": 4161
+    },
+    {
+      "channel": "voice",
+      "transcript": "yes, I can see that network",
+      "reply": "Great! Please connect to the Courtyard-Guest network using the password found in More details.",
+      "stepId": "connect",
+      "audioBytes": 691200,
+      "format": "pcm_48000",
+      "validatedReplyMs": 1405,
+      "firstAudioMs": 295,
+      "synthesisCompleteMs": 3415,
+      "finalTranscriptToFirstAudioMs": 1700,
+      "finalTranscriptToCompleteAudioMs": 4820
+    },
+    {
+      "channel": "text",
+      "transcript": "Still broken",
+      "reply": "Sorry that didn't work. Does the router beside the TV have a power light on?",
+      "stepId": "power",
+      "audioBytes": 0
+    }
+  ]
+}

@@ -23,7 +23,8 @@ it("loads updated support methods during development without losing the current 
     const greeted = await refreshed.send(id, { requestId: crypto.randomUUID(), revision: 0, message: "Could you repeat the welcome?", channel: "voice" });
     expect(greeted.reply.kind).toBe("question");
     const repeated = await refreshed.send(id, { requestId: crypto.randomUUID(), revision: 1, message: "Could you say that again?" });
-    expect(updatedProvider).toHaveBeenCalledTimes(2);
+    expect(updatedProvider).toHaveBeenCalledTimes(1);
+    expect(repeated.reply).toEqual(greeted.reply);
     expect(repeated.reply.kind).not.toBe("handover");
     expect(repeated.reply.message).not.toContain("only have Wi-Fi guidance");
   } finally {

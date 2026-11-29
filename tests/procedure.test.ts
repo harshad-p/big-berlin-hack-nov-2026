@@ -80,6 +80,23 @@ describe("approved Wi-Fi procedure", () => {
     expect(replyFor(urgent, "wifi").kind).toBe("urgent");
     expect(replyFor(urgent, "fixed").kind).toBe("urgent");
   });
+  it.each([
+    "yeah it seems fine I don't see any sparks or anything",
+    "but I just said that I do not see any sparks",
+    "There are no sparks", "No smoke or sparks", "There isn't any smoke",
+    "I can't smell gas", "There is no gas smell", "No exposed wiring",
+    "What do you mean by sparks?", "What if there are sparks?",
+  ])("leaves negated or hypothetical hazards to contextual reasoning: %s", (text) => {
+    expect(urgentInput(text)).toBe(false);
+  });
+  it.each([
+    "No sparks, but the router is smoking", "No smoke but there are sparks",
+    "I don't see sparks and I smell gas", "Not only sparks, there is smoke",
+    "I am not sure whether there are sparks", "I can't breathe",
+    "No internet and exposed wires", "There are sparks even though it looks fine",
+  ])("keeps affirmative or uncertain hazards urgent: %s", (text) => {
+    expect(urgentInput(text)).toBe(true);
+  });
   it.each(["The router is smoking", "I smell gas", "there are sparks", "burning smell", "exposed wiring"])("detects urgent input: %s", (text) => {
     expect(urgentInput(text)).toBe(true);
   });

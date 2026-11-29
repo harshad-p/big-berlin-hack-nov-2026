@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
-import { GeminiReasoner } from "../src/lib/providers/gemini";
+import { DEFAULT_GEMINI_MODEL, DEFAULT_REPAIR_MODEL, DEFAULT_REVIEW_MODEL, GeminiReasoner } from "../src/lib/providers/gemini";
 import { approval, proposalFor } from "./helpers/natural";
 import { authoringContext, inspectProposal } from "../src/lib/support/response-policy";
 import { choicesFor, initialState } from "../src/lib/support/procedure";
@@ -35,6 +35,18 @@ describe("Gemini adapter (mock transport only)", () => {
     expect(JSON.parse(body.contents[0].parts[0].text)).toEqual(authoringContext(input));
     expect(JSON.parse(body.contents[0].parts[0].text).choices).toBeUndefined();
   });
+  it("sends spoken history without duplicated UI metadata to both calls", async () => {
+    const history = [{ id: "opaque-id", role: "assistant" as const, text: "Does the router have a light?", reply: input.choices[0].reply }];
+    const contextual = { ...input, history };
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => envelope(JSON.stringify(approval)));
+    const adapter = new GeminiReasoner({ apiKey: "fake", model: "fake", fetcher });
+    await adapter.decide(contextual);
+    await adapter.review(inspectProposal(proposalFor(contextual), contextual).review!);
+    for (const [, options] of fetcher.mock.calls) {
+      const body = JSON.parse(options!.body as string);
+      expect(JSON.parse(body.contents[0].parts[0].text).history).toEqual([{ role: "assistant", text: history[0].text }]);
+    }
+  });
   it.each([
     () => Response.json({ error: { message: "private" } }, { status: 429 }),
     () => envelope("not JSON"),
@@ -45,11 +57,31 @@ describe("Gemini adapter (mock transport only)", () => {
     const adapter = new GeminiReasoner({ apiKey: "fake", model: "fake", fetcher: vi.fn().mockResolvedValue(response()) });
     await expect(adapter.decide(input)).rejects.toThrow();
   });
-  it.each(["gemini-3.8-flash", "gemini-2.5-flash"])("bounds reasoning on supported model families: %s", async (model) => {
+  it.each(["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-2.5-flash"])("bounds reasoning on supported model families: %s", async (model) => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(envelope(JSON.stringify(proposalFor(input))));
     await new GeminiReasoner({ apiKey: "fake", model, fetcher }).decide(input);
     const config = JSON.parse(fetcher.mock.calls[0][1]?.body as string).generationConfig;
-    expect(config.thinkingConfig).toEqual(model === "gemini-3.8-flash" ? { thinkingLevel: "LOW" } : undefined);
+    expect(config.thinkingConfig).toEqual(model === "gemini-2.5-flash" ? undefined : { thinkingLevel: "LOW" });
+  });
+  it("uses the stronger author only for rejected drafts and retains a separate reviewer", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => envelope(JSON.stringify(approval)));
+    const adapter = new GeminiReasoner({ apiKey: "fake", model: DEFAULT_GEMINI_MODEL, fetcher });
+    await adapter.decide(input);
+    await adapter.decide({ ...input, repair: { rejected: {}, issues: ["unapproved_action"] } });
+    await adapter.review(inspectProposal(proposalFor(input), input).review!);
+    const models = fetcher.mock.calls.map(([url]) => String(url));
+    expect(models[0]).toContain(`${DEFAULT_GEMINI_MODEL}:generateContent`);
+    expect(models[1]).toContain(`${DEFAULT_REPAIR_MODEL}:generateContent`);
+    expect(models[2]).toContain(`${DEFAULT_REVIEW_MODEL}:generateContent`);
+  });
+  it("honors an explicit repair model and rejects invalid repair configuration before transport", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async () => envelope("{}"));
+    const repair = { ...input, repair: { rejected: {}, issues: ["factsSupported"] } };
+    await new GeminiReasoner({ apiKey: "fake", model: DEFAULT_GEMINI_MODEL, repairModel: "configured-repair", fetcher }).decide(repair);
+    expect(String(fetcher.mock.calls[0][0])).toContain("configured-repair:generateContent");
+    fetcher.mockClear();
+    await expect(new GeminiReasoner({ apiKey: "fake", model: DEFAULT_GEMINI_MODEL, repairModel: "../bad", fetcher }).decide(repair)).rejects.toThrow("Provider unavailable");
+    expect(fetcher).not.toHaveBeenCalled();
   });
   it("times out and aborts without an automatic retry", async () => {
     const fetcher = vi.fn<typeof fetch>(() => new Promise(() => {}));

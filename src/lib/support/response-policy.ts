@@ -1,3 +1,4 @@
+import { outcomeEligible } from "./procedure";
 import { apartment, type SourceId } from "./apartment";
 import { proposalSchema, reviewSchema, type Decision, type Intent, type Proposal, type ProviderInput, type ReviewInput } from "./types";
 
@@ -24,7 +25,7 @@ export const actionDescriptions = {
   check: "Ask whether Wi-Fi is actually working now; completing an action is not confirmation that the problem is fixed.",
 } as const;
 const goals: Record<Intent, string> = {
-  wifi: "Help with the Wi-Fi issue using the permitted next action.",
+  wifi: "Only for a reported Wi-Fi problem or troubleshooting request, help using the permitted next action. Pure factual questions use answer and preserve state.",
   yes: "Interpret the affirmative answer to the actual preceding question, then use the permitted next action.",
   no: "Interpret a negative answer to the actual preceding question, then use the permitted next action.",
   done: "Acknowledge completion of the last action and check the actual outcome. Never assume resolution.",
@@ -44,19 +45,31 @@ const goals: Record<Intent, string> = {
 export function planFor(input: ProviderInput, decision: Decision): ReviewInput["plan"] {
   const { reply, intent } = decision;
   const repeatStep = intent === "repeat" ? [...input.history].reverse().find((item) => item.reply?.stepId)?.reply?.stepId : undefined;
-  const actionId = (reply.stepId ?? repeatStep ?? null) as Proposal["actionId"];
+  const currentStep = ["clarify", "acknowledge"].includes(intent) && Object.hasOwn(actionDescriptions, input.state.phase) ? input.state.phase : undefined;
+  const actionId = (reply.stepId ?? repeatStep ?? currentStep ?? null) as Proposal["actionId"];
   const historical = intent === "repeat" && !!repeatStep && repeatStep !== input.state.phase;
   return {
     intent, actionId,
     goal: reply.kind === "handover" ? goals.human : reply.kind === "resolved" ? goals.fixed : goals[intent],
-    actionDescription: actionId ? actionDescriptions[actionId] : null, historical,
+    actionDescription: actionId ? `${currentStep ? "Clarify/remind the CURRENT step only; do not infer completion, record another attempt or ask to perform it again if already tried. " : ""}${actionDescriptions[actionId]}` : null, historical,
   };
+}
+// Keep every spoken word; omit duplicated UI metadata and opaque message IDs
+// from provider payloads. State/plans remain the authoritative action boundary.
+export function conversationHistory(history: ProviderInput["history"]) {
+  return history.map(({ role, text }) => ({ role, text }));
 }
 export function authoringContext(input: ProviderInput) {
   return {
-    guestMessage: input.message, state: input.state, history: input.history,
+    guestMessage: input.message, state: input.state, history: conversationHistory(input.history),
     forcedIntent: input.forcedIntent ?? null,
-    allowedPlans: input.choices.map((decision) => planFor(input, decision)),
+    pendingAction: Object.hasOwn(actionDescriptions, input.state.phase) ? actionDescriptions[input.state.phase as keyof typeof actionDescriptions] : null,
+    allowedPlans: input.choices.filter((decision) => outcomeEligible(input.state, decision.intent)).map((decision) => {
+      const { actionDescription: _description, ...plan } = planFor(input, decision);
+      void _description;
+      return plan;
+    }),
+    actions: actionDescriptions,
     facts: Object.entries(facts).map(([id, fact]) => ({ id, value: fact.value })),
     repair: input.repair,
   };
@@ -66,7 +79,7 @@ export function inspectProposal(raw: unknown, input: ProviderInput): { proposal?
   if (!parsed.success) return { issues: ["invalid_schema"] };
   const proposal = parsed.data;
   const decision = input.choices.find((choice) => choice.intent === proposal.intent);
-  if (!decision) return { issues: ["ineligible_intent"] };
+  if (!decision || !outcomeEligible(input.state, proposal.intent)) return { issues: ["ineligible_intent"] };
   const plan = planFor(input, decision);
   const issues: string[] = [];
   if (!proposal.message.trim() || /[\u0000-\u0008]/u.test(proposal.message)) issues.push("empty_or_invalid_message");

@@ -30,7 +30,7 @@ export class VoiceClient {
   private capture?: AudioWorkletNode;
   private timer?: ReturnType<typeof setTimeout>;
   private finishing = false;
-  constructor(private events: Events, private playback: Pick<ReplyAudio, "play" | "stop"> = replyAudio) {}
+  constructor(private events: Events, private playback: Pick<ReplyAudio, "play" | "stop"> & Partial<Pick<ReplyAudio, "playStream">> = replyAudio) {}
 
   stop = () => {
     this.generation++;
@@ -145,12 +145,21 @@ export class VoiceClient {
     }, 25_000);
     try {
       const response = await this.request({ action: "speech", messageId }, this.controller.signal);
+      if (generation !== this.generation) return;
+      if (response.headers.get("content-type")?.startsWith("audio/pcm")) {
+        if (!response.body || !this.playback.playStream) throw new Error("Audio unavailable");
+        await this.playback.playStream(response.body, Number(response.headers.get("x-audio-sample-rate")), () => {
+          if (generation !== this.generation) return;
+          clearTimeout(this.timer); this.events.state("speaking");
+          this.timer = setTimeout(this.stop, 90_000);
+        }, () => { if (generation === this.generation) this.stop(); });
+        return;
+      }
       const bytes = await response.arrayBuffer();
       if (generation !== this.generation) return;
       const started = await this.playback.play(bytes, () => { if (generation === this.generation) this.stop(); });
       if (generation !== this.generation || !started) return;
       clearTimeout(this.timer);
-      this.events.state("speaking");
       this.events.state("speaking");
       this.timer = setTimeout(this.stop, 90_000);
     } catch {

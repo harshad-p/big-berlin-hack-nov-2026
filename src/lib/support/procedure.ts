@@ -98,6 +98,10 @@ export function replyFor(state: SupportState, intent: Intent, context: Conversat
   return reply;
 }
 
+export function outcomeEligible(state: SupportState, intent: Intent): boolean {
+  return !["yes", "no", "done", "still_broken", "fixed"].includes(intent) || target(state, intent) !== null;
+}
+
 export function choicesFor(state: SupportState, context: ConversationContext = {}): Decision[] {
   return (["wifi", "yes", "no", "done", "still_broken", "fixed", "human", "urgent", "unknown", "greeting", "repeat", "echo", "clarify", "acknowledge", "goodbye", "answer"] as Intent[])
     .map((intent) => ({ intent, reply: replyFor(state, intent, context) }));
@@ -131,8 +135,26 @@ export function advance(state: SupportState, decision: Decision): SupportState {
   };
 }
 
+// Only affirmative hazard reports bypass contextual reasoning. Negated/definition
+// mentions still go through the model and semantic review, never a guessed action.
+const hazard = /\b(smoke|smoking|fire|burning|sparks?|gas (?:smell|leak)|smell (?:of )?gas|exposed wir\w*|electric shock|immediate danger|can[’']?t breathe)\b/giu;
 export function urgentInput(text: string): boolean {
-  return /\b(smoke|smoking|fire|burning|sparks?|gas (?:smell|leak)|smell (?:of )?gas|exposed wir\w*|electric shock|immediate danger|can[’']?t breathe)\b/iu.test(text);
+  return text.split(/[,;.!?]|\b(?:but|however|yet|and)\b/iu).some((clause) => {
+    if (/^\s*(?:what (?:do you mean|does .* mean|is|are)|what if|if there (?:is|are)|how (?:do|can) i (?:check|tell))\b/iu.test(clause)) return false;
+    return [...clause.matchAll(hazard)].some((match) => {
+      if (/can[’']?t breathe/iu.test(match[0])) return true;
+      const before = clause.slice(0, match.index).toLowerCase();
+      // Do not suppress uncertainty or "not only": those can report real danger.
+      const denied = /\b(?:no(?: signs? of)?|without|(?:do(?:n[’']t| not)|can(?:[’']t|not)) ?(?:see|smell|notice|detect)?|(?:is|are)(?:n[’']t| not))\s+(?:(?:any|a|the|visible|signs? of|smell of|smoke|sparks?|or)\s+)*$/iu.test(before);
+      return !denied;
+    });
+  });
+}
+export function deniedHazardInput(text: string): boolean {
+  return [...text.matchAll(hazard)].length > 0 && !urgentInput(text) && /\b(?:no|without|not|don[’']t|can[’']t|cannot|isn[’']t|aren[’']t)\b/iu.test(text);
+}
+export function repeatInput(text: string): boolean {
+  return /^(?:(?:i[’']?m sorry|sorry)[,.]?\s*)?(?:(?:could|can|would) you\s+)?(?:please\s+)?(?:repeat (?:that|it|yourself|the last (?:step|reply))|say (?:that|it) again)(?:\s+please)?[.!?]*(?:\s+i (?:did(?:n[’']t| not)|could(?:n[’']t| not)) (?:get|hear|understand) (?:you|that|it)[.!?]*)?$/iu.test(text.trim());
 }
 export function humanInput(text: string): boolean {
   // Only unambiguous standalone requests bypass reasoning. Mixed or negated

@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-29T00:24:41.463Z",
+  "passed": true,
+  "models": {
+    "author": "gemini-3.5-flash-lite",
+    "review": "gemini-3.6-flash",
+    "repair": "gemini-3.6-flash"
+  },
+  "thinking": "LOW for all three roles",
+  "method": "Historical same socket-safety scenario before/after; eight newly authored turns each, repeat replay excluded. Not a controlled simultaneous benchmark; provider/network variation applies.",
+  "before": {
+    "checkedAt": "2026-11-28T23:55:14.514Z",
+    "authorAndReviewModel": "gemini-3.8-flash",
+    "validatedReplyMs": [
+      5368,
+      9428,
+      8229,
+      13790,
+      6818,
+      10791,
+      6176,
+      6622
+    ],
+    "medianMs": 7523.5
+  },
+  "after": {
+    "checkedAt": "2026-11-29T00:24:41.463Z",
+    "validatedReplyMs": [
+      2127,
+      1558,
+      1813,
+      1902,
+      1500,
+      2470,
+      1698,
+      1426
+    ],
+    "medianMs": 1755.5
+  },
+  "medianReductionPercent": 76.7,
+  "voice": {
+    "source": "Generated fictional speech, final transcript to first PCM bytes. Browser adds a 50ms scheduling cushion; no physical audibility or pause-to-speech measurement.",
+    "turns": [
+      {
+        "validatedReplyMs": 1780,
+        "firstAudioMs": 196,
+        "finalTranscriptToFirstAudioMs": 1976,
+        "synthesisCompleteMs": 2381
+      },
+      {
+        "validatedReplyMs": 1405,
+        "firstAudioMs": 295,
+        "finalTranscriptToFirstAudioMs": 1700,
+        "synthesisCompleteMs": 3415
+      }
+    ]
+  },
+  "natural": {
+    "passedScenarios": 4,
+    "authoredTurns": 20,
+    "rejectedAdversarialDrafts": 9
+  }
+}

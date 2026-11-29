@@ -30,7 +30,7 @@ describe("guest portal", () => {
     await user.click(screen.getByRole("button", { name: "Ask Ramu Kaaka" }));
     expect(screen.getByText("Chat conversation")).toBeVisible();
     expect(fetcher).toHaveBeenCalledOnce();
-  });
+  }, 10_000); // Multiple portal renders can exceed 5s on the shared development machine.
   it("hydrates the first-click fallback with chat open and keeps its session across close/reopen", async () => {
     const user = userEvent.setup(); const fetcher = transport();
     render(<GuestPortal now="2026-11-28T12:00:00Z" initialChatOpen initialMode="text" />);

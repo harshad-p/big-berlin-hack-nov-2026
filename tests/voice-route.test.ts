@@ -38,11 +38,22 @@ describe("voice HTTP boundary", () => {
   });
   it("speaks a server-owned assistant message, rejecting guest text and arbitrary synthesis", async () => {
     expect((await POST(request({ action: "speech", messageId: "reply" }))).status).toBe(200);
-    expect(provider.speak).toHaveBeenCalledWith("Is it working?", expect.any(AbortSignal));
+    expect(provider.speak).toHaveBeenCalledWith("Is it working?", expect.any(AbortSignal), "pcm_48000");
     expect((await POST(request({ action: "speech", messageId: "guest" }))).status).toBe(400);
     expect((await POST(request({ action: "speech", messageId: "reply", text: "arbitrary" }))).status).toBe(400);
     expect((await POST(request({ action: "token", padding: "x".repeat(1024) }))).status).toBe(400);
     expect(provider.speak).toHaveBeenCalledOnce();
+  });
+  it("forwards first PCM bytes before EOF and propagates cancellation", async () => {
+    const cancel = vi.fn();
+    const body = new ReadableStream<Uint8Array>({ start(controller) { controller.enqueue(new Uint8Array([0, 64])); }, cancel });
+    provider.speak.mockResolvedValueOnce(new Response(body, { headers: { "Content-Type": "application/octet-stream" } }));
+    const response = await POST(request({ action: "speech", messageId: "reply" }));
+    expect(response.headers.get("content-type")).toBe("audio/pcm");
+    expect(response.headers.get("x-audio-sample-rate")).toBe("48000");
+    const reader = response.body!.getReader();
+    expect((await reader.read()).value).toEqual(new Uint8Array([0, 64]));
+    await reader.cancel(); expect(cancel).toHaveBeenCalledOnce();
   });
   it("limits requests per session and hides raw provider failures", async () => {
     provider.token.mockRejectedValueOnce(new Error("secret key"));

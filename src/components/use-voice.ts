@@ -20,6 +20,7 @@ export function useVoice({ active, ready, busy, mode, farewellId, draft, setDraf
   const transcript = useCallback((text: string) => setDraft([base.current, text].filter(Boolean).join(" ").slice(0, 1000)), [setDraft]);
   const client = useRef<VoiceClient | null>(null);
   const reset = useCallback(() => { setResumedId(latest.current.farewellId); setPaused(false); setError(null); client.current?.stop(); }, []);
+  const resume = useCallback(() => { void replyAudio.unlock(); reset(); }, [reset]);
   const pause = useCallback(() => { setPaused(true); client.current?.stop(); }, []);
   const wait = useCallback(() => { client.current?.stop(); }, []);
   const speak = useCallback((id: string) => {
@@ -48,5 +49,5 @@ export function useVoice({ active, ready, busy, mode, farewellId, draft, setDraf
       void client.current?.start();
     }
   }, [active, mode, ready, busy, state, paused, ended, draft]);
-  return { state, error, ended, paused: paused || (ended && state === "idle"), reset, pause, wait, speak, enableAudio: () => { void replyAudio.unlock().then((ready) => { if (ready) setError(null); }); }, finish: () => client.current?.finish() };
+  return { state, error, ended, paused: paused || (ended && state === "idle"), reset, resume, pause, wait, speak, enableAudio: () => { void replyAudio.unlock().then((ready) => { if (ready) setError(null); }); }, finish: () => client.current?.finish() };
 }

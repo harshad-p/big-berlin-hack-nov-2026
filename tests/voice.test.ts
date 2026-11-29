@@ -117,6 +117,16 @@ describe("Gradium microphone lifecycle", () => {
 });
 
 describe("speech playback cancellation", () => {
+  it("plays PCM as it arrives and keeps capture stopped until queued audio finishes", async () => {
+    const playback = { play: vi.fn(), stop: vi.fn(), playStream: vi.fn(async (_stream: ReadableStream<Uint8Array>, _rate: number, started: () => void, _ended: () => void) => { void _ended; started(); return true; }) };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(new Uint8Array([0, 64]), { headers: { "content-type": "audio/pcm", "x-audio-sample-rate": "48000" } })));
+    const callbacks = events(); const client = new VoiceClient(callbacks, playback);
+    await client.speak("reply-id");
+    expect(playback.play).not.toHaveBeenCalled(); expect(playback.playStream).toHaveBeenCalledOnce();
+    expect(callbacks.state).toHaveBeenLastCalledWith("speaking");
+    playback.playStream.mock.calls[0][3]();
+    expect(callbacks.state).toHaveBeenLastCalledWith("idle");
+  });
   it("plays through the already unlocked output and interrupts it", async () => {
     const playback = { play: vi.fn().mockResolvedValue(true), stop: vi.fn() };
     vi.mocked(fetch).mockResolvedValueOnce(new Response("audio"));

@@ -34,8 +34,8 @@ export async function POST(request: Request) {
     limit.count++; limits.set(id, limit);
     const provider = new Gradium({ apiKey: process.env.GRADIUM_API_KEY, voiceId: process.env.GRADIUM_VOICE_ID });
     if (body.action === "token") return Response.json(await provider.token(request.signal), { headers });
-    const audio = await provider.speak(message!.text, request.signal);
-    return new Response(audio.body, { headers: { ...headers, "Content-Type": "audio/wav" } });
+    const audio = await provider.speak(message!.text, request.signal, "pcm_48000");
+    return new Response(audio.body, { headers: { ...headers, "Content-Type": "audio/pcm", "X-Audio-Sample-Rate": "48000" } });
   } catch (error) {
     const code = error instanceof ChatError ? error.code : "unavailable";
     return Response.json({ code }, { status: code === "expired" ? 409 : code === "invalid" ? 400 : code === "limit" ? 429 : 503, headers });

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { advance, choicesFor, humanInput, initialReply, initialState, providerFallback, repeatsAssistant, replyFor, urgentInput } from "./procedure";
+import { advance, choicesFor, deniedHazardInput, humanInput, initialReply, initialState, providerFallback, repeatInput, repeatsAssistant, replyFor, urgentInput } from "./procedure";
 import { inspectProposal, reviewIssues } from "./response-policy";
 import type { ProviderInput, ChatView, Decision, Intent, Message, Reasoner, SupportReply, SupportState } from "./types";
 
@@ -80,10 +80,31 @@ export class SupportService {
   private async run(session: Session, input: SendInput): Promise<ChatView> {
     const message = input.quickReplyId === "retry" ? session.lastMessage : input.message;
     let decision: Decision | null = null;
+    // Repair sessions trapped by the previous keyword-only detector, but never
+    // resume after an affirmative danger report merely because danger stopped.
+    if (session.state.phase === "urgent" && deniedHazardInput(message)) {
+      let firstUrgent = session.messages.length - 1;
+      while (firstUrgent >= 2 && session.messages[firstUrgent - 2].reply?.kind === "urgent") firstUrgent -= 2;
+      const trigger = session.messages[firstUrgent - 1];
+      const boundary = session.state.outcomes.findIndex((item) => item.outcome === "urgent");
+      const prior = session.state.outcomes[boundary];
+      const previous = session.messages[firstUrgent - 2]?.reply;
+      const priorPhase = previous?.message === initialReply.message ? "start" : prior?.stepId;
+      if (trigger?.role === "guest" && deniedHazardInput(trigger.text) && priorPhase && priorPhase !== "urgent") {
+        if (previous) {
+          session.state = { ...session.state, phase: priorPhase as SupportState["phase"], outcomes: priorPhase === "start" ? [] : session.state.outcomes.slice(0, boundary) };
+          session.reply = previous;
+        }
+      }
+    }
     const context = { lastGuidance: [...session.messages].reverse().find((item) => item.role === "assistant" && item.reply?.stepId)?.reply };
     // Immediate safety remains available even if the provider is down.
     if (urgentInput(message) || session.state.phase === "urgent") decision = { intent: "urgent", reply: replyFor(session.state, "urgent") };
-    else {
+    else if ((input.quickReplyId === "repeat" || repeatInput(message)) && !["fallback", "farewell", "handover"].includes(session.reply.kind)) {
+      // Replay actual approved prose with its existing controls. No generation,
+      // new instruction, attempt, outcome or review of identical text is needed.
+      decision = { intent: "repeat", reply: structuredClone(session.reply) };
+    } else {
       const forcedIntent: Intent | undefined = input.quickReplyId !== "retry" && input.quickReplyId ? input.quickReplyId
         : repeatsAssistant(message, session.reply) ? "echo" : humanInput(message) ? "human" : undefined;
       const providerInput: ProviderInput = {

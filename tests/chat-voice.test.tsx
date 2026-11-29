@@ -8,6 +8,7 @@ vi.mock("../src/lib/voice/client", () => ({ VoiceClient: class {
   constructor(events: typeof fake.events) { fake.events = events; }
   start = fake.start; stop = fake.stop; finish = fake.finish; speak = fake.speak;
 } }));
+import { replyAudio } from "../src/lib/voice/playback";
 import { Chat } from "../src/components/chat";
 const initial: ChatView = { revision: 0, reply: initialReply, messages: [{ id: "intro", role: "assistant", text: initialReply.message, reply: initialReply }] };
 const reply = replyFor(initialState(), "wifi");
@@ -113,13 +114,16 @@ describe("persistent communication modes", () => {
     expect(screen.getByText("Voice conversation")).toBeVisible();
   });
   it("pauses on silence or provider errors, avoiding a permission/retry loop while retaining voice mode", async () => {
+    const unlock = vi.spyOn(replyAudio, "unlock").mockResolvedValue(true);
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(initial)));
     const user = userEvent.setup(); render(<Chat />); await screen.findByText(initialReply.message);
     await user.click(screen.getByRole("button", { name: "Talk to Ramu Kaaka" }));
     finishTurn("");
     expect(screen.getByRole("alert")).toHaveTextContent("I didn’t catch that");
     expect(fake.start).toHaveBeenCalledOnce();
+    const unlocksBeforeResume = unlock.mock.calls.length;
     await user.click(screen.getByRole("button", { name: "Resume talking" }));
+    expect(unlock).toHaveBeenCalledTimes(unlocksBeforeResume + 1);
     expect(fake.start).toHaveBeenCalledTimes(2);
     act(() => { fake.events!.state("idle"); fake.events!.error("Microphone access is off. You can keep typing."); });
     expect(fake.start).toHaveBeenCalledTimes(2);

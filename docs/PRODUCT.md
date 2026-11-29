@@ -115,8 +115,16 @@ A goodbye keeps the issue state intact, gives a brief sign-off and stops voice l
 
 ## Natural response authoring (M2)
 
-Normal guest turns, including explicit quick replies, receive Gemini-authored wording. The model is not required to choose/copy a canned sentence. It reads history, current issue state, eligible actions and runtime facts. Guests can ask factual questions or have ordinary conversational exchanges without resetting troubleshooting.
+New normal replies, including explicit quick replies, receive Gemini-authored wording. A clear request to repeat the current reply replays its already approved text immediately. The model is not required to choose/copy a canned sentence. It reads history, current issue state, eligible actions and runtime facts. Guests can ask factual questions or have ordinary conversational exchanges without resetting troubleshooting.
 
 Application code still controls facts, action eligibility, buttons, step attempts, stopping conditions and issue transitions. Full generated prose receives a separate semantic review for grounding, correct action, guest evidence, honest claims and one-step behavior before display or speech. A cited source ID is insufficient by itself. One bounded repair is allowed; unsafe/unavailable output falls back safely. This review is model-based and fallible, which must remain explicit in evaluation claims.
 
 Urgent safety wording, initial welcome/UI labels and provider-failure responses stay deterministic. The user-authorized change removes canned wording from the normal response path; it does not permit invented apartment instructions or autonomous support actions.
+
+## M2 safety clarification follow-up
+
+A denied hazard (such as “I do not see any sparks”) is not an emergency report. Understand it in context; a safe-looking socket is not proof that it was switched on or that Wi-Fi works. Clarification may revisit the same approved action without adding an attempt. Actual danger elsewhere in the sentence still stops troubleshooting. A session falsely latched by the old keyword detector can recover on an explicit correction only when the original trigger was itself a denied hazard; confirmed danger remains stopped.
+
+## M2 voice latency review
+
+Keep natural Gemini wording and a separate semantic review. Use a faster author and stronger review/repair roles, with explicit eligible outcomes from application state. Start speaking the approved reply as PCM arrives rather than waiting for the whole audio file. Never display or speak unreviewed model tokens. Preserve interruption, pending steps and shared text/voice history. Measure final transcript → validated reply → first playable audio separately from total audio generation, and report slower repair turns rather than hiding them.

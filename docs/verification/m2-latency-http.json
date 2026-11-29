@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-29T00:27:19.025Z",
+  "passed": true,
+  "source": "Running localhost HTTP chat/voice endpoints in one separate fictional session; first PCM bytes, no physical playback check",
+  "reply": "Can you see the Courtyard-Guest Wi-Fi network in your device settings?",
+  "validatedReplyMs": 2129,
+  "firstPcmMs": 986,
+  "finalTranscriptToFirstPcmMs": 3115,
+  "firstChunkBytes": 5921,
+  "cancelledAfterFirstChunk": true
+}

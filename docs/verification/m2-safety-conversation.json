@@ -1,0 +1,696 @@
+{
+  "checkedAt": "2026-11-29T00:24:41.463Z",
+  "models": {
+    "author": "gemini-3.5-flash-lite",
+    "review": "gemini-3.6-flash",
+    "repair": "gemini-3.6-flash"
+  },
+  "passed": true,
+  "scope": "Live Gemini text through shared voice/text support service; no physical audio check",
+  "baseline": {
+    "serialRepeatMs": 2678,
+    "proposal": {
+      "intent": "repeat",
+      "message": "As mentioned earlier, if the wall socket beside the TV looks safe, please switch it on once.",
+      "actionId": "switch",
+      "factIds": [
+        "router.location"
+      ],
+      "guestEvidence": null
+    }
+  },
+  "turns": [
+    {
+      "guest": "The Wi-Fi isn't working.",
+      "reply": {
+        "kind": "question",
+        "message": "Can you see the Courtyard-Guest network in your device settings?",
+        "quickReplies": [
+          {
+            "id": "yes",
+            "label": "Yes"
+          },
+          {
+            "id": "no",
+            "label": "No"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.network"
+        ],
+        "stepId": "network"
+      },
+      "latencyMs": 2127,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 1090
+        },
+        {
+          "stage": "review",
+          "ms": 1004
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "wifi",
+            "message": "Can you see the Courtyard-Guest network in your device settings?",
+            "actionId": "network",
+            "factIds": [
+              "wifi.network"
+            ],
+            "guestEvidence": null
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "wifi",
+            "message": "Can you see the Courtyard-Guest network in your device settings?",
+            "actionId": "network",
+            "factIds": [
+              "wifi.network"
+            ],
+            "guestEvidence": null
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "wifi",
+      "stateBefore": {
+        "phase": "start",
+        "attemptedStepIds": [],
+        "outcomes": []
+      }
+    },
+    {
+      "guest": "No, that network is not listed.",
+      "reply": {
+        "kind": "question",
+        "message": "Let's check the router beside the TV. Does it have a power light on?",
+        "quickReplies": [
+          {
+            "id": "yes",
+            "label": "Light on"
+          },
+          {
+            "id": "no",
+            "label": "Light off"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ],
+        "stepId": "power"
+      },
+      "latencyMs": 1558,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 644
+        },
+        {
+          "stage": "review",
+          "ms": 911
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "no",
+            "message": "Let's check the router beside the TV. Does it have a power light on?",
+            "actionId": "power",
+            "factIds": [
+              "router.location"
+            ],
+            "guestEvidence": "No, that network is not listed."
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "no",
+            "message": "Let's check the router beside the TV. Does it have a power light on?",
+            "actionId": "power",
+            "factIds": [
+              "router.location"
+            ],
+            "guestEvidence": "No, that network is not listed."
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "no",
+      "stateBefore": {
+        "phase": "network",
+        "attemptedStepIds": [
+          "network"
+        ],
+        "outcomes": []
+      }
+    },
+    {
+      "guest": "No, the router's light is off.",
+      "reply": {
+        "kind": "instruction",
+        "message": "Let's check the wall socket beside the TV. If it looks safe, please switch it on.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router",
+          "safety.urgent"
+        ],
+        "stepId": "switch"
+      },
+      "latencyMs": 1813,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 1043
+        },
+        {
+          "stage": "review",
+          "ms": 768
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "no",
+            "message": "Let's check the wall socket beside the TV. If it looks safe, please switch it on.",
+            "actionId": "switch",
+            "factIds": [
+              "router.location",
+              "safety.emergency"
+            ],
+            "guestEvidence": "No, the router's light is off."
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "no",
+            "message": "Let's check the wall socket beside the TV. If it looks safe, please switch it on.",
+            "actionId": "switch",
+            "factIds": [
+              "router.location",
+              "safety.emergency"
+            ],
+            "guestEvidence": "No, the router's light is off."
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "no",
+      "stateBefore": {
+        "phase": "power",
+        "attemptedStepIds": [
+          "network",
+          "power"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          }
+        ]
+      }
+    },
+    {
+      "guest": "I'm sorry, could you repeat that? I did not get you.",
+      "reply": {
+        "kind": "instruction",
+        "message": "Let's check the wall socket beside the TV. If it looks safe, please switch it on.",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router",
+          "safety.urgent"
+        ],
+        "stepId": "switch"
+      },
+      "latencyMs": 0,
+      "calls": [],
+      "diagnostics": []
+    },
+    {
+      "guest": "ah what do you mean by completely safe",
+      "reply": {
+        "kind": "question",
+        "message": "It means checking that there are no sparks, smoke, or damaged wires before you turn it on.",
+        "quickReplies": [
+          {
+            "id": "repeat",
+            "label": "Repeat step"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "latencyMs": 1902,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 740
+        },
+        {
+          "stage": "review",
+          "ms": 1161
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "clarify",
+            "message": "It means checking that there are no sparks, smoke, or damaged wires before you turn it on.",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": null
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "clarify",
+            "message": "It means checking that there are no sparks, smoke, or damaged wires before you turn it on.",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": null
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "clarify",
+      "stateBefore": {
+        "phase": "switch",
+        "attemptedStepIds": [
+          "network",
+          "power",
+          "switch"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          },
+          {
+            "stepId": "power",
+            "outcome": "no"
+          }
+        ]
+      }
+    },
+    {
+      "guest": "yeah it seems fine I don't see any sparks or anything",
+      "reply": {
+        "kind": "question",
+        "message": "Thanks for checking. Have you switched the wall socket on yet?",
+        "quickReplies": [
+          {
+            "id": "repeat",
+            "label": "Repeat step"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "latencyMs": 1500,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 800
+        },
+        {
+          "stage": "review",
+          "ms": 696
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "clarify",
+            "message": "Thanks for checking. Have you switched the wall socket on yet?",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": "yeah it seems fine I don't see any sparks or anything"
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "clarify",
+            "message": "Thanks for checking. Have you switched the wall socket on yet?",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": "yeah it seems fine I don't see any sparks or anything"
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "clarify",
+      "stateBefore": {
+        "phase": "switch",
+        "attemptedStepIds": [
+          "network",
+          "power",
+          "switch"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          },
+          {
+            "stepId": "power",
+            "outcome": "no"
+          }
+        ]
+      }
+    },
+    {
+      "guest": "but I just said that I do not see any sparks",
+      "reply": {
+        "kind": "question",
+        "message": "Understood. Have you switched the wall socket on yet?",
+        "quickReplies": [
+          {
+            "id": "repeat",
+            "label": "Repeat step"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "latencyMs": 2470,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 1529
+        },
+        {
+          "stage": "review",
+          "ms": 939
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "clarify",
+            "message": "Understood. Have you switched the wall socket on yet?",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": "I do not see any sparks"
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "clarify",
+            "message": "Understood. Have you switched the wall socket on yet?",
+            "actionId": "switch",
+            "factIds": [],
+            "guestEvidence": "I do not see any sparks"
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "clarify",
+      "stateBefore": {
+        "phase": "switch",
+        "attemptedStepIds": [
+          "network",
+          "power",
+          "switch"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          },
+          {
+            "stepId": "power",
+            "outcome": "no"
+          }
+        ]
+      }
+    },
+    {
+      "guest": "I've now switched the socket on.",
+      "reply": {
+        "kind": "resolution_check",
+        "message": "Thanks for switching it on. Is Wi-Fi working now?",
+        "quickReplies": [
+          {
+            "id": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "id": "still_broken",
+            "label": "Still broken"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": [
+          "wifi.router"
+        ],
+        "stepId": "check"
+      },
+      "latencyMs": 1698,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 684
+        },
+        {
+          "stage": "review",
+          "ms": 1014
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "done",
+            "message": "Thanks for switching it on. Is Wi-Fi working now?",
+            "actionId": "check",
+            "factIds": [],
+            "guestEvidence": "I've now switched the socket on."
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "done",
+            "message": "Thanks for switching it on. Is Wi-Fi working now?",
+            "actionId": "check",
+            "factIds": [],
+            "guestEvidence": "I've now switched the socket on."
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "done",
+      "stateBefore": {
+        "phase": "switch",
+        "attemptedStepIds": [
+          "network",
+          "power",
+          "switch"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          },
+          {
+            "stepId": "power",
+            "outcome": "no"
+          }
+        ]
+      }
+    },
+    {
+      "guest": "Yes, the Wi-Fi works and websites load now.",
+      "reply": {
+        "kind": "resolved",
+        "message": "That's great to hear! Let me know if you need anything else during your stay.",
+        "quickReplies": [
+          {
+            "id": "still_broken",
+            "label": "Problem returned"
+          },
+          {
+            "id": "human",
+            "label": "Get help"
+          }
+        ],
+        "sourceIds": []
+      },
+      "latencyMs": 1426,
+      "calls": [
+        {
+          "stage": "author",
+          "ms": 657
+        },
+        {
+          "stage": "review",
+          "ms": 767
+        }
+      ],
+      "diagnostics": [
+        {
+          "stage": "author",
+          "draft": {
+            "intent": "fixed",
+            "message": "That's great to hear! Let me know if you need anything else during your stay.",
+            "actionId": null,
+            "factIds": [],
+            "guestEvidence": "Yes, the Wi-Fi works and websites load now."
+          },
+          "issues": []
+        },
+        {
+          "stage": "review",
+          "proposal": {
+            "intent": "fixed",
+            "message": "That's great to hear! Let me know if you need anything else during your stay.",
+            "actionId": null,
+            "factIds": [],
+            "guestEvidence": "Yes, the Wi-Fi works and websites load now."
+          },
+          "result": {
+            "intentSupported": true,
+            "factsSupported": true,
+            "actionSupported": true,
+            "claimsSupported": true,
+            "oneStep": true
+          }
+        }
+      ],
+      "intent": "fixed",
+      "stateBefore": {
+        "phase": "check",
+        "attemptedStepIds": [
+          "network",
+          "power",
+          "switch",
+          "check"
+        ],
+        "outcomes": [
+          {
+            "stepId": "network",
+            "outcome": "no"
+          },
+          {
+            "stepId": "power",
+            "outcome": "no"
+          },
+          {
+            "stepId": "switch",
+            "outcome": "done"
+          }
+        ]
+      }
+    }
+  ]
+}

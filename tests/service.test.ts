@@ -92,6 +92,48 @@ describe("natural response service", () => {
     first.messages.splice(0); expect(service.read(id).messages).toHaveLength(3);
     expect(service.open().view.messages).toHaveLength(1);
   });
+  it("replays an approved authored reply immediately without provider calls or state changes", async () => {
+    const { service, id, decide, review, payload } = harness();
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "wifi", "Does Courtyard-Guest appear in your Wi-Fi list?"));
+    const original = await service.send(id, payload());
+    decide.mockClear(); review.mockClear();
+    const repeated = await service.send(id, payload(1, "I'm sorry, could you repeat that? I did not get you."));
+    expect(repeated.reply).toEqual(original.reply);
+    expect(decide).not.toHaveBeenCalled(); expect(review).not.toHaveBeenCalled();
+    await service.send(id, payload(2, "No, the network is missing"));
+    expect(decide.mock.calls[0][0].state).toEqual({ phase: "network", attemptedStepIds: ["network"], outcomes: [] });
+  });
+  it("sends safe-socket observations and corrections for reasoning without marking the step complete", async () => {
+    const { service, id, decide, review, payload } = harness();
+    for (const intent of ["wifi", "no", "no"] as const) {
+      decide.mockImplementationOnce(async (input) => proposalFor(input, intent));
+      await service.send(id, payload(service.read(id).revision, intent));
+    }
+    decide.mockClear(); review.mockClear();
+    for (const text of ["yeah it seems fine I don't see any sparks or anything", "but I just said that I do not see any sparks"]) {
+      decide.mockImplementationOnce(async (input) => proposalFor(input, "clarify", "Have you switched that socket on yet?"));
+      expect((await service.send(id, payload(service.read(id).revision, text))).reply.kind).not.toBe("urgent");
+    }
+    expect(decide).toHaveBeenCalledTimes(2); expect(review).toHaveBeenCalledTimes(2);
+    for (const [input] of decide.mock.calls) {
+      expect(input.state.phase).toBe("switch");
+      expect(input.state.attemptedStepIds).toEqual(["network", "power", "switch"]);
+      expect(input.state.outcomes).not.toContainEqual(expect.objectContaining({ outcome: "done" }));
+    }
+  });
+  it("recovers a legacy false alarm on explicit correction but keeps actual danger latched", async () => {
+    const { service, id, decide, payload } = harness();
+    // Simulate the old keyword detector's stored false emergency.
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "urgent"));
+    await service.send(id, payload(0, "I do not see any sparks"));
+    decide.mockImplementationOnce(async (input) => proposalFor(input, "clarify", "What would you like help with?"));
+    expect((await service.send(id, payload(1, "I said there are no sparks"))).reply.kind).not.toBe("urgent");
+    expect(decide.mock.calls[1][0].state.phase).toBe("start");
+    await service.send(id, payload(2, "Now there are sparks"));
+    const count = decide.mock.calls.length;
+    expect((await service.send(id, payload(3, "There are no sparks now"))).reply.kind).toBe("urgent");
+    expect(decide).toHaveBeenCalledTimes(count);
+  });
   it("keeps emergency guidance available without generation or review", async () => {
     const { service, id, decide, review, payload } = harness();
     expect((await service.send(id, payload(0, "There are sparks at the router"))).reply.kind).toBe("urgent");

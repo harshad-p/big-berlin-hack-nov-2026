@@ -1,15 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { Gradium } from "../src/lib/providers/gradium";
-import { GeminiReasoner } from "../src/lib/providers/gemini";
+import { geminiModels, GeminiReasoner } from "../src/lib/providers/gemini";
 import { SupportService } from "../src/lib/support/service";
 import { Transcript, isTurnEnd } from "../src/lib/voice/client";
 
 const gradium = new Gradium({ apiKey: process.env.GRADIUM_API_KEY, voiceId: process.env.GRADIUM_VOICE_ID });
-const support = new SupportService(new GeminiReasoner({ apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL }));
+const support = new SupportService(new GeminiReasoner({ apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL, reviewModel: process.env.GEMINI_REVIEW_MODEL, repairModel: process.env.GEMINI_REPAIR_MODEL }));
 
 const useVad = process.argv.includes("--vad");
 const natural = process.argv.includes("--natural");
+const latency = process.argv.includes("--latency");
 async function transcribe(text: string) {
   let audio = Buffer.from(await (await gradium.speak(text)).arrayBuffer());
   let inputFormat = "wav";
@@ -63,18 +64,29 @@ if (!process.env.GRADIUM_API_KEY || !process.env.GEMINI_API_KEY || !process.env.
     for (const [spoken, expected] of [["The apartment Wi-Fi is not working.", "network"], ["Yes, I can see that network.", "connect"]]) {
       const transcript = await transcribe(spoken);
       if (!transcript) throw new Error("Empty transcription");
+      const responseStarted = Date.now();
       const view = await support.send(id, { requestId: randomUUID(), revision: support.read(id).revision, message: transcript, channel: "voice" });
       if (view.reply.stepId !== expected) throw new Error("Unexpected grounded step");
-      const audio = await (await gradium.speak(view.reply.message)).arrayBuffer();
-      if (audio.byteLength < 44) throw new Error("Empty output audio");
-      turns.push({ channel: "voice", transcript, reply: view.reply.message, stepId: view.reply.stepId, audioBytes: audio.byteLength });
+      const validatedAt = Date.now();
+      const response = await gradium.speak(view.reply.message, undefined, latency ? "pcm_48000" : "wav");
+      const reader = response.body!.getReader();
+      let firstAudioAt: number | undefined; let audioBytes = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value.length) firstAudioAt ??= Date.now();
+        audioBytes += value.length;
+      }
+      const completeAt = Date.now();
+      if (audioBytes < 44 || !firstAudioAt) throw new Error("Empty output audio");
+      turns.push({ channel: "voice", transcript, reply: view.reply.message, stepId: view.reply.stepId, audioBytes, format: latency ? "pcm_48000" : "wav", validatedReplyMs: validatedAt - responseStarted, firstAudioMs: firstAudioAt - validatedAt, synthesisCompleteMs: completeAt - validatedAt, finalTranscriptToFirstAudioMs: firstAudioAt - responseStarted, finalTranscriptToCompleteAudioMs: completeAt - responseStarted });
     }
     const view = support.read(id);
     const button = view.reply.quickReplies.find((item) => item.id === "still_broken")!;
     const continued = await support.send(id, { requestId: randomUUID(), revision: view.revision, message: button.label, quickReplyId: "still_broken", channel: "text" });
     if (continued.reply.stepId !== "power") throw new Error("Text continuation lost context");
     turns.push({ channel: "text", transcript: button.label, reply: continued.reply.message, stepId: continued.reply.stepId, audioBytes: 0 });
-    await writeFile(new URL(natural ? "../docs/verification/m2-voice-natural.json" : useVad ? "../docs/verification/m2-voice-vad.json" : "../docs/verification/m2-voice.json", import.meta.url), JSON.stringify({ checkedAt: new Date().toISOString(), source: "Gradium-generated fictional input audio; no physical microphone or listening check", passed: true, turnDetection: useVad ? "Gradium VAD, 2s horizon > 0.65" : "explicit EOS", turns }, null, 2) + "\n");
+    await writeFile(new URL(latency ? "../docs/verification/m2-voice-latency.json" : natural ? "../docs/verification/m2-voice-natural.json" : useVad ? "../docs/verification/m2-voice-vad.json" : "../docs/verification/m2-voice.json", import.meta.url), JSON.stringify({ checkedAt: new Date().toISOString(), models: geminiModels({ model: process.env.GEMINI_MODEL, reviewModel: process.env.GEMINI_REVIEW_MODEL, repairModel: process.env.GEMINI_REPAIR_MODEL }), source: "Gradium-generated fictional input audio; no physical microphone or listening check", passed: true, turnDetection: useVad ? "Gradium VAD, 2s horizon > 0.65" : "explicit EOS", turns }, null, 2) + "\n");
     console.log("PASS: two live Gradium → Gemini → Gradium turns, followed by text at the next approved step. No raw audio saved.");
   } catch {
     console.error("FAIL: live voice check did not complete. No credentials or raw provider errors logged.");

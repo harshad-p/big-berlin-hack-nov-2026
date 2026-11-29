@@ -15,6 +15,16 @@ describe("Gradium server adapter", () => {
     expect(JSON.parse(transport.mock.calls[0][1]!.body as string)).toEqual({ text: "Is it working?", voice_id: "configured-voice", output_format: "wav", only_audio: true });
     controller.abort(); expect(transport.mock.calls[0][1]!.signal?.aborted).toBe(true);
   });
+  it("requests streaming 48k PCM and accepts Gradium's binary content type", async () => {
+    const transport = vi.fn<typeof fetch>().mockResolvedValue(new Response(new Uint8Array([0, 64]), { headers: { "Content-Type": "application/octet-stream" } }));
+    const response = await new Gradium({ apiKey: "fake" }, transport).speak("Hello", undefined, "pcm_48000");
+    expect(response.body).toBeTruthy();
+    expect(JSON.parse(transport.mock.calls[0][1]!.body as string)).toMatchObject({ output_format: "pcm_48000", only_audio: true });
+  });
+  it("rejects WAV returned for PCM instead of playing header bytes as samples", async () => {
+    const transport = vi.fn<typeof fetch>().mockResolvedValue(new Response("RIFF", { headers: { "Content-Type": "audio/wav" } }));
+    await expect(new Gradium({ apiKey: "fake" }, transport).speak("Hello", undefined, "pcm_48000")).rejects.toThrow("Voice unavailable");
+  });
   it("rejects missing keys, malformed/expired tokens, provider failures and non-audio", async () => {
     const transport = vi.fn<typeof fetch>();
     await expect(new Gradium({}, transport).token()).rejects.toThrow("Voice unavailable");
